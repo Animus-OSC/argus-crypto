@@ -1,0 +1,79 @@
+{
+  "version": "argus.audit-plan/v1",
+  "run_id": "crypto-notes-000004-quick-20261224T214112Z",
+  "project_id": "crypto-notes:000004:quick",
+  "source": {
+    "repository": "https://github.com/anthropics/crypto-notes",
+    "sha": "a9d52cd52f439085d5bcb306a8c318cd258878e9"
+  },
+  "stages": [
+    {
+      "id": "source-pin",
+      "kind": "static"
+    },
+    {
+      "id": "sandbox-controls",
+      "kind": "security"
+    },
+    {
+      "id": "proof-scan",
+      "kind": "static"
+    },
+    {
+      "id": "claim-map",
+      "kind": "static"
+    },
+    {
+      "id": "harness-inventory",
+      "kind": "static"
+    },
+    {
+      "id": "check:text",
+      "kind": "static"
+    },
+    {
+      "id": "check:tests",
+      "kind": "unit"
+    },
+    {
+      "id": "check:generated:assembly",
+      "kind": "static"
+    },
+    {
+      "id": "check:generated:schedules",
+      "kind": "static"
+    },
+    {
+      "id": "check:generated:tables",
+      "kind": "static"
+    },
+    {
+      "id": "check:taint:loaded-words",
+      "kind": "security"
+    },
+    {
+      "id": "check:taint:shift-counts",
+      "kind": "security"
+    },
+    {
+      "id": "check:records",
+      "kind": "static"
+    },
+    {
+      "id": "check:records:proof-mutants",
+      "kind": "static"
+    },
+    {
+      "id": "check:recount:encapsulation",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:liboqs",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:stored-records",
+      "kind": "custom"
+    }
+  ]
+}

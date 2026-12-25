@@ -1,0 +1,179 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000006/quick",
+  "title": "FAEST′ and threshold signing",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000006-faest",
+  "trees": {
+    "notes/000006-faest": "1b4e388582944b0c66713bd8b07390f802e07835",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000014-standards": "556cf58844f83414d1e6d36243d6db50a4ac5002"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "stored-records.py",
+    "script_sha256": "sha256:e046503b32c79ddd64dbea6555a27c91f6cbac653eb59b04499ef5e1c9a4019d",
+    "tools": [
+      "py-000006"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 900,
+    "wall_seconds": 1800,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "text",
+      "kind": "static"
+    },
+    {
+      "name": "text/counts",
+      "kind": "static"
+    },
+    {
+      "name": "text/leaks",
+      "kind": "static"
+    },
+    {
+      "name": "tests/bounds",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/prototypes",
+      "kind": "unit"
+    },
+    {
+      "name": "generated",
+      "kind": "static"
+    },
+    {
+      "name": "generated/sums",
+      "kind": "static"
+    },
+    {
+      "name": "records",
+      "kind": "static"
+    },
+    {
+      "name": "recount/stored-records",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "prefix": "lean/Test/",
+      "count": 2,
+      "exempts": false,
+      "reason": "test programs, which no theorem imports"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "prefix": "lean/Test/",
+      "count": 5,
+      "exempts": false,
+      "reason": "test programs, which no theorem imports"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "",
+      "count": 11,
+      "exempts": false,
+      "reason": "read in review: a later line tests the output or the state, or the command only cleans up, lists or cuts text"
+    }
+  ],
+  "claims": [
+    {
+      "id": "network-times",
+      "quote": {
+        "file": "notes/000006-faest/README.md",
+        "line": 9,
+        "text": "this takes 0.1 s, against 3.9 to 5.2 s for the unmodified FAEST signer run in MPC"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "A measurement on the authors' machine with an emulated network. No level of check.sh repeats it."
+    },
+    {
+      "id": "signing-time",
+      "quote": {
+        "file": "notes/000006-faest/README.md",
+        "line": 7,
+        "text": "Its signing time in our code differs from FAEST's by less than 2%"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "A measurement on the authors' machine. No level of check.sh repeats it."
+    },
+    {
+      "id": "lean",
+      "quote": {
+        "file": "notes/000006-faest/README.md",
+        "line": 13,
+        "text": "Lean proves versions of the main theorems of the first two papers"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The proofs need Mathlib. They passed in the stored full run, which was made from other files than these."
+    },
+    {
+      "id": "bounds",
+      "quote": {
+        "file": "notes/000006-faest/README.md",
+        "line": 10,
+        "text": "gives a security proof for FAEST v3"
+      },
+      "headline": false,
+      "support": "check",
+      "evidence": [
+        "stage:tests/bounds"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "counts",
+      "quote": {
+        "file": "notes/000006-faest/README.md",
+        "line": 13,
+        "text": "Names such as `EufCma` below are those of Lean statements"
+      },
+      "headline": false,
+      "support": "check",
+      "evidence": [
+        "stage:text/counts"
+      ],
+      "limit": null,
+      "gap": ""
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt",
+      "count": 1,
+      "detail": "the harness's own record.py finds that this stored run was made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)"
+    }
+  ],
+  "notes": [
+    "The stored full record passed with 5 tests ignored."
+  ]
+}

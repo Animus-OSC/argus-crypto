@@ -1,0 +1,281 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000001/quick",
+  "title": "Threshold ML-DSA",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000001-threshold-ml-dsa",
+  "trees": {
+    "notes/000001-threshold-ml-dsa": "d2441f308463fa88985bb6600453af55eaee560b",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000002-fast-p521-p384": "1999c7e5890c1ab0efa8944629a17f9dc82c547d",
+    "notes/000007-verified-ml-dsa": "1021e018b1d618c35c8b1b0ad256c8e31cc21654",
+    "notes/000010-single-framework": "0d0de93ba59d2a1d0d860acf1a6a527cf15f78d4",
+    "notes/000014-standards": "556cf58844f83414d1e6d36243d6db50a4ac5002",
+    "notes/000015-processor-model": "20ddc87b911073ce21ae328cef4453f3ef37fcb0"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "note-000001.py",
+    "script_sha256": "sha256:ba82fa2043a7d3655a1e2638ec0ea401fbbc27274c92fed8f1708115c38728d8",
+    "tools": [
+      "py-000001",
+      "rust-1.99.1",
+      "crates"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 900,
+    "wall_seconds": 5400,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "text",
+      "kind": "static"
+    },
+    {
+      "name": "tests/rime",
+      "kind": "unit"
+    },
+    {
+      "name": "vectors/rime",
+      "kind": "integration"
+    },
+    {
+      "name": "generated/lists",
+      "kind": "static"
+    },
+    {
+      "name": "records",
+      "kind": "static"
+    },
+    {
+      "name": "recount/designs",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/parts",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/links",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/stored-records",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "axiom",
+      "word": "axiom",
+      "prefix": "lean/check/",
+      "count": 1,
+      "exempts": false,
+      "reason": "planted faults that the note's own checker has to refuse, and the checker's list of such names"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "prefix": "lean/check/",
+      "count": 1,
+      "exempts": false,
+      "reason": "planted faults that the note's own checker has to refuse, and the checker's list of such names"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "reduceBool",
+      "prefix": "lean/check/",
+      "count": 3,
+      "exempts": false,
+      "reason": "planted faults that the note's own checker has to refuse, and the checker's list of such names"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "skipKernelTC",
+      "prefix": "lean/check/",
+      "count": 4,
+      "exempts": false,
+      "reason": "planted faults that the note's own checker has to refuse, and the checker's list of such names"
+    },
+    {
+      "class": "placeholder",
+      "word": "admit",
+      "prefix": "lean/check/",
+      "count": 4,
+      "exempts": false,
+      "reason": "planted faults that the note's own checker has to refuse, and the checker's list of such names"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "prefix": "lean/check/",
+      "count": 2,
+      "exempts": false,
+      "reason": "planted faults that the note's own checker has to refuse, and the checker's list of such names"
+    },
+    {
+      "class": "axiom",
+      "word": "axiom",
+      "prefix": "lean/ties/test/",
+      "count": 1,
+      "exempts": false,
+      "reason": "a test program, which no theorem imports"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "prefix": "lean/ties/test/",
+      "count": 55,
+      "exempts": false,
+      "reason": "test programs, which no theorem imports"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "prefix": "lean/ties/test/",
+      "count": 12,
+      "exempts": false,
+      "reason": "test programs, which no theorem imports"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "prefix": "lean/run/",
+      "count": 2,
+      "exempts": false,
+      "reason": "a program that writes proof terms; the kernel checks the terms"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorryAx",
+      "prefix": "lean/run/",
+      "count": 4,
+      "exempts": false,
+      "reason": "a tool that looks for this name"
+    },
+    {
+      "class": "placeholder",
+      "word": "admit",
+      "prefix": "lean/",
+      "count": 16,
+      "exempts": false,
+      "reason": "a function of the protocol that lets a session in, not Lean's tactic"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "prefix": "lean/",
+      "count": 270,
+      "exempts": false,
+      "reason": "a constructor, a field or a variable of that name, not Lean's tactic"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "prefix": "machine/",
+      "count": 508,
+      "exempts": false,
+      "reason": "a statement of the note's small programming language, which ends a program"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "prefix": "code/moulin/majority-full/translate/stubs/",
+      "count": 48,
+      "exempts": false,
+      "reason": "signatures for the translation to Lean, which never run"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "prefix": "commonware/locked/tests/",
+      "count": 2,
+      "exempts": false,
+      "reason": "parts of a test double that the test does not reach"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "prefix": "code/",
+      "count": 268,
+      "exempts": true,
+      "reason": "slow or generating tests: tests that their authors switched off by default; this run does not contain them"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "",
+      "count": 10,
+      "exempts": false,
+      "reason": "read in review: a later line tests the output or the state, or the command only cleans up, lists or cuts text"
+    }
+  ],
+  "claims": [
+    {
+      "id": "designs",
+      "quote": {
+        "file": "notes/000001-threshold-ml-dsa/README.md",
+        "line": 5,
+        "text": "35 fully worked-out designs"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "recount:designs",
+        "recount:parts",
+        "recount:links"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "proofs",
+      "quote": {
+        "file": "notes/000001-threshold-ml-dsa/README.md",
+        "line": 5,
+        "text": "with specifications, proofs, Rust implementations and benchmarks"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "Of the 35 designs, this run tests the code of one, Rime. The other crates and all Lean proofs are in the stored full record: 229,979 processor-seconds and 88.9 GB. It was made from other files than these."
+    },
+    {
+      "id": "open-case",
+      "quote": {
+        "file": "notes/000001-threshold-ml-dsa/README.md",
+        "line": 23,
+        "text": "Whether the last row is reachable with a few kilobytes and milliseconds is unresolved"
+      },
+      "headline": false,
+      "support": "check",
+      "evidence": [
+        "stage:text"
+      ],
+      "limit": null,
+      "gap": ""
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt",
+      "count": 1,
+      "detail": "the harness's own record.py finds that this stored run was made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)"
+    }
+  ],
+  "notes": [
+    "The stored full record passed with 10 tests ignored."
+  ]
+}

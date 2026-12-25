@@ -1,0 +1,71 @@
+{
+  "version": "argus.audit-plan/v1",
+  "run_id": "crypto-notes-000002-quick-20261224T203632Z",
+  "project_id": "crypto-notes:000002:quick",
+  "source": {
+    "repository": "https://github.com/anthropics/crypto-notes",
+    "sha": "a9d52cd52f439085d5bcb306a8c318cd258878e9"
+  },
+  "stages": [
+    {
+      "id": "source-pin",
+      "kind": "static"
+    },
+    {
+      "id": "sandbox-controls",
+      "kind": "security"
+    },
+    {
+      "id": "proof-scan",
+      "kind": "static"
+    },
+    {
+      "id": "claim-map",
+      "kind": "static"
+    },
+    {
+      "id": "harness-inventory",
+      "kind": "static"
+    },
+    {
+      "id": "check:map:-python3-check.py",
+      "kind": "custom"
+    },
+    {
+      "id": "check:map:-python3-links.py",
+      "kind": "custom"
+    },
+    {
+      "id": "check:bench:-python3-appendix_tables.py",
+      "kind": "custom"
+    },
+    {
+      "id": "check:formulas:-python3-tools:gen_all.py---check",
+      "kind": "custom"
+    },
+    {
+      "id": "check:proofs:-python3-tools-schedule:regen.py---check",
+      "kind": "custom"
+    },
+    {
+      "id": "check:code:small:-make-check",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:formulas",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:statements",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:aws-lc",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:verified-garbage",
+      "kind": "custom"
+    }
+  ]
+}

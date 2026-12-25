@@ -1,0 +1,7 @@
+ok      map: python3 check.py
+ok      map: python3 links.py
+ok      bench: python3 appendix_tables.py
+ok      formulas: python3 tools/gen_all.py --check
+ok      proofs: python3 tools-schedule/regen.py --check
+ok      code/small: make check
+PASS

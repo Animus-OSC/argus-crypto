@@ -1,0 +1,165 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000007/quick",
+  "title": "ML-DSA with proofs about the binaries",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000007-verified-ml-dsa",
+  "trees": {
+    "notes/000007-verified-ml-dsa": "1021e018b1d618c35c8b1b0ad256c8e31cc21654",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000003-fast-mlkem-mldsa": "58c3cce5035ef10b7a1725a0b72cf429c694a0af",
+    "notes/000010-single-framework": "0d0de93ba59d2a1d0d860acf1a6a527cf15f78d4",
+    "notes/000012-pq-zcash": "47b04a1227dd691778aff73f74f1a9d9f3796f9f",
+    "notes/000014-standards": "556cf58844f83414d1e6d36243d6db50a4ac5002",
+    "notes/000015-processor-model": "20ddc87b911073ce21ae328cef4453f3ef37fcb0"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "stored-records.py",
+    "script_sha256": "sha256:e046503b32c79ddd64dbea6555a27c91f6cbac653eb59b04499ef5e1c9a4019d",
+    "tools": [
+      "py-000007"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 900,
+    "wall_seconds": 1200,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "text",
+      "kind": "static"
+    },
+    {
+      "name": "generated/terms",
+      "kind": "static"
+    },
+    {
+      "name": "generated/sizes",
+      "kind": "static"
+    },
+    {
+      "name": "tests/code",
+      "kind": "unit"
+    },
+    {
+      "name": "vectors/code",
+      "kind": "integration"
+    },
+    {
+      "name": "generated/tables",
+      "kind": "static"
+    },
+    {
+      "name": "generated/timing",
+      "kind": "static"
+    },
+    {
+      "name": "records",
+      "kind": "static"
+    },
+    {
+      "name": "recount/stored-records",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "prefix": "lean/",
+      "count": 26,
+      "exempts": false,
+      "reason": "a statement of the note's small programming language, which ends a program"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "skipKernelTC",
+      "prefix": "lean/tools/Reduce.lean",
+      "count": 1,
+      "exempts": false,
+      "reason": "a tool that shortens terms for a test; no claim depends on it"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "lean/models/run.sh",
+      "count": 1,
+      "exempts": false,
+      "reason": "prints what was missed after the failure has been noted"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lean",
+      "quote": {
+        "file": "notes/000007-verified-ml-dsa/README.md",
+        "line": 5,
+        "text": "give a security proof in Lean that is stated for the bytes of the x86-64 and AArch64 binaries"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The proofs need Mathlib. They passed in the stored runs of the levels one and full, which were made from other files than these."
+    },
+    {
+      "id": "vectors",
+      "quote": {
+        "file": "notes/000007-verified-ml-dsa/README.md",
+        "line": 5,
+        "text": "ML-DSA-44, -65 and -87 (FIPS 204)"
+      },
+      "headline": false,
+      "support": "check",
+      "evidence": [
+        "stage:vectors/code"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "time",
+      "quote": {
+        "file": "notes/000007-verified-ml-dsa/README.md",
+        "line": 16,
+        "text": "Signing with ML-DSA-65 takes about 0.5 ms"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "stage:generated/tables"
+      ],
+      "limit": null,
+      "gap": ""
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "stored-measurement",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "bench/tables.txt",
+      "detail": "the time comes from the authors' records, and nothing was timed here",
+      "count": 1
+    },
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt, results/check-one.txt",
+      "count": 2,
+      "detail": "the harness's own record.py finds that these stored runs were made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)"
+    }
+  ],
+  "notes": [
+    "On processors that report an in-use state for the upper vector registers, tests/code can fail although no register or stack word differs. The profile crypto-notes/000007/xsave-header shows which word it is."
+  ]
+}

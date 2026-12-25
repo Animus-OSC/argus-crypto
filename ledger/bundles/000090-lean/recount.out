@@ -1,0 +1,9 @@
+PASS recount/size 0
+    the note says (125, 478); counting rows gives (125, 478)
+PASS recount/competitions 0
+    the note says ('57%', '7%'); 37 of 65 special and 4 of 60 generic designs broken, which gives ('57%', '7%')
+PASS recount/proposals 0
+    the note says ('24%', '6%'); 70 of 292 special and 12 of 186 generic designs broken, which gives ('24%', '6%')
+PASS recount/overruled 0
+    the note says ('45%', '10%'); 37 of 83 and 4 of 42, which gives ('45%', '10%')
+PASS

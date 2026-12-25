@@ -1,0 +1,74 @@
+{
+  "files": 1505,
+  "hits": [
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "check.sh",
+      "line": 25,
+      "within": "",
+      "text": "(cd \"$top\" \u0026\u0026 find $2/$doc.lean $2/$doc -name '*.lean') 2\u003e /dev/null || :"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "check.sh",
+      "line": 29,
+      "within": "",
+      "text": "forms=$([[ $level == full \u0026\u0026 -z ${named[*]} ]] \u0026\u0026 basename -s .lean lean/Forms/*.lean | sed s/^/Forms./ || :)"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "check.sh",
+      "line": 30,
+      "within": "",
+      "text": "light=$(modules lean Standards $docs | grep -v Kernel) heavy=$(modules lean Standards $docs | grep Kernel || :)"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "check.sh",
+      "line": 35,
+      "within": "",
+      "text": "--exclude-dir=.lake lean/Standards lean/Forms theorems second/lean/Standards second/theorems references || :; } | grep ."
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "check.sh",
+      "line": 111,
+      "within": "",
+      "text": "twins=$(modules lean Standards $doc | grep -x \"Standards.$doc.Fast\" || :)"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "references/audit.sh",
+      "line": 6,
+      "within": "",
+      "text": "find Agree -name '*.lean' | sed 's/.lean$//; s|/|.|g; s/.*/claim \u0026 */' \u003e \"$t/claims.txt\"; cat library.txt \u003e\u003e \"$t/claims.txt\" 2\u003e /dev/null || :"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "references/mutants.sh",
+      "line": 21,
+      "within": "",
+      "text": "wait; n=$(cat .copy*.out | grep -cx caught || :); cat .copy*.out | grep -vx caught || :"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "references/mutants.sh",
+      "line": 21,
+      "within": "",
+      "text": "wait; n=$(cat .copy*.out | grep -cx caught || :); cat .copy*.out | grep -vx caught || :"
+    }
+  ],
+  "opaque": {
+    "partial": 12,
+    "unsafe": 2
+  },
+  "problem": ""
+}

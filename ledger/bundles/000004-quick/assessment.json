@@ -1,0 +1,186 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000004/quick",
+  "title": "Fast FrodoKEM",
+  "run_id": "crypto-notes-000004-quick-20261224T214112Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "INCOMPLETE",
+  "reasons": [
+    "claim machine-code was not checked here: The proofs need Mathlib. They passed in the stored runs of the levels one and full, which were made from other files than these.",
+    "claim rust-proofs was not checked here: Verus, Aeneas and Mathlib are needed. Both passed in the stored full run, which was made from other files than these."
+  ],
+  "claims": [
+    {
+      "id": "time",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "recount:encapsulation, recount:liboqs, stage:generated/tables"
+    },
+    {
+      "id": "answers",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "stage:tests"
+    },
+    {
+      "id": "machine-code",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "The proofs need Mathlib. They passed in the stored runs of the levels one and full, which were made from other files than these."
+    },
+    {
+      "id": "rust-proofs",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "Verus, Aeneas and Mathlib are needed. Both passed in the stored full run, which was made from other files than these."
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "axiom",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "code/src/",
+      "detail": "external_body: contracts that Verus assumes of the assembly routines and of a few calls; the README says so",
+      "count": 35
+    },
+    {
+      "kind": "placeholder",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "code/src/",
+      "detail": "assume: assumptions of Kani harnesses, which bound a search and support no proof",
+      "count": 2
+    },
+    {
+      "kind": "skipped-test",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "code/",
+      "detail": "#[ignore]: 18 tests run in a child process of another test, and three need a special processor or a long time",
+      "count": 21
+    },
+    {
+      "kind": "stored-measurement",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "bench/raw/zen5.txt",
+      "detail": "the time is recomputed from the authors' records, and nothing was timed here",
+      "count": 1
+    },
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt, results/check-one.txt, results/check-quick.txt",
+      "detail": "the harness's own record.py finds that these stored runs were made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+      "count": 3
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "text",
+      "state": "PASS",
+      "seconds": 1,
+      "ignored": 0,
+      "needs": "",
+      "detail": "1 processor-s, 0.1 GB"
+    },
+    {
+      "name": "tests",
+      "state": "PASS",
+      "seconds": 37,
+      "ignored": 0,
+      "needs": "",
+      "detail": "24 processor-s, 0.4 GB"
+    },
+    {
+      "name": "generated/assembly",
+      "state": "PASS",
+      "seconds": 7,
+      "ignored": 0,
+      "needs": "",
+      "detail": "4 processor-s, 0.0 GB"
+    },
+    {
+      "name": "generated/schedules",
+      "state": "PASS",
+      "seconds": 3,
+      "ignored": 0,
+      "needs": "",
+      "detail": "2 processor-s, 0.0 GB"
+    },
+    {
+      "name": "generated/tables",
+      "state": "PASS",
+      "seconds": 2,
+      "ignored": 0,
+      "needs": "",
+      "detail": "1 processor-s, 0.0 GB"
+    },
+    {
+      "name": "taint/loaded-words",
+      "state": "PASS",
+      "seconds": 3,
+      "ignored": 0,
+      "needs": "",
+      "detail": "2 processor-s, 0.0 GB"
+    },
+    {
+      "name": "taint/shift-counts",
+      "state": "PASS",
+      "seconds": 1,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "records",
+      "state": "PASS",
+      "seconds": 2,
+      "ignored": 0,
+      "needs": "",
+      "detail": "1 processor-s, 0.0 GB"
+    },
+    {
+      "name": "records/proof-mutants",
+      "state": "PASS",
+      "seconds": 12,
+      "ignored": 0,
+      "needs": "",
+      "detail": "8 processor-s, 0.0 GB"
+    },
+    {
+      "name": "recount/encapsulation",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 108; the least stored time on Zen 5 in microseconds, 108.111, rounded, which gives 108"
+    },
+    {
+      "name": "recount/liboqs",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 445; the least stored time of liboqs, 445.303, rounded, which gives 445"
+    },
+    {
+      "name": "recount/stored-records",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "record.py says: check-full was made from other files; check-one was made from other files; check-quick was made from other files"
+    }
+  ],
+  "theorems": [],
+  "problem": "",
+  "seconds": 71,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

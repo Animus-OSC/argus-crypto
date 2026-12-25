@@ -1,0 +1,15 @@
+PASS recount/cores 0
+    the note says 10; counting the cores in the table gives 10
+PASS recount/libraries 0
+    the note says 25; counting the libraries in the table gives 25
+PASS recount/encoded 0
+    the note says 1.5; the median over 180 rows with encoded keys gives 1.5
+PASS recount/precomputed-mlkem 0
+    the note says 2.4; the median over 60 rows with precomputed keys gives 2.4
+PASS recount/precomputed-mldsa 0
+    the note says 2.3; the median over 60 rows with precomputed keys gives 2.3
+PASS recount/slower 0
+    the note says (8, 600); counting the rows of the two cold states in which another library is faster gives (8, 600)
+PASS recount/stored-records 0
+    record.py says: check-full was made from other files
+PASS

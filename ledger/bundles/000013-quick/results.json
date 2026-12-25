@@ -1,0 +1,195 @@
+{
+  "version": "argus.audit-results/v1",
+  "plan_sha256": "sha256:d0c2435d91d77a860200f38a4979ce01a95a4580a538916ce1d0e0a4a378f21f",
+  "run_id": "crypto-notes-000013-quick-20261224T202554Z",
+  "project_id": "crypto-notes:000013:quick",
+  "source_sha": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "stages": [
+    {
+      "stage_id": "source-pin",
+      "state": "PASS",
+      "exit_code": 0,
+      "checks_run": 120121,
+      "summary": "Every file of the pinned folders has the object name that the commit records",
+      "evidence": [
+        {
+          "path": "source.json",
+          "sha256": "sha256:58e6a3108f2028c81e63299b71a67f172cabc0b6c3ee36ceb12da6a7e4fa6755"
+        }
+      ]
+    },
+    {
+      "stage_id": "sandbox-controls",
+      "state": "PASS",
+      "exit_code": 0,
+      "checks_run": 3,
+      "summary": "In this sandbox the good fixture passes, the bad one fails and the isolation holds",
+      "evidence": [
+        {
+          "path": "controls.json",
+          "sha256": "sha256:15e605a679d95ac4f694933b2c33c63739feb5f0c66c65cc6ac73ec9e6611d52"
+        },
+        {
+          "path": "control-pass.receipt-v1.json",
+          "sha256": "sha256:7aa33acf473d21332ad9638f084b8799ffff41ce9bee41855112f0cddb641fb8"
+        },
+        {
+          "path": "control-fail.receipt-v1.json",
+          "sha256": "sha256:bb2c8b23196b2e69aaa268eaf5653be38f74a1e468198f2d460eed98c6dafcda"
+        }
+      ]
+    },
+    {
+      "stage_id": "proof-scan",
+      "state": "PASS",
+      "exit_code": 0,
+      "checks_run": 3865,
+      "summary": "All files with rules were read; the hits count as exemptions or as open questions",
+      "evidence": [
+        {
+          "path": "scan.json",
+          "sha256": "sha256:30ea407063baf60d7709e240231804c513df847b2fb06c414b0990eaedc9d9ac"
+        }
+      ]
+    },
+    {
+      "stage_id": "claim-map",
+      "state": "PASS",
+      "exit_code": 0,
+      "checks_run": 4,
+      "summary": "Every quoted claim and limit stands at its line of the pinned source",
+      "evidence": [
+        {
+          "path": "claims.json",
+          "sha256": "sha256:5e4e1eabf428bed641b7d90eb326a0cfee5b085b39cb8709aa3505d7c1b08215"
+        }
+      ]
+    },
+    {
+      "stage_id": "harness-inventory",
+      "state": "NOT_RUN",
+      "exit_code": null,
+      "checks_run": 0,
+      "summary": "Not started: harness: it was not started: missing: memory",
+      "evidence": [
+        {
+          "path": "harness.out",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "harness.err",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "execution.json",
+          "sha256": "sha256:18ce5a09f168d30f927256fcf9be718b8a031e1e1faf803adabae38f323f787d"
+        }
+      ]
+    },
+    {
+      "stage_id": "check:text",
+      "state": "NOT_RUN",
+      "exit_code": null,
+      "checks_run": 0,
+      "summary": "Not reported",
+      "evidence": [
+        {
+          "path": "harness.out",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "harness.err",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "execution.json",
+          "sha256": "sha256:18ce5a09f168d30f927256fcf9be718b8a031e1e1faf803adabae38f323f787d"
+        }
+      ]
+    },
+    {
+      "stage_id": "check:generated:short",
+      "state": "NOT_RUN",
+      "exit_code": null,
+      "checks_run": 0,
+      "summary": "Not reported",
+      "evidence": [
+        {
+          "path": "harness.out",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "harness.err",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "execution.json",
+          "sha256": "sha256:18ce5a09f168d30f927256fcf9be718b8a031e1e1faf803adabae38f323f787d"
+        }
+      ]
+    },
+    {
+      "stage_id": "check:tests:table-vrf",
+      "state": "NOT_RUN",
+      "exit_code": null,
+      "checks_run": 0,
+      "summary": "Not reported",
+      "evidence": [
+        {
+          "path": "harness.out",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "harness.err",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "execution.json",
+          "sha256": "sha256:18ce5a09f168d30f927256fcf9be718b8a031e1e1faf803adabae38f323f787d"
+        }
+      ]
+    },
+    {
+      "stage_id": "check:generated:lists",
+      "state": "NOT_RUN",
+      "exit_code": null,
+      "checks_run": 0,
+      "summary": "Not reported",
+      "evidence": [
+        {
+          "path": "harness.out",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "harness.err",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "execution.json",
+          "sha256": "sha256:18ce5a09f168d30f927256fcf9be718b8a031e1e1faf803adabae38f323f787d"
+        }
+      ]
+    },
+    {
+      "stage_id": "check:records",
+      "state": "NOT_RUN",
+      "exit_code": null,
+      "checks_run": 0,
+      "summary": "Not reported",
+      "evidence": [
+        {
+          "path": "harness.out",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "harness.err",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "execution.json",
+          "sha256": "sha256:18ce5a09f168d30f927256fcf9be718b8a031e1e1faf803adabae38f323f787d"
+        }
+      ]
+    }
+  ]
+}

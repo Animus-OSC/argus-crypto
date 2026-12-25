@@ -1,0 +1,21 @@
+{
+  "started": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "cancelled": false,
+  "truncated": false,
+  "uncertain": false,
+  "started_at": "2026-12-25T13:36:22.370138105Z",
+  "finished_at": "2026-12-25T13:41:41.208425346Z",
+  "argv": [
+    "/usr/bin/bash",
+    "check.sh",
+    "quick",
+    "Fips202",
+    "Fips203",
+    "Fips204",
+    "Fips205"
+  ],
+  "oom_kills": 0,
+  "refusal": ""
+}

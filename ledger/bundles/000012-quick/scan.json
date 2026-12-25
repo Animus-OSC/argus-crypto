@@ -1,0 +1,371 @@
+{
+  "files": 14702,
+  "hits": [
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "code/keys/hash-key-blinding/circuits/RowTerms.lean",
+      "line": 7,
+      "within": "RowTerms.addr",
+      "text": "@[implemented_by addrImpl] opaque addr {α : Type} (x : α) : USize"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/recursion/shared-challenge-batch-proofs/prover/tests/wallet.rs",
+      "line": 6,
+      "within": "",
+      "text": "#[test] #[ignore] fn span() { let mut bad = 0; let n = 1_000_000u64; for i in 0..n { let (l3, l4) = (lag(6, f(2*i+1000)), lag(5, f(2*i+1001)));"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "code/sets/pruned-epoch-nonspend/value/run.sh",
+      "line": 63,
+      "within": "",
+      "text": "echo -n \"inline$k without one constraint (${kind,,}) \"; tower/bin/inlinereads check $k cut.circ cut.exp inline$k.adv || true"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/shared/cell-prototype/sigrows/src/line.rs",
+      "line": 97,
+      "within": "",
+      "text": "#[test] #[ignore] fn print_vectors() { for z in [Four, Three] { for (s, m) in [(\"seed0\", [1, 2, 3, 4]), (\"seed1\", [18446744073709551615, 0, 7, 92233720368547758…"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/shared/cell-prototype/sigrows/tests/line_gadget.rs",
+      "line": 25,
+      "within": "",
+      "text": "#[test] #[ignore] fn print_hints() { for l in include_str!(\"../line_vectors.txt\").lines().filter(|l| l.starts_with(\"Four\")) { let w: Vec\u003cu64\u003e = l.split(' ').ski…"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "code/shared/device-shell/lean/Agree.lean",
+      "line": 6,
+      "within": "glue",
+      "text": "@[extern \"glue\"] opaque glue (op : UInt32) (a b : @\u0026 ByteArray) : ByteArray"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "code/shared/lean-native/Oracle.lean",
+      "line": 6,
+      "within": "Native.blake2b",
+      "text": "@[extern \"note_blake2b\"] opaque blake2b (s0 s1 : UInt64) (m : @\u0026 ByteArray) : ByteArray"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "code/shared/lean-native/Oracle.lean",
+      "line": 7,
+      "within": "Native.products",
+      "text": "@[extern \"note_products\"] opaque products : BaseIO UInt64"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "code/shared/recursive-proof/prover/src/high.rs",
+      "line": 93,
+      "within": "",
+      "text": "Node::Xor(..) =\u003e unimplemented!(\"sums of nodes\"),"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "code/short-proofs/graded-tower-seal/proofs/run.sh",
+      "line": 27,
+      "within": "",
+      "text": "for g in 0 1 2; do $T/proofs/bin/pay16384 graded tower wide.2 $g 1 part 2\u003e /dev/null || true; done; } \u003e $H/quorums.out;;"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "code/systems/proof-tower-machine-checks/Advice/CircuitText.lean",
+      "line": 44,
+      "within": "Advice.CircuitText.toProg",
+      "text": "@[implemented_by toProgImpl] def toProg (_s : Stm) (_first : List Tm) : Prog × List Nat := (⟨#[], [], [], []⟩, [])"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "code/systems/proof-tower-machine-checks/Advice/Common.lean",
+      "line": 16,
+      "within": "Advice.addr",
+      "text": "@[implemented_by addrImpl] opaque addr {α : Type} (x : α) : ℕ"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "code/systems/recursive-design-exchanged-parts/slh-recursion/src/registry.rs",
+      "line": 30,
+      "within": "",
+      "text": "_ =\u003e unimplemented!(\"shapes for this variant\"),"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "code/systems/recursive-machine-checks/zero_weight.sh",
+      "line": 16,
+      "within": "",
+      "text": "${CHECK:-python3 \"$here/../../../lean/build.py\" --exe systems/recursive-machine-checks/tools/Check.lean} $t/faulty \u003e $t/check.out || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "code/systems/tower-specification/circuits/run.sh",
+      "line": 26,
+      "within": "",
+      "text": "$H/history/bin/history4096 $ID inputs pay/again V.vars $(($(stat -c %s pay/again/reads.index) / 16)) pay/again/child.vars \u003e /dev/null 2\u003e\u00261 || true # some are fa…"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "code/wallets/scan-stateless-wallet/scan/run.sh",
+      "line": 15,
+      "within": "",
+      "text": "build/less test \u003e build/less.out || :"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/keys/either-order-signing/SigningProofs/HeadlineTheorems.lean",
+      "line": 95,
+      "within": "EitherOrderSigning.frontFixed",
+      "text": "stop y := κ.stop (x y.i).1 (κ.kl y.pid y.bd (y.r _ G))"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/keys/either-order-signing/SigningProofs/HeadlineTheorems.lean",
+      "line": 130,
+      "within": "EitherOrderSigning.frontChosen",
+      "text": "stop y := κ.stop (x y.1.y.i).1 (κ.kl y.1.y.pid y.1.y.bd (κ.r y.1.y.pid y.1.sr y.1.y.a))"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/keys/either-order-signing/SigningProofs/Instances.lean",
+      "line": 287,
+      "within": "EitherOrderSigning.ManyMessageSet.env",
+      "text": "stop _ _ o := match o.1 with | .ok .. =\u003e true | _ =\u003e false"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/quantum-proofs/quantum-oracle-kit/OracleKit/Commit.lean",
+      "line": 54,
+      "within": "OracleKit.Prog.open_leaves",
+      "text": "(P.andThen (step (.release Z) fun _ =\u003e stop)).sum (fun _ _ =\u003e 0) (fun c =\u003e wt (E c.lab) (c.ψ H H')) c"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/quantum-proofs/quantum-oracle-kit/OracleKit/Commit.lean",
+      "line": 55,
+      "within": "OracleKit.Prog.open_leaves",
+      "text": "= (P.andThen (step (.release Z') fun _ =\u003e stop)).sum (fun _ _ =\u003e 0) (fun c =\u003e wt (E c.lab) (c.ψ H G)) c'"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/quantum-proofs/quantum-oracle-kit/OracleKit/Commit.lean",
+      "line": 65,
+      "within": "OracleKit.Prog.open_close",
+      "text": "(P.andThen (step (.close Z) fun _ =\u003e stop)).views H' f V c = t * (P.andThen (step (.close Z') fun _ =\u003e stop)).views H' f' V c'"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/quantum-proofs/quantum-oracle-kit/OracleKit/Commit.lean",
+      "line": 65,
+      "within": "OracleKit.Prog.open_close",
+      "text": "(P.andThen (step (.close Z) fun _ =\u003e stop)).views H' f V c = t * (P.andThen (step (.close Z') fun _ =\u003e stop)).views H' f' V c'"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/quantum-proofs/quantum-oracle-kit/OracleKit/Resample.lean",
+      "line": 12,
+      "within": "OracleKit.Prog.releasing",
+      "text": "| stop =\u003e stop"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/quantum-proofs/quantum-oracle-kit/OracleKit/WideDefs.lean",
+      "line": 60,
+      "within": "OracleKit.Prog.body",
+      "text": "| stop =\u003e stop"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/shared/recursive-ledger/LedgerRules/GameSearch.lean",
+      "line": 9,
+      "within": "LedgerRules.FT.dec",
+      "text": "@[implemented_by FT.decImpl] opaque FT.dec (a b : FT) : Decidable (a = b)"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/shared/recursive-ledger/LedgerRules/HostileMoves.lean",
+      "line": 24,
+      "within": "LedgerRules.ChainCircuits.knows",
+      "text": "@[implemented_by knowsU] def knows (_ : Memo) (K : List FT) (t : FT) : Bool := FT.known K t"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/shared/recursive-ledger/LedgerRules/HostileMoves.lean",
+      "line": 51,
+      "within": "LedgerRules.ChainCircuits.archM",
+      "text": "@[implemented_by archU] def archM (ch : List (Blk FT)) : d.A := arch oF d.P d.H ch"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/shared/recursive-ledger/NonVacuity.lean",
+      "line": 15,
+      "within": "arM",
+      "text": "@[implemented_by arU] def arM (_ : Tb) (P : Par) (H : Hist) (ch : List (Blk FT)) : Arch FT (H.S FT) := arch oF P H ch"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/short-proofs/short-batch-proof/LoopCounting.lean",
+      "line": 271,
+      "within": "SamplingProcesses.collect",
+      "text": "stop s := K + 1 ≤ #s"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/short-proofs/short-batch-proof/LoopCounting.lean",
+      "line": 305,
+      "within": "SamplingProcesses.counter",
+      "text": "stop n := A \u003c n"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/signing/plain-signature-floors/SignatureFloors/InvariantBounds.lean",
+      "line": 84,
+      "within": "PlainSigFloors.Scheme.Inv.nextB",
+      "text": "stop ω ω' U h1 h2 := hi.next_Lam U h1 fun y hy =\u003e h2 y (Lam_sub_next ω U hy)"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/signing/plain-signature-floors/SignatureFloors/InvariantBoundsLemmas.lean",
+      "line": 77,
+      "within": "PlainSigFloors.Scheme.Inv.next",
+      "text": "stop ω ω' U h1 h2 := hi.next_Lam U h1 fun y hy =\u003e h2 y (Lam_sub_next ω U hy)"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/signing/plain-signature-floors/SignatureFloors/WorldInvariantBounds.lean",
+      "line": 78,
+      "within": "PlainSigFloors.Scheme.Inv.next",
+      "text": "stop ω ω' U h1 h2 := hi.next_Lam U h1 fun y hy =\u003e h2 y (Lam_sub_next ω U hy)"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/systems/lean-validator-trust/CodeScan/PlantedFaults.lean",
+      "line": 5,
+      "within": "ByteValidator.ScanKit.Plant.a",
+      "text": "@[implemented_by yes] def a (n : Nat) : Bool := n == 7"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "lean/systems/lean-validator-trust/CodeScan/PlantedFaults.lean",
+      "line": 10,
+      "within": "ByteValidator.ScanKit.Plant.e",
+      "text": "@[extern \"x\"] def e (n : Nat) : Bool := n == 7"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/systems/lean-validator-trust/Validator/LoopCounts.lean",
+      "line": 84,
+      "within": "ByteValidator.LoopCounts.halvings_count",
+      "text": "theorem halvings_count {stop} (s : 0 \u003c stop) : ∀ f g n, n ≤ 2 ^ f → f ≤ g → halvings stop g n = halvings stop f n"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/systems/lean-validator-trust/Validator/StepBounds.lean",
+      "line": 86,
+      "within": "ByteValidator.StepBounds.halvings_reach",
+      "text": "theorem halvings_reach {stop} (s : 0 \u003c stop) : ∀ f n, n ≤ 2 ^ f → halve (halvings stop f n) n ≤ stop"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/systems/prime-lean-checks/ExecutableRuns/LedgerVectors.lean",
+      "line": 75,
+      "within": "main",
+      "text": "IO.println s!\"{name}: {if lean then \"accepted\" else \"refused\"}{if lean ∧ stop ≠ \"\" then s!\" by Lean, refused by {stop}\" else \"\"}\""
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/systems/recursive-machine-checks/tools/ToProg.lean",
+      "line": 26,
+      "within": "Tools.toProg",
+      "text": "@[implemented_by toProgU] opaque toProg (s : Stm) (pc : List Nat) : Prog := ⟨#[], [], [], []⟩"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/wallets/fee-note-channel/games/PaymentGames/Syntax.lean",
+      "line": 233,
+      "within": "Pay.Proto",
+      "text": "xport : W → W → Dev W W := fun _ _ =\u003e stop \"none\""
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/wallets/fee-note-channel/games/PaymentGames/Syntax.lean",
+      "line": 240,
+      "within": "Pay.Proto",
+      "text": "tell : W → View W → Sent W → St → Host W W := fun _ _ _ _ =\u003e stop \"none\" -- key .outview: disclose one payment"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/wallets/fee-note-channel/games/PaymentGames/Syntax.lean",
+      "line": 241,
+      "within": "Pay.Proto",
+      "text": "verify : View W → W → Host W (W × Nat) := fun _ _ =\u003e stop \"none\" -- keyless: (fp, value)"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/wallets/fee-note-channel/games/PaymentGames/WindowProtocol.lean",
+      "line": 210,
+      "within": "Pay.FeeNoteProtocol.walk",
+      "text": "| 0, _, _, _ =\u003e stop \"fuel\""
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/wallets/fee-note-channel/games-own-tag/PaymentGames/WindowProtocol.lean",
+      "line": 217,
+      "within": "Pay.FeeNoteProtocol.walk",
+      "text": "| 0, _, _, _ =\u003e stop \"fuel\""
+    }
+  ],
+  "opaque": {
+    "opaque": 7,
+    "partial": 97,
+    "unsafe": 77
+  },
+  "problem": ""
+}

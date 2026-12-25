@@ -1,0 +1,3 @@
+PASS recount/stored-records 0
+    record.py says: check-full holds
+PASS

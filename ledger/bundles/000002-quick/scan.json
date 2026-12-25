@@ -1,0 +1,1339 @@
+{
+  "files": 6107,
+  "hits": [
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "bench/ct/scan/scan_test.go",
+      "line": 119,
+      "within": "",
+      "text": "t.Skip()"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "code/small/gen/a64search_test.go",
+      "line": 18,
+      "within": "",
+      "text": "t.Skip()"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "code/small/gen/chains_test.go",
+      "line": 79,
+      "within": "",
+      "text": "t.Skip(\"no catalogue\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "code/small/gen/open521search_test.go",
+      "line": 82,
+      "within": "",
+      "text": "t.Skip()"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/small/rust/src/compares.rs",
+      "line": 54,
+      "within": "",
+      "text": "#[ignore = \"needs 4 GiB of address space: make check-rust\"]"
+    },
+    {
+      "class": "placeholder",
+      "word": "assume",
+      "path": "code/small/rust/src/kani.rs",
+      "line": 11,
+      "within": "",
+      "text": "(0..9).for_each(|i| kani::assume(a[i] \u003c= (weight * MOST) \u003e\u003e (i / 8)));"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/small/rust/src/tests.rs",
+      "line": 206,
+      "within": "",
+      "text": "#[ignore = \"needs build/programs: make check-rust\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/small/rust/tests/openssl.rs",
+      "line": 190,
+      "within": "",
+      "text": "#[ignore = \"needs libcrypto.so.3: make check-rust\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/small/rust/tests/openssl.rs",
+      "line": 196,
+      "within": "",
+      "text": "#[ignore = \"needs libcrypto.so.3: make check-rust\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/small/rust/tests/secrets.rs",
+      "line": 143,
+      "within": "",
+      "text": "#[ignore = \"needs valgrind: make check-rust-taint\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/abi_amd64_test.go",
+      "line": 60,
+      "within": "",
+      "text": "t.Skip(\"the AVX2 units are not linked\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/abi_amd64_test.go",
+      "line": 62,
+      "within": "",
+      "text": "t.Skip(\"the jumps are rewritten\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/abi_amd64_test.go",
+      "line": 177,
+      "within": "",
+      "text": "t.Skip(\"other jumps\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "testing.Short",
+      "path": "go/cores_linux_amd64_test.go",
+      "line": 39,
+      "within": "",
+      "text": "if standard || race || testing.Short() || testing.CoverMode() != \"\" {"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/cores_linux_amd64_test.go",
+      "line": 40,
+      "within": "",
+      "text": "t.Skip(\"other code, or too slow\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/details_test.go",
+      "line": 81,
+      "within": "",
+      "text": "t.Skip(\"other code\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/details_test.go",
+      "line": 146,
+      "within": "",
+      "text": "t.Skip(\"this build does not run in the mode: \", err)"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/details_test.go",
+      "line": 239,
+      "within": "",
+      "text": "t.Skip(\"other code\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/details_test.go",
+      "line": 317,
+      "within": "",
+      "text": "t.Skip(\"other code\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/details_test.go",
+      "line": 380,
+      "within": "",
+      "text": "t.Skip(\"other code\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/details_test.go",
+      "line": 555,
+      "within": "",
+      "text": "t.Skip(\"no workspaces\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/drain_test.go",
+      "line": 118,
+      "within": "",
+      "text": "t.Skip(\"nothing is placed, or other frames\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/drain_test.go",
+      "line": 154,
+      "within": "",
+      "text": "t.Skip(\"nothing is placed\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/drain_test.go",
+      "line": 185,
+      "within": "",
+      "text": "t.Skip(\"nothing is placed, or other frames\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/ecdsa_test.go",
+      "line": 47,
+      "within": "",
+      "text": "t.Skip(\"all is left to the standard library\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/ecdsa_test.go",
+      "line": 315,
+      "within": "",
+      "text": "t.Skip(\"other code\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/ecdsa_test.go",
+      "line": 385,
+      "within": "",
+      "text": "t.Skip(\"other code\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/ecdsa_test.go",
+      "line": 435,
+      "within": "",
+      "text": "t.Skip(\"other code\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/ecdsa_test.go",
+      "line": 486,
+      "within": "",
+      "text": "t.Skip(\"shorter addresses\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/ecdsa_test.go",
+      "line": 570,
+      "within": "",
+      "text": "t.Skip(\"other code, or the race detector, which empties pools\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "testing.Short",
+      "path": "go/fuzz_test.go",
+      "line": 22,
+      "within": "",
+      "text": "count = map[bool]int{false: 100, true: 10}[testing.Short()]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/ifma_amd64_test.go",
+      "line": 279,
+      "within": "",
+      "text": "b.Skip(\"no AVX-512 IFMA\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/ifma_amd64_test.go",
+      "line": 322,
+      "within": "",
+      "text": "t.Skip(\"no AVX-512 IFMA\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/ifma_amd64_test.go",
+      "line": 350,
+      "within": "",
+      "text": "t.Skip(\"other code\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/noerase_test.go",
+      "line": 56,
+      "within": "",
+      "text": "t.Skip(\"other frames\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/noerase_test.go",
+      "line": 84,
+      "within": "",
+      "text": "t.Skip(\"other code, or other frames\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/noerase_test.go",
+      "line": 133,
+      "within": "",
+      "text": "t.Skip(\"other frames\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/profile_test.go",
+      "line": 16,
+      "within": "",
+      "text": "t.Skip(err)"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/purego_linux_amd64_test.go",
+      "line": 26,
+      "within": "",
+      "text": "t.Skip(\"other code\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/random_test.go",
+      "line": 29,
+      "within": "",
+      "text": "t.Skip(\"all is left to the standard library\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/registers_test.go",
+      "line": 49,
+      "within": "",
+      "text": "t.Skip(\"other code\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/registers_test.go",
+      "line": 84,
+      "within": "",
+      "text": "t.Skip(\"other code\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/registers_test.go",
+      "line": 120,
+      "within": "",
+      "text": "t.Skip(\"nothing to check on this processor\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/residue_test.go",
+      "line": 79,
+      "within": "",
+      "text": "t.Skip(err)"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/residue_test.go",
+      "line": 95,
+      "within": "",
+      "text": "t.Skip(\"other memory, or registers that are not cleared (README.md)\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/residue_test.go",
+      "line": 125,
+      "within": "",
+      "text": "t.Skip(\"other frames\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/residue_test.go",
+      "line": 197,
+      "within": "",
+      "text": "t.Skip(\"no IFMA\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/residue_test.go",
+      "line": 215,
+      "within": "",
+      "text": "t.Skip(\"other code\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/residue_test.go",
+      "line": 271,
+      "within": "",
+      "text": "t.Skip(\"other code\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/residue_test.go",
+      "line": 299,
+      "within": "",
+      "text": "t.Skip(\"other frames\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/residue_test.go",
+      "line": 356,
+      "within": "",
+      "text": "t.Skip(\"other frames\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/residue_test.go",
+      "line": 398,
+      "within": "",
+      "text": "t.Skip(\"other frames\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "testing.Short",
+      "path": "go/steps_linux_arm64_test.go",
+      "line": 30,
+      "within": "",
+      "text": "if standard || race || testing.Short() {"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/steps_linux_arm64_test.go",
+      "line": 31,
+      "within": "",
+      "text": "t.Skip(\"other code, or too slow\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "testing.Short",
+      "path": "go/trace_test.go",
+      "line": 110,
+      "within": "",
+      "text": "if standard || race || testing.Short() || testing.CoverMode() != \"\" {"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/trace_test.go",
+      "line": 111,
+      "within": "",
+      "text": "t.Skip(\"other code, or too slow\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "testing.Short",
+      "path": "go/vectors_test.go",
+      "line": 89,
+      "within": "",
+      "text": "if testing.Short() \u0026\u0026 !strings.Contains(name, fmt.Sprint(\"sha\", 8*c.hash.Size())) {"
+    },
+    {
+      "class": "skipped-test",
+      "word": "testing.Short",
+      "path": "go/vectors_test.go",
+      "line": 132,
+      "within": "",
+      "text": "if !testing.Short() || count%16 == 0 {"
+    },
+    {
+      "class": "skipped-test",
+      "word": "testing.Short",
+      "path": "go/vectors_test.go",
+      "line": 209,
+      "within": "",
+      "text": "if testing.Short() {"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/vectors_test.go",
+      "line": 210,
+      "within": "",
+      "text": "t.Skip(\"short\")"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "path": "go/want_test.go",
+      "line": 24,
+      "within": "",
+      "text": "t.Skip(why)"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "proofs/NistP/Cert/Inv/ArithCert.lean",
+      "line": 16,
+      "within": "NistP.Arith.evalCert",
+      "text": "@[implemented_by evalCertImpl] opaque evalCert (e : Lean.Expr) : TermElabM (List Cmd × Final)"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "proofs/NistP/Edge/Texts.lean",
+      "line": 54,
+      "within": "NistP.Edge.programOf",
+      "text": "@[implemented_by programOfImpl] opaque programOf (n : Name) : CoreM Program"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Edge/Time/Leaks.lean",
+      "line": 81,
+      "within": "NistP.Edge.Time.Leaks.all",
+      "text": "fun b h =\u003e not_quiet (List.all_eq_true.1 (by native_decide : (bodies.all fun b =\u003e leaks (text b)) = true) b h)"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/NistP/GoSmall/Asm/pairs.sh",
+      "line": 4,
+      "within": "",
+      "text": "for c in 384 521; do pairsx avx2.S $c pairs$c.fn pairs$c.txt | grep false || true; done"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/NistP/GoSmall/Asm/pairs.sh",
+      "line": 6,
+      "within": "",
+      "text": "ls Pairs*/*.stages | xargs -P ${J:-16} -I{} sh -c 'python3 ../../../tools-machine/stage.py lean {} -o $(dirname {})' | grep -v ': PROVED' || true"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "proofs/NistP/GoSmall/Check/SsaTry.lean",
+      "line": 48,
+      "within": "NistP.GoSmall.Trace.Ssa.tryRun",
+      "text": "@[implemented_by tryImpl] opaque tryRun (P : Linked) (s : S) (depth : Nat) : Except String (Tree × List String)"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/NistP/GoSmall/check.sh",
+      "line": 55,
+      "within": "",
+      "text": "{ xargs grep -LE '^(--|/-!) (Generated|Written) by' || true; } | xargs sha256sum \u003e $work/sums # all that is not written from the package"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Inversion/Exact384/Unit0.lean",
+      "line": 6,
+      "within": "NistP.Inversion.Exact384.unit0",
+      "text": "theorem unit0 : Tree.checkBits {} halfDelta 384 882 3 8 7 0 = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Inversion/Exact384/Unit1.lean",
+      "line": 6,
+      "within": "NistP.Inversion.Exact384.unit1",
+      "text": "theorem unit1 : Tree.checkBits {} halfDelta 384 882 3 8 7 1 = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Inversion/Exact384/Unit2.lean",
+      "line": 6,
+      "within": "NistP.Inversion.Exact384.unit2",
+      "text": "theorem unit2 : Tree.checkBits {} halfDelta 384 882 3 8 7 2 = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Inversion/Exact384/Unit3.lean",
+      "line": 6,
+      "within": "NistP.Inversion.Exact384.unit3",
+      "text": "theorem unit3 : Tree.checkBits {} halfDelta 384 882 3 8 7 3 = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Inversion/Exact384/Unit4.lean",
+      "line": 6,
+      "within": "NistP.Inversion.Exact384.unit4",
+      "text": "theorem unit4 : Tree.checkBits {} halfDelta 384 882 3 8 7 4 = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Inversion/Exact384/Unit5.lean",
+      "line": 6,
+      "within": "NistP.Inversion.Exact384.unit5",
+      "text": "theorem unit5 : Tree.checkBits {} halfDelta 384 882 3 8 7 5 = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Inversion/Exact384/Unit6.lean",
+      "line": 6,
+      "within": "NistP.Inversion.Exact384.unit6",
+      "text": "theorem unit6 : Tree.checkBits {} halfDelta 384 882 3 8 7 6 = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Inversion/Exact384/Zero0.lean",
+      "line": 6,
+      "within": "NistP.Inversion.Exact384.zero0",
+      "text": "theorem zero0 : Tree.checkBits {} halfDelta 384 884 1 8 3 0 = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Inversion/Exact384/Zero1.lean",
+      "line": 6,
+      "within": "NistP.Inversion.Exact384.zero1",
+      "text": "theorem zero1 : Tree.checkBits {} halfDelta 384 884 1 8 3 1 = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Inversion/Exact384/Zero2.lean",
+      "line": 6,
+      "within": "NistP.Inversion.Exact384.zero2",
+      "text": "theorem zero2 : Tree.checkBits {} halfDelta 384 884 1 8 3 2 = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "skipKernelTC",
+      "path": "proofs/NistP/Kernel/Cert.lean",
+      "line": 72,
+      "within": "NistP.Kernel.armResidues",
+      "text": "forRunning.set (·.setBool `debug.skipKernelTC true) -- for what is only run"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "proofs/NistP/Kernel/For/Plan.lean",
+      "line": 156,
+      "within": "NistP.Small.Plot.survey",
+      "text": "@[implemented_by surveyed] opaque survey (l : List Sample) : Option (Atoms × List Law × List Known)"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Machine/Compiled.lean",
+      "line": 3,
+      "within": "",
+      "text": "macro_rules | `(tactic| cert_decide) =\u003e `(tactic| native_decide)"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "proofs/NistP/Models/Link/ReplaySound.lean",
+      "line": 579,
+      "within": "NistP.Link.Job.passes",
+      "text": "@[implemented_by Job.accepts] def Job.passes (j : Job) (c : Cfg) (_ : Script) (fs : List Arith.Net.FStep) (res : List Arith.Net.Lin)"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "proofs/NistP/Models/Link/ReplaySound.lean",
+      "line": 587,
+      "within": "NistP.Link.Spec.passes",
+      "text": "@[implemented_by Spec.check] def Spec.passes (sp : Spec) (c : Cfg) (_ : Script) (_ _ : List Act) (fs : List Arith.Net.FStep)"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/P521Avx2/VtModel.lean",
+      "line": 101,
+      "within": "NistP.Models.P521Avx2.Vt.mul2Net_ok",
+      "text": "native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/P521Avx2/VtModel.lean",
+      "line": 106,
+      "within": "NistP.Models.P521Avx2.Vt.halfNet_ok",
+      "text": "native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/P521Avx2/VtRuns.lean",
+      "line": 41,
+      "within": "NistP.Models.P521Avx2.Vt.nets_ok",
+      "text": "native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/P521Avx2/VtRuns.lean",
+      "line": 48,
+      "within": "NistP.Models.P521Avx2.Vt.mul2Net_decided",
+      "text": "[3 ^ 300, 5 ^ 200 + 1, (multiple (7 ^ 150)).1, (multiple (7 ^ 150)).2]) = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/P521Avx2/VtRuns.lean",
+      "line": 53,
+      "within": "NistP.Models.P521Avx2.Vt.halfNet_decided",
+      "text": "(multiple (7 ^ 150)).2, (multiple (13 ^ 120)).1, (multiple (13 ^ 120)).2]) = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/P521Avx2/VtRuns.lean",
+      "line": 58,
+      "within": "NistP.Models.P521Avx2.Vt.coreMul2_decided",
+      "text": "(toList (coreMul2 (fixed 0) (3 ^ 300) (5 ^ 200 + 1) (multiple (7 ^ 150)))) = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/P521Avx2/VtRuns.lean",
+      "line": 62,
+      "within": "NistP.Models.P521Avx2.Vt.coreHalf_decided",
+      "text": "(multiple (7 ^ 150)) (multiple (13 ^ 120)))) = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P384Witnesses.lean",
+      "line": 56,
+      "within": "NistP.Models.Vartime.Witnesses384.tables_two",
+      "text": "theorem tables_two : [adx.1.sum2, portable.1.sum2].all two = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P384Witnesses.lean",
+      "line": 58,
+      "within": "NistP.Models.Vartime.Witnesses384.tables_four",
+      "text": "theorem tables_four : [adx.2.sum4, portable.2.sum4].all four = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P384Witnesses.lean",
+      "line": 60,
+      "within": "NistP.Models.Vartime.Witnesses384.ifma128_two",
+      "text": "theorem ifma128_two : two (p384Ifma128Steps (recode [7, 1, 10, 1])).sum2 = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P384Witnesses.lean",
+      "line": 62,
+      "within": "NistP.Models.Vartime.Witnesses384.ifma256_two",
+      "text": "theorem ifma256_two : two p384Ifma256Two = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P384Witnesses.lean",
+      "line": 64,
+      "within": "NistP.Models.Vartime.Witnesses384.ifma256_four",
+      "text": "theorem ifma256_four : four p384Ifma256Four = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P384Witnesses.lean",
+      "line": 66,
+      "within": "NistP.Models.Vartime.Witnesses384.ifma512_two",
+      "text": "theorem ifma512_two : two p384Ifma512Two = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P384Witnesses.lean",
+      "line": 68,
+      "within": "NistP.Models.Vartime.Witnesses384.ifma512_four",
+      "text": "theorem ifma512_four : four p384Ifma512Four = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P384Witnesses.lean",
+      "line": 70,
+      "within": "NistP.Models.Vartime.Witnesses384.avx2_two",
+      "text": "theorem avx2_two : two p384Avx2Two = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P384Witnesses.lean",
+      "line": 72,
+      "within": "NistP.Models.Vartime.Witnesses384.avx512f_four",
+      "text": "theorem avx512f_four : four p384Avx512fFour = true := by native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P384Witnesses.lean",
+      "line": 98,
+      "within": "NistP.Models.Vartime.Witnesses384.ifma128_four",
+      "text": "native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P384Witnesses.lean",
+      "line": 108,
+      "within": "NistP.Models.Vartime.Witnesses384.avx2_four",
+      "text": "native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P384Witnesses.lean",
+      "line": 119,
+      "within": "NistP.Models.Vartime.Witnesses384.avx512f_two",
+      "text": "native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P521Ifma256Net.lean",
+      "line": 79,
+      "within": "NistP.Models.Vartime.P521Ifma256.Model.witness",
+      "text": "native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P521Ifma512HalfNet.lean",
+      "line": 156,
+      "within": "NistP.Models.Vartime.P521Ifma512.HalfModel.witness",
+      "text": "native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P521Ifma512Net.lean",
+      "line": 105,
+      "within": "NistP.Models.Vartime.P521Ifma512.Model.witness",
+      "text": "native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P521Witnesses.lean",
+      "line": 33,
+      "within": "NistP.Models.Vartime.Witnesses.adx_one",
+      "text": "native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P521Witnesses.lean",
+      "line": 37,
+      "within": "NistP.Models.Vartime.Witnesses.adx_two",
+      "text": "native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P521Witnesses.lean",
+      "line": 42,
+      "within": "NistP.Models.Vartime.Witnesses.ifma128",
+      "text": "native_decide"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "path": "proofs/NistP/Models/Vartime/P521Witnesses.lean",
+      "line": 49,
+      "within": "NistP.Models.Vartime.Witnesses.avx512f_half",
+      "text": "native_decide"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/NistP/Small/A64/cut.sh",
+      "line": 7,
+      "within": "",
+      "text": "for c in 384 521; do LINKS=g521.links smallx64 machine.S $c ../Dump/neon$c.txt f$c.fn g$c.fn 0 1 2 9 10 \u0026 LINKS= smallx64 machine.S ${c}s ../Dump/sve$c.txt /dev…"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/NistP/Small/A64/cut.sh",
+      "line": 8,
+      "within": "",
+      "text": "EARLY=1 smallx64 machine.S 384w ../Dump/words384.txt /dev/null g384w.fn 9 5 0 | { grep -v ' -\u003e ' || :; }"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/NistP/Small/A64/cut.sh",
+      "line": 10,
+      "within": "",
+      "text": "ls *.stages | xargs -P8 -I{} python3 ../../../tools-machine/stage.py lean {} -o . | { grep -v \"^ \" || :; }"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/NistP/Small/A64/model.sh",
+      "line": 7,
+      "within": "",
+      "text": "PATH=$d:$PATH xcheck64 --vl=any -march=armv8.5-a+sve2 -I../../Machine/include machine.S \u003e $d/log || true; sed \"s/is not at its instruction/marks the end of a te…"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "proofs/NistP/Small/Check/Net.lean",
+      "line": 262,
+      "within": "NistP.Small.met",
+      "text": "@[implemented_by meet] opaque met (expected : Sig (Option Poly) (Option DT) → RTree (Option DT)) : Atoms := {}"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/NistP/Small/Dump/dump.sh",
+      "line": 4,
+      "within": "",
+      "text": "src() { ls c/*.c | grep -v curve.c; ls asm/*_$1.S 2\u003e /dev/null || true; }"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/NistP/Small/Seam/faults.sh",
+      "line": 7,
+      "within": "",
+      "text": "seamc $1 \"$sw\" NistP/Small/Dump/$1.txt $t/c /tmp/seam-$1 $t/c/fn check \u003e $t/out 2\u003e\u00261 || true; grep -q 'true\\|false' $t/out; n=$(grep -o false $t/out | wc -l); e…"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/NistP/Small/Seam/rerun.sh",
+      "line": 5,
+      "within": "",
+      "text": "lake build seamc stagex \u003e /dev/null; python3 NistP/Small/Seam/gen.py \u003e .lake/seam.log; grep -v ': PROVED' .lake/seam.log || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/NistP/Small/X86/model.sh",
+      "line": 5,
+      "within": "",
+      "text": "for cc in gcc clang; do for s in $w/stubs_*.S; do crosscheck --cc=$cc -I../../Machine/include machine.S $s || true; done; done | sed \"s|$w/||\" | tee $w/log; [ $…"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-aeneas/cosim.sh",
+      "line": 26,
+      "within": "",
+      "text": "ls part.* | xargs -P0 -n1 ./cosim \u003e result || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-aeneas/cosim.sh",
+      "line": 27,
+      "within": "",
+      "text": "grep -A2 differs result | cut -c1-2000 || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-aeneas/translate.sh",
+      "line": 42,
+      "within": "",
+      "text": "for d in $tmp/{plain,miri,*-*}/Fastp; do echo ${d#$tmp/}; diff \u003c(items $here/Fastp) \u003c(items $d) \u003e /dev/null || { echo \"differs: ${d#$tmp/}\"; diff \u003c(items $here/…"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "proofs/tools-eval/Test.lean",
+      "line": 13,
+      "within": "quoted",
+      "text": "@[implemented_by quoteImpl] opaque quoted (t : Term) : TermElabM Expr"
+    },
+    {
+      "class": "axiom",
+      "word": "axiom",
+      "path": "proofs/tools-eval/Trees.lean",
+      "line": 4,
+      "within": "a._native.control.ax_1",
+      "text": "axiom a._native.control.ax_1 : Tree.checkBits {} halfDelta 16 30 1 0 1 0 = true"
+    },
+    {
+      "class": "axiom",
+      "word": "axiom",
+      "path": "proofs/tools-eval/Trees.lean",
+      "line": 5,
+      "within": "b._native.control.ax_1",
+      "text": "axiom b._native.control.ax_1 : Tree.checkBits {} halfDelta 16 36 3 0 1 0 = true"
+    },
+    {
+      "class": "axiom",
+      "word": "axiom",
+      "path": "proofs/tools-eval/Trees.lean",
+      "line": 6,
+      "within": "c._native.control.ax_1",
+      "text": "axiom c._native.control.ax_1 : Tree.checkBits {} halfDelta 16 42 1 1 2 1 = true"
+    },
+    {
+      "class": "axiom",
+      "word": "axiom",
+      "path": "proofs/tools-eval/Trees.lean",
+      "line": 7,
+      "within": "d._native.control.ax_1",
+      "text": "axiom d._native.control.ax_1 : Tree.checkBits {P := 8, beta := 20} periodThree 24 58 1 0 1 0 = true"
+    },
+    {
+      "class": "axiom",
+      "word": "axiom",
+      "path": "proofs/tools-eval/Trees.lean",
+      "line": 8,
+      "within": "e._native.control.ax_1",
+      "text": "axiom e._native.control.ax_1 : Tree.checkBits {P := 8, beta := 20} periodThree 24 70 1 0 1 0 = true"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "proofs/tools-linked/Hw.lean",
+      "line": 12,
+      "within": "get",
+      "text": "@[extern \"hw_get\"] opaque get (b : @\u0026 ByteArray) (i : USize) : UInt64"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "proofs/tools-linked/Hw.lean",
+      "line": 13,
+      "within": "set",
+      "text": "@[extern \"hw_set\"] opaque set (b : ByteArray) (i : USize) (v : UInt64) : ByteArray"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "proofs/tools-linked/Hw.lean",
+      "line": 14,
+      "within": "diff",
+      "text": "@[extern \"hw_diff\"] opaque diff (a b : @\u0026 ByteArray) (w n : USize) : Array Nat"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "proofs/tools-linked/Hw.lean",
+      "line": 15,
+      "within": "hwStart",
+      "text": "@[extern \"hw_start\"] opaque hwStart (argv : @\u0026 Array String) : IO ByteArray"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "proofs/tools-linked/Hw.lean",
+      "line": 16,
+      "within": "hwMap",
+      "text": "@[extern \"hw_map\"] opaque hwMap (a n : UInt64) : IO Unit"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "proofs/tools-linked/Hw.lean",
+      "line": 17,
+      "within": "hwRead",
+      "text": "@[extern \"hw_read\"] opaque hwRead (a n : UInt64) (shared : Bool) : IO ByteArray"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "proofs/tools-linked/Hw.lean",
+      "line": 18,
+      "within": "hwWrite",
+      "text": "@[extern \"hw_write\"] opaque hwWrite (a : UInt64) (b : @\u0026 ByteArray) : IO Unit"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "proofs/tools-linked/Hw.lean",
+      "line": 19,
+      "within": "hwGen",
+      "text": "@[extern \"hw_gen\"] opaque hwGen (seed t : UInt64) (fp : Bool) (consts : @\u0026 ByteArray) (a n : UInt64) : IO ByteArray"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "proofs/tools-linked/Hw.lean",
+      "line": 20,
+      "within": "rnd",
+      "text": "@[extern \"hw_rnd\"] opaque rnd : IO UInt64"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "proofs/tools-linked/Hw.lean",
+      "line": 21,
+      "within": "hwStep",
+      "text": "@[extern \"hw_step\"] opaque hwStep (pre : @\u0026 ByteArray) (pc n : UInt64) (df : Bool) : IO ByteArray"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "proofs/tools-linked/Hw.lean",
+      "line": 22,
+      "within": "hwNext",
+      "text": "@[extern \"hw_next\"] opaque hwNext (n : UInt64) : IO ByteArray"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "proofs/tools-linked/Hw.lean",
+      "line": 23,
+      "within": "hwRun",
+      "text": "@[extern \"hw_run\"] opaque hwRun : IO ByteArray"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "proofs/tools-linked/Hw.lean",
+      "line": 24,
+      "within": "hwMasks",
+      "text": "@[extern \"hw_masks\"] opaque hwMasks (fp sr : UInt64) : IO Unit"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "proofs/tools-linked/Hw.lean",
+      "line": 25,
+      "within": "hwUntil",
+      "text": "@[extern \"hw_until\"] opaque hwUntil (at' : @\u0026 ByteArray) : IO ByteArray"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "proofs/tools-linked/Hw.lean",
+      "line": 54,
+      "within": "base",
+      "text": "@[extern \"hw_base\"] opaque base : Unit → UInt64"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-linked/again.sh",
+      "line": 6,
+      "within": "",
+      "text": "{ grep -h ^MISSED $o/$m.txt || :; } | LC_ALL=C sort -u \u003e $o/missed; $H questions $vl $o/missed | python3 ask.py \u003e $o/ask-$m.txt; $H replay $o/ask-$m.txt -- ./$3…"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-linked/again.sh",
+      "line": 7,
+      "within": "",
+      "text": "sed -n 's/^STILL [a-z]* //p' $o/replay-$m.txt \u003e $o/still; { grep -v '=\u003e info' $o/still || :; } \u003e $o/missed"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-linked/again.sh",
+      "line": 10,
+      "within": "",
+      "text": "{ grep -E \"page=$(printf %x $((0x$b + 0x1000)))( |$)\" $o/placed; [ $b != 20000000 ] || grep -v page= $o/placed | grep -v ^ASKED; } \u003e $o/missed || :"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-linked/again.sh",
+      "line": 13,
+      "within": "",
+      "text": "left=$(wc -l \u003c $o/still) info=$(grep -c '=\u003e info' $o/still || :) caught=$(awk '/^REPLAYED/ {n += $4} END {print n + 0}' $o/left-$m.txt)"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-linked/real.sh",
+      "line": 11,
+      "within": "",
+      "text": "cat $o/real.[TE]* \u003e $o/real.txt; rm $o/real.[TE]*; python3 sum.py $o \u003e $o/sum.txt; tail -qn1 $o/ask-* $o/replay-* $o/left-* \u003e\u003e $o/sum.txt 2\u003e /dev/null || :"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "proofs/tools-machine/Audit.lean",
+      "line": 18,
+      "within": "constant",
+      "text": "@[implemented_by constantImpl] opaque constant (α) (env : Environment) (type : Expr) (c : Name) : IO α"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorryAx",
+      "path": "proofs/tools-machine/Audit.lean",
+      "line": 118,
+      "within": "constants",
+      "text": "if (ci.value? (allowOpaque := true)).any (·.getUsedConstants.contains ``sorryAx) then say s!\"AUDIT sorry {c} in {modOf env c}\""
+    },
+    {
+      "class": "compiler-trust",
+      "word": "reduceBool",
+      "path": "proofs/tools-machine/Audit.lean",
+      "line": 119,
+      "within": "constants",
+      "text": "if (ci.type :: (ci.value? (allowOpaque := true)).toList).any (·.getUsedConstants.any [``Lean.ofReduceBool, ``Lean.ofReduceNat, ``Lean.trustCompiler].contains) …"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "reduceBool",
+      "path": "proofs/tools-machine/Audit.lean",
+      "line": 119,
+      "within": "constants",
+      "text": "if (ci.type :: (ci.value? (allowOpaque := true)).toList).any (·.getUsedConstants.any [``Lean.ofReduceBool, ``Lean.ofReduceNat, ``Lean.trustCompiler].contains) …"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-machine/fuzz/run_forms.sh",
+      "line": 5,
+      "within": "",
+      "text": "{ as -o /dev/null all.s 2\u003e\u00261 || :; } | sed -n 's/^all.s:\\([0-9]*\\): .*/\\1/p' \u003e refused.txt; head -n -2 all.s | awk 'NR==FNR {bad[$1]; next} !(FNR in bad)' refus…"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorryAx",
+      "path": "proofs/tools-machine/second/Replay.lean",
+      "line": 18,
+      "within": "barred",
+      "text": "def barred : List Name := [``sorryAx, ``Lean.ofReduceBool, ``Lean.ofReduceNat,"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "reduceBool",
+      "path": "proofs/tools-machine/second/Replay.lean",
+      "line": 18,
+      "within": "barred",
+      "text": "def barred : List Name := [``sorryAx, ``Lean.ofReduceBool, ``Lean.ofReduceNat,"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "reduceBool",
+      "path": "proofs/tools-machine/second/Replay.lean",
+      "line": 19,
+      "within": "barred",
+      "text": "``Lean.trustCompiler, ``Lean.reduceBool, ``Lean.reduceNat]"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "reduceBool",
+      "path": "proofs/tools-machine/second/Replay.lean",
+      "line": 19,
+      "within": "barred",
+      "text": "``Lean.trustCompiler, ``Lean.reduceBool, ``Lean.reduceNat]"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "reduceBool",
+      "path": "proofs/tools-machine/second/Replay.lean",
+      "line": 19,
+      "within": "barred",
+      "text": "``Lean.trustCompiler, ``Lean.reduceBool, ``Lean.reduceNat]"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-machine/verify.sh",
+      "line": 49,
+      "within": "",
+      "text": "grep ' Built ' .lake/build.log \u003e\u003e .lake/record/times$name || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-machine/verify.sh",
+      "line": 52,
+      "within": "",
+      "text": "LEAN_STACK_SIZE_KB=8000000 LEAN_NUM_THREADS=2 $LAKE build $m \u003e .lake/again.log 2\u003e\u00261 || true; grep ' Built ' .lake/again.log \u003e\u003e .lake/record/times$name || true; …"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-machine/verify.sh",
+      "line": 52,
+      "within": "",
+      "text": "LEAN_STACK_SIZE_KB=8000000 LEAN_NUM_THREADS=2 $LAKE build $m \u003e .lake/again.log 2\u003e\u00261 || true; grep ' Built ' .lake/again.log \u003e\u003e .lake/record/times$name || true; …"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-machine/verify.sh",
+      "line": 73,
+      "within": "",
+      "text": "rm -f .lake/record/new; [ -z \"$*\" ] || : \u003e .lake/record/new; $stage record audit; $stage record files"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-machine/verify.sh",
+      "line": 92,
+      "within": "",
+      "text": "'') match; build; (replay) || true; (aeneas) || true; (audit) || true; (vectors) || true; verdict;;"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-machine/verify.sh",
+      "line": 92,
+      "within": "",
+      "text": "'') match; build; (replay) || true; (aeneas) || true; (audit) || true; (vectors) || true; verdict;;"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-machine/verify.sh",
+      "line": 92,
+      "within": "",
+      "text": "'') match; build; (replay) || true; (aeneas) || true; (audit) || true; (vectors) || true; verdict;;"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "proofs/tools-machine/verify.sh",
+      "line": 92,
+      "within": "",
+      "text": "'') match; build; (replay) || true; (aeneas) || true; (audit) || true; (vectors) || true; verdict;;"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "writeup/keep.sh",
+      "line": 18,
+      "within": "",
+      "text": "if [ -z \"${CHECK:-}\" ]; then cat \"$B/.new\" \u003e \"$keep_to\"; else diff \"$keep_to\" \"$B/.new\" || :; fi"
+    }
+  ],
+  "opaque": {
+    "opaque": 32,
+    "partial": 137,
+    "unsafe": 240
+  },
+  "problem": ""
+}

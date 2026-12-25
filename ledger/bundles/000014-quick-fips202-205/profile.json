@@ -1,0 +1,213 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000014/quick-fips202-205",
+  "title": "NIST and IETF standards in Lean: FIPS 202 to 205",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000014-standards",
+  "trees": {
+    "notes/000014-standards": "556cf58844f83414d1e6d36243d6db50a4ac5002",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [
+      "Fips202",
+      "Fips203",
+      "Fips204",
+      "Fips205"
+    ],
+    "project": "",
+    "umbrella": [],
+    "script": "note-000014.py",
+    "script_sha256": "sha256:6b0b8fd8946b8892887a9d8c389903797eff44e6718ce2b86166eb18025d550f",
+    "tools": [
+      "py-000014",
+      "lean-4.34.1"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 1900,
+    "wall_seconds": 7200,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "tests/needs",
+      "kind": "unit"
+    },
+    {
+      "name": "audit/words",
+      "kind": "static"
+    },
+    {
+      "name": "build/definitions",
+      "kind": "build"
+    },
+    {
+      "name": "audit/declarations",
+      "kind": "static"
+    },
+    {
+      "name": "tests/clauses-Fips202",
+      "kind": "unit"
+    },
+    {
+      "name": "vectors/Fips202",
+      "kind": "integration"
+    },
+    {
+      "name": "tests/clauses-Fips203",
+      "kind": "unit"
+    },
+    {
+      "name": "vectors/Fips203",
+      "kind": "integration"
+    },
+    {
+      "name": "tests/clauses-Fips204",
+      "kind": "unit"
+    },
+    {
+      "name": "vectors/Fips204",
+      "kind": "integration"
+    },
+    {
+      "name": "tests/clauses-Fips205",
+      "kind": "unit"
+    },
+    {
+      "name": "vectors/Fips205",
+      "kind": "integration"
+    },
+    {
+      "name": "recount/documents",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/clause-tables",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/sentences",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/stored-records",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "",
+      "count": 8,
+      "exempts": false,
+      "reason": "read in review: a later line tests the output or the state, or the command only cleans up, lists or cuts text"
+    }
+  ],
+  "claims": [
+    {
+      "id": "documents",
+      "quote": {
+        "file": "notes/000014-standards/README.md",
+        "line": 9,
+        "text": "It covers 88 documents: 31 publications of NIST, 55 RFCs"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "recount:documents",
+        "recount:clause-tables"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "clauses",
+      "quote": {
+        "file": "notes/000014-standards/README.md",
+        "line": 15,
+        "text": "in which every numbered clause gets a row saying where the Lean departs from the words"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "stage:tests/clauses-Fips202",
+        "stage:tests/clauses-Fips203",
+        "stage:tests/clauses-Fips204",
+        "stage:tests/clauses-Fips205"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "facts",
+      "quote": {
+        "file": "notes/000014-standards/README.md",
+        "line": 16,
+        "text": "**Proofs of facts that the documents assert or rely on**"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The theorems need Mathlib. They passed in the stored full run, which was made from other files than these."
+    },
+    {
+      "id": "comparisons",
+      "quote": {
+        "file": "notes/000014-standards/README.md",
+        "line": 18,
+        "text": "**Proofs of equality with Lean specifications from other projects**"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The comparisons need Mathlib and the other projects. They passed in the stored full run, which was made from other files than these."
+    },
+    {
+      "id": "vectors",
+      "quote": {
+        "file": "notes/000014-standards/README.md",
+        "line": 20,
+        "text": "together with published test vectors and comparisons with outside implementations"
+      },
+      "headline": false,
+      "support": "check",
+      "evidence": [
+        "stage:vectors/Fips202",
+        "stage:vectors/Fips203",
+        "stage:vectors/Fips204",
+        "stage:vectors/Fips205"
+      ],
+      "limit": null,
+      "gap": ""
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "part-of-the-documents",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "check.sh quick",
+      "detail": "clauses and vectors were checked for 4 of the 88 documents, FIPS 202 to 205",
+      "count": 84
+    },
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt",
+      "count": 1,
+      "detail": "the harness's own record.py finds that this stored run was made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)"
+    }
+  ],
+  "notes": [
+    "The note says that no proof can show that a definition means what its clause means. SOUNDNESS.md counts 401 sentences whose condition the definitions miss, and estimates 80 to 170 further gaps. With documents named, check.sh leaves out its stages text and generated."
+  ]
+}

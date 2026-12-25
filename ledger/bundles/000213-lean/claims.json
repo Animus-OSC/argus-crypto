@@ -1,0 +1,26 @@
+[
+  {
+    "id": "theorem",
+    "file": "notes/000213-additive-basis-conjecture-proof/README.md",
+    "line": 9,
+    "found": true
+  },
+  {
+    "id": "conjecture",
+    "file": "notes/000213-additive-basis-conjecture-proof/README.md",
+    "line": 7,
+    "found": true
+  },
+  {
+    "id": "prime-powers",
+    "file": "notes/000213-additive-basis-conjecture-proof/README.md",
+    "line": 11,
+    "found": true
+  },
+  {
+    "id": "nothing-assumed",
+    "file": "notes/000213-additive-basis-conjecture-proof/lean/README.md",
+    "line": 10,
+    "found": true
+  }
+]

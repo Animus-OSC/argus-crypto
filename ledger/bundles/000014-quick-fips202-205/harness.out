@@ -1,0 +1,13 @@
+PASS tests/needs 0 (0 processor-s, 0.0 GB)
+PASS audit/words 0 (0 processor-s, 0.0 GB)
+PASS build/definitions 119 (152 processor-s, 1.6 GB)
+PASS audit/declarations 20 (5 processor-s, 1.3 GB)
+PASS tests/clauses-Fips202 0 (0 processor-s, 0.0 GB)
+PASS vectors/Fips202 37 (36 processor-s, 0.6 GB)
+PASS tests/clauses-Fips203 0 (0 processor-s, 0.0 GB)
+PASS vectors/Fips203 23 (23 processor-s, 0.6 GB)
+PASS tests/clauses-Fips204 1 (0 processor-s, 0.0 GB)
+PASS vectors/Fips204 76 (77 processor-s, 0.7 GB)
+PASS tests/clauses-Fips205 0 (0 processor-s, 0.0 GB)
+PASS vectors/Fips205 43 (44 processor-s, 0.6 GB)
+PASS

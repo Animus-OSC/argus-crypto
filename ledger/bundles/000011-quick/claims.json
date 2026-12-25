@@ -1,0 +1,26 @@
+[
+  {
+    "id": "size",
+    "file": "notes/000011-bitcoin-upgrade/README.md",
+    "line": 15,
+    "found": true
+  },
+  {
+    "id": "vectors",
+    "file": "notes/000011-bitcoin-upgrade/README.md",
+    "line": 63,
+    "found": true
+  },
+  {
+    "id": "lean",
+    "file": "notes/000011-bitcoin-upgrade/README.md",
+    "line": 73,
+    "found": true
+  },
+  {
+    "id": "faest-reference",
+    "file": "notes/000011-bitcoin-upgrade/README.md",
+    "line": 67,
+    "found": true
+  }
+]

@@ -1,0 +1,93 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000009/quick",
+  "title": "Password-protected secret sharing from hashes",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000009-hash-based-ppss",
+  "trees": {
+    "notes/000009-hash-based-ppss": "69323575f720a506de8de06c27cfc3d726345607",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "stored-records.py",
+    "script_sha256": "sha256:e046503b32c79ddd64dbea6555a27c91f6cbac653eb59b04499ef5e1c9a4019d",
+    "tools": [],
+    "env": {},
+    "processor": [],
+    "memory_mb": 900,
+    "wall_seconds": 1800,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "text",
+      "kind": "static"
+    },
+    {
+      "name": "tests/programs",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/protocols",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/search",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/replay",
+      "kind": "unit"
+    },
+    {
+      "name": "records",
+      "kind": "static"
+    },
+    {
+      "name": "recount/stored-records",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [],
+  "claims": [
+    {
+      "id": "bytes",
+      "quote": {
+        "file": "notes/000009-hash-based-ppss/README.md",
+        "line": 9,
+        "text": "its messages total 102 bytes per server"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "stage:tests/programs"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "lean",
+      "quote": {
+        "file": "notes/000009-hash-based-ppss/README.md",
+        "line": 11,
+        "text": "also have [proofs in Lean](#proofs-in-lean-and-tests)"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The proofs need Mathlib and about 6 GB. The stored full record reports them as passed."
+    }
+  ],
+  "exemptions": [],
+  "notes": [
+    "The quick level replays the attacks on the protocol models and compares every printed figure with code/*.out."
+  ]
+}

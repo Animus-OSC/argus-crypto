@@ -1,0 +1,16 @@
+{
+  "started": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "cancelled": false,
+  "truncated": false,
+  "uncertain": false,
+  "started_at": "2026-12-24T21:37:07.536508194Z",
+  "finished_at": "2026-12-24T21:37:44.283743655Z",
+  "argv": [
+    "/usr/bin/bash",
+    "/mnt/note-000007-xsave.sh"
+  ],
+  "oom_kills": 0,
+  "refusal": ""
+}

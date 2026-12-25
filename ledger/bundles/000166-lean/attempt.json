@@ -1,0 +1,8 @@
+{
+  "plan_sha256": "sha256:d1212d7e1756508dd62fec0c7ba4735826e6d9ade84d7df3474f654bb1cda576",
+  "profile": "crypto-notes/000166/lean",
+  "reserved_at": "2026-12-25T14:10:02.97442553Z",
+  "run_id": "crypto-notes-000166-lean-20261225T141002Z",
+  "tool": "argus-verify/0.1.0",
+  "version": "argus.crypto-attempt/v1"
+}

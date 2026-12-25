@@ -1,0 +1,111 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000010/quick",
+  "title": "One security argument for many threshold protocols",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000010-single-framework",
+  "trees": {
+    "notes/000010-single-framework": "0d0de93ba59d2a1d0d860acf1a6a527cf15f78d4",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000014-standards": "556cf58844f83414d1e6d36243d6db50a4ac5002"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "stored-records.py",
+    "script_sha256": "sha256:e046503b32c79ddd64dbea6555a27c91f6cbac653eb59b04499ef5e1c9a4019d",
+    "tools": [],
+    "env": {},
+    "processor": [],
+    "memory_mb": 900,
+    "wall_seconds": 1800,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "text",
+      "kind": "static"
+    },
+    {
+      "name": "tests/figures",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/names",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/recursion",
+      "kind": "unit"
+    },
+    {
+      "name": "generated",
+      "kind": "static"
+    },
+    {
+      "name": "records",
+      "kind": "static"
+    },
+    {
+      "name": "recount/stored-records",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "prefix": "lean/Frm/",
+      "count": 7,
+      "exempts": false,
+      "reason": "a field of the note's own structure, not Lean's tactic"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "writeup/build.sh",
+      "count": 1,
+      "exempts": false,
+      "reason": "prints layout warnings of the paper"
+    }
+  ],
+  "claims": [
+    {
+      "id": "lean",
+      "quote": {
+        "file": "notes/000010-single-framework/README.md",
+        "line": 12,
+        "text": "The theorems have Lean 4 proofs that import only the Lean distribution"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The build took 5,384 processor-seconds and 8.2 GB in the stored full record, more than this host has."
+    },
+    {
+      "id": "names",
+      "quote": {
+        "file": "notes/000010-single-framework/README.md",
+        "line": 12,
+        "text": "the numbers of theorems and sections below refer to it"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "stage:tests/names"
+      ],
+      "limit": null,
+      "gap": ""
+    }
+  ],
+  "exemptions": [],
+  "notes": [
+    "The note says itself that shares, masks, pads and tags are ideal or come from a trusted dealer."
+  ]
+}

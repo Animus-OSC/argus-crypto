@@ -1,0 +1,90 @@
+{
+  "files": 435,
+  "hits": [
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/Test/vectors.sh",
+      "line": 48,
+      "within": "",
+      "text": "passed=$(grep -c 'ok: verification' \"$out\" || true)"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/plants.sh",
+      "line": 20,
+      "within": "",
+      "text": "timeout 60 \"$2/debug/translation-cases\" || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/plants.sh",
+      "line": 44,
+      "within": "",
+      "text": "for m in $({ grep -rlFf \"$copy/lean/ties/names\" Refine || true; find Refine -name '*.lean'; } | awk '!seen[$0]++'); do"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/plants.sh",
+      "line": 47,
+      "within": "",
+      "text": "lines=$(diff \"$work/$1/cases\" \"$work/cases\" | grep -c '^\u003e') || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/run.sh",
+      "line": 23,
+      "within": "",
+      "text": "if { run \"$work/altered\" || true; } | grep -x 'key cases 1 differ 1'; then echo pass; else echo \"the control failed\"; exit 1; fi"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "rust/crates/mqom-threshold/src/mask_tests.rs",
+      "line": 160,
+      "within": "",
+      "text": "#[ignore = \"slow\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "rust/crates/mqom-threshold/src/mask_tests.rs",
+      "line": 166,
+      "within": "",
+      "text": "#[ignore = \"slow\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "rust/crates/mqom-threshold/src/mask_tests.rs",
+      "line": 172,
+      "within": "",
+      "text": "#[ignore = \"slow\"]"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "rust/fuzz/run.sh",
+      "line": 9,
+      "within": "",
+      "text": "seconds=${1:-300}; shift || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "rust/scripts/differential.sh",
+      "line": 44,
+      "within": "",
+      "text": "ROUNDS=64 \"$work/target/release/examples/differential\" \"$work\" \u003e/dev/null 2\u003e\"$work/log\" || true"
+    }
+  ],
+  "opaque": {
+    "partial": 1,
+    "unsafe": 1
+  },
+  "problem": ""
+}

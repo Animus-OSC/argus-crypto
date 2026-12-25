@@ -1,0 +1,95 @@
+{
+  "version": "argus.audit-plan/v1",
+  "run_id": "crypto-notes-000016-quick-20261224T212138Z",
+  "project_id": "crypto-notes:000016:quick",
+  "source": {
+    "repository": "https://github.com/anthropics/crypto-notes",
+    "sha": "a9d52cd52f439085d5bcb306a8c318cd258878e9"
+  },
+  "stages": [
+    {
+      "id": "source-pin",
+      "kind": "static"
+    },
+    {
+      "id": "sandbox-controls",
+      "kind": "security"
+    },
+    {
+      "id": "proof-scan",
+      "kind": "static"
+    },
+    {
+      "id": "claim-map",
+      "kind": "static"
+    },
+    {
+      "id": "harness-inventory",
+      "kind": "static"
+    },
+    {
+      "id": "check:text",
+      "kind": "static"
+    },
+    {
+      "id": "check:text:names",
+      "kind": "static"
+    },
+    {
+      "id": "check:tests:reference",
+      "kind": "unit"
+    },
+    {
+      "id": "check:tests:gcc",
+      "kind": "unit"
+    },
+    {
+      "id": "check:tests:clang",
+      "kind": "unit"
+    },
+    {
+      "id": "check:tests:listing",
+      "kind": "unit"
+    },
+    {
+      "id": "check:tests:lto",
+      "kind": "unit"
+    },
+    {
+      "id": "check:tests:symbol",
+      "kind": "unit"
+    },
+    {
+      "id": "check:tests:flattened",
+      "kind": "unit"
+    },
+    {
+      "id": "check:tests:bench",
+      "kind": "unit"
+    },
+    {
+      "id": "check:generated",
+      "kind": "static"
+    },
+    {
+      "id": "check:vectors",
+      "kind": "integration"
+    },
+    {
+      "id": "check:records",
+      "kind": "static"
+    },
+    {
+      "id": "check:recount:cores",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:point",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:abscissa",
+      "kind": "custom"
+    }
+  ]
+}

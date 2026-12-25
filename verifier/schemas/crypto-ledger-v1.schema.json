@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://argus.invalid/schemas/crypto-ledger-v1.schema.json",
+  "title": "The ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "repository",
+    "commit",
+    "signer",
+    "tool",
+    "entries",
+    "limitations"
+  ],
+  "properties": {
+    "version": {
+      "const": "argus.crypto-ledger/v1"
+    },
+    "repository": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "signer": {
+      "$ref": "#/$defs/digest"
+    },
+    "tool": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile",
+          "title",
+          "folder",
+          "bundle",
+          "run_id",
+          "seal_sha256",
+          "sealed_at",
+          "verdict",
+          "audit",
+          "seconds",
+          "processor",
+          "receipt",
+          "reasons",
+          "claims",
+          "exemptions",
+          "missing",
+          "checks",
+          "theorems",
+          "problem",
+          "notes",
+          "reproduce"
+        ],
+        "properties": {
+          "profile": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "folder": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bundle": {
+            "type": "string",
+            "pattern": "^bundles/[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "seal_sha256": {
+            "$ref": "#/$defs/digest"
+          },
+          "sealed_at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verdict": {
+            "enum": [
+              "VERIFIED",
+              "VERIFIED_WITH_EXEMPTIONS",
+              "OVERCLAIMED",
+              "INCOMPLETE",
+              "ENVIRONMENT_MISSING",
+              "FAILED"
+            ]
+          },
+          "audit": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "BLOCKED",
+              "NOT_RUN",
+              "UNCERTAIN"
+            ]
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "processor": {
+            "type": "string"
+          },
+          "receipt": {
+            "type": "boolean"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "headline",
+                "status",
+                "detail",
+                "quote",
+                "limit",
+                "support"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "headline": {
+                  "type": "boolean"
+                },
+                "status": {
+                  "enum": [
+                    "CHECKED",
+                    "CONTRADICTED",
+                    "CHECK_FAILED",
+                    "NOT_CHECKED",
+                    "BEYOND_CHECKS"
+                  ]
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "quote": {
+                  "$ref": "#/$defs/quote"
+                },
+                "limit": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/quote"
+                    }
+                  ]
+                },
+                "support": {
+                  "enum": [
+                    "check",
+                    "record",
+                    "unformalized"
+                  ]
+                }
+              }
+            }
+          },
+          "exemptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/exemption"
+            }
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/missing"
+            }
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/check"
+            }
+          },
+          "theorems": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "problem": {
+            "type": "string"
+          },
+          "notes": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            ]
+          },
+          "reproduce": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "limitations": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "quote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "line",
+        "text"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        }
+      }
+    },
+    "exemption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "origin",
+        "disclosed",
+        "where",
+        "detail",
+        "count"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "enum": [
+            "harness",
+            "scan",
+            "catalog",
+            "environment"
+          ]
+        },
+        "disclosed": {
+          "type": "boolean"
+        },
+        "where": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "missing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "what",
+        "detail"
+      ],
+      "properties": {
+        "what": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "state",
+        "seconds",
+        "detail",
+        "needs",
+        "ignored"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "NOT_RUN",
+            "UNCERTAIN"
+          ]
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "detail": {
+          "type": "string"
+        },
+        "needs": {
+          "type": "string"
+        },
+        "ignored": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

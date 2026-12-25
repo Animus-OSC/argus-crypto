@@ -1,0 +1,155 @@
+{
+  "files": 1557,
+  "hits": [
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "build-pdfs.sh",
+      "line": 16,
+      "within": "",
+      "text": "grep -E 'undefined|multiply defined' \"$work/$1/main.log\" \u003e\u00262 || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "check.sh",
+      "line": 57,
+      "within": "",
+      "text": "bash bench/ct/run.sh $name \"$logs/planted/native\" \"$logs/planted/runs\" --only 'potluck round' \u003e \"$logs/$name.txt\" || true"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/Test/Potluck/Game.lean",
+      "line": 37,
+      "within": "memo",
+      "text": "@[implemented_by memoU] def memo (_ : UInt64) (f : Unit → Output) : Output := f ()"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/Test/Replay/Memo.lean",
+      "line": 14,
+      "within": "Test.Replay.table",
+      "text": "@[implemented_by tableImpl, noinline, never_extract] def table (_empty : α) (_ : β) : NonScalar := default"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/Test/Replay/Memo.lean",
+      "line": 21,
+      "within": "Test.Replay.lookup",
+      "text": "@[implemented_by lookupImpl, noinline] def lookup [BEq α] [Hashable α] (_ : NonScalar) (f : α → β) (a : α) : β := f a"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/Test/Replay/Memo.lean",
+      "line": 28,
+      "within": "Test.Replay.lookback",
+      "text": "@[implemented_by lookbackImpl, noinline] def lookback (_ : NonScalar) (f : α → β) (a : α) : β := f a"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/Test/Replay/Memo.lean",
+      "line": 36,
+      "within": "Test.Replay.lookback₂",
+      "text": "@[implemented_by lookback₂Impl, noinline] def lookback₂ {γ : Type} (_ : NonScalar) (f : α → β → γ) (a : α) (b : β) : γ := f a b"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "lean/Test/Replay/Memo.lean",
+      "line": 38,
+      "within": "Test.Replay.address",
+      "text": "@[extern c inline \"(size_t)#1\"] opaque address (t : NonScalar) : USize"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "lean/Test/Replay/Memo.lean",
+      "line": 39,
+      "within": "Test.Replay.located",
+      "text": "@[extern c inline \"(lean_inc((lean_object*)#1), (lean_object*)#1)\", never_extract] opaque located (a : USize) : NonScalar"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/plants.sh",
+      "line": 20,
+      "within": "",
+      "text": "timeout 60 \"$2/release/verifier\" || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/plants.sh",
+      "line": 42,
+      "within": "",
+      "text": "for m in $({ grep -rlFf \"$copy/lean/ties/names\" FaestRefine || true; find FaestRefine -name '*.lean'; } | awk '!seen[$0]++'); do"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/plants.sh",
+      "line": 45,
+      "within": "",
+      "text": "lines=$(diff \"$work/$1/cases\" \"$work/cases\" | grep -c '^\u003e') || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/run.sh",
+      "line": 19,
+      "within": "",
+      "text": "if { run \"$work/altered\" || true; } | grep -x 'cases 32 faults 1'; then echo pass; else echo \"the control failed\"; exit 1; fi"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/verifier.sh",
+      "line": 23,
+      "within": "",
+      "text": "if { run \"$work/altered\" || true; } | grep -x 'sizes cases 1 differ 1'; then echo pass; else echo \"the control failed\"; exit 1; fi"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "potluck/rust/fuzz/planted.sh",
+      "line": 24,
+      "within": "",
+      "text": "fuzz/run.sh 600 $target \u003e /dev/null 2\u003e\u00261 || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "potluck/rust/fuzz/run.sh",
+      "line": 8,
+      "within": "",
+      "text": "seconds=${1:-300}; shift || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "potluck/rust/scripts/differential.sh",
+      "line": 29,
+      "within": "",
+      "text": "ROUNDS=64 \"$work/target/release/examples/differential\" \"$library\" \u003e/dev/null 2\u003e\"$work/log\" || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "potluck/rust/scripts/taint.sh",
+      "line": 16,
+      "within": "",
+      "text": "msan) cpu=${2:-skylake$(grep -q avx512vl /proc/cpuinfo \u0026\u0026 echo -avx512 || true)} profile=release ;;"
+    }
+  ],
+  "opaque": {
+    "opaque": 2,
+    "partial": 8,
+    "unsafe": 5
+  },
+  "problem": ""
+}

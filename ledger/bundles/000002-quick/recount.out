@@ -1,0 +1,9 @@
+PASS recount/formulas 0
+    the note says (659, True); counting the files and comparing them with the catalogue gives (659, True)
+PASS recount/statements 0
+    the note says (659, 5); counting the theorems and those without a point gives (659, 5)
+PASS recount/aws-lc 0
+    the note says 3.4 to 5.3; 10 stored ratios of ECDH on five cores gives 3.4 to 5.3
+PASS recount/verified-garbage 0
+    the note says (12, '1.3 to 3.7'); 96 stored ratios of four operations gives (12, '1.3 to 3.7')
+PASS

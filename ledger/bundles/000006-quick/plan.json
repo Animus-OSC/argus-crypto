@@ -1,0 +1,67 @@
+{
+  "version": "argus.audit-plan/v1",
+  "run_id": "crypto-notes-000006-quick-20261224T213943Z",
+  "project_id": "crypto-notes:000006:quick",
+  "source": {
+    "repository": "https://github.com/anthropics/crypto-notes",
+    "sha": "a9d52cd52f439085d5bcb306a8c318cd258878e9"
+  },
+  "stages": [
+    {
+      "id": "source-pin",
+      "kind": "static"
+    },
+    {
+      "id": "sandbox-controls",
+      "kind": "security"
+    },
+    {
+      "id": "proof-scan",
+      "kind": "static"
+    },
+    {
+      "id": "claim-map",
+      "kind": "static"
+    },
+    {
+      "id": "harness-inventory",
+      "kind": "static"
+    },
+    {
+      "id": "check:text",
+      "kind": "static"
+    },
+    {
+      "id": "check:text:counts",
+      "kind": "static"
+    },
+    {
+      "id": "check:text:leaks",
+      "kind": "static"
+    },
+    {
+      "id": "check:tests:bounds",
+      "kind": "unit"
+    },
+    {
+      "id": "check:tests:prototypes",
+      "kind": "unit"
+    },
+    {
+      "id": "check:generated",
+      "kind": "static"
+    },
+    {
+      "id": "check:generated:sums",
+      "kind": "static"
+    },
+    {
+      "id": "check:records",
+      "kind": "static"
+    },
+    {
+      "id": "check:recount:stored-records",
+      "kind": "custom"
+    }
+  ]
+}

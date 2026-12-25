@@ -1,0 +1,139 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000005/quick",
+  "title": "Sylvanite, a post-quantum VOPRF",
+  "run_id": "crypto-notes-000005-quick-20261224T220143Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "INCOMPLETE",
+  "reasons": [
+    "claim lean was not checked here: The proofs need Mathlib, Charon and Aeneas. They passed in the stored runs of the levels one and full, which were made from other files than these."
+  ],
+  "claims": [
+    {
+      "id": "sizes",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "stage:generated/tables, stage:tests/rust"
+    },
+    {
+      "id": "soundness-error",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "stage:generated/params"
+    },
+    {
+      "id": "lean",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "The proofs need Mathlib, Charon and Aeneas. They passed in the stored runs of the levels one and full, which were made from other files than these."
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "skipped-test",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "code/ct/",
+      "detail": "#[ignore]: tests that another program starts under a report",
+      "count": 4
+    },
+    {
+      "kind": "skipped-test",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "code/sylvanite/",
+      "detail": "#[ignore]: tests of 2^32 nonces or 24,000 requests: tests that their authors switched off by default; this run does not contain them",
+      "count": 2
+    },
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt, results/check-one.txt",
+      "detail": "the harness's own record.py finds that these stored runs were made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+      "count": 2
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "text",
+      "state": "PASS",
+      "seconds": 2,
+      "ignored": 0,
+      "needs": "",
+      "detail": "2 processor-s, 0.0 GB"
+    },
+    {
+      "name": "generated/files",
+      "state": "PASS",
+      "seconds": 8,
+      "ignored": 0,
+      "needs": "",
+      "detail": "7 processor-s, 0.0 GB"
+    },
+    {
+      "name": "generated/params",
+      "state": "PASS",
+      "seconds": 23,
+      "ignored": 0,
+      "needs": "",
+      "detail": "20 processor-s, 0.1 GB"
+    },
+    {
+      "name": "tests/rust",
+      "state": "PASS",
+      "seconds": 994,
+      "ignored": 0,
+      "needs": "",
+      "detail": "1034 processor-s, 0.5 GB"
+    },
+    {
+      "name": "tests/cases",
+      "state": "PASS",
+      "seconds": 14,
+      "ignored": 0,
+      "needs": "",
+      "detail": "25 processor-s, 0.3 GB"
+    },
+    {
+      "name": "tests/reference",
+      "state": "PASS",
+      "seconds": 80,
+      "ignored": 0,
+      "needs": "",
+      "detail": "152 processor-s, 0.6 GB"
+    },
+    {
+      "name": "generated/tables",
+      "state": "PASS",
+      "seconds": 24,
+      "ignored": 0,
+      "needs": "",
+      "detail": "24 processor-s, 0.1 GB"
+    },
+    {
+      "name": "records",
+      "state": "PASS",
+      "seconds": 11,
+      "ignored": 0,
+      "needs": "",
+      "detail": "13 processor-s, 0.1 GB"
+    },
+    {
+      "name": "recount/stored-records",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "record.py says: check-full was made from other files; check-one was made from other files"
+    }
+  ],
+  "theorems": [],
+  "problem": "",
+  "seconds": 1158.5,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

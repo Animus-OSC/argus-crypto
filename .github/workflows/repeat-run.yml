@@ -1,0 +1,53 @@
+# A workflow for the public ledger repository: it repeats one run on a free
+# GitHub runner.
+#
+# It was NOT_RUN before publication. The runner is thrown away after the job, so
+# the step that relaxes AppArmor is harmless there. Do not do that on a computer
+# of yours: verifier/deploy/README.md has the better way.
+#
+# It uses the two actions that this project has pinned already. To keep the
+# bundle as a file, add actions/upload-artifact at a commit that you reviewed.
+#
+# It does not fetch Mathlib, 7 GB, which the profiles that end in /lean need.
+name: Repeat a run
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: A profile of LEDGER.md
+        required: true
+        default: crypto-notes/000010/quick
+permissions:
+  contents: read
+concurrency:
+  group: repeat-${{ inputs.profile }}
+jobs:
+  repeat:
+    runs-on: ubuntu-24.04 # 4 processors, 16 GB of memory, 14 GB of disk
+    timeout-minutes: 340
+    env:
+      PROFILE: ${{ inputs.profile }}
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@0aaccfd150d50ccaeb58ebd88d36e91967a5f35b
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Install the compilers and Bubblewrap
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends bubblewrap build-essential clang file libgmp-dev libssl-dev pkg-config zstd
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Repeat the run and compare it
+        run: ARGUS_WORK="$RUNNER_TEMP/argus-work" ledger/reproduce.sh "$PROFILE"
+      - name: Print the bundle
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/argus-work/runs"
+          echo "Copy the lines below into a file and unpack it with: base64 -d FILE | tar -xJ"
+          tar -cJ ./* | base64 -w 120

@@ -1,0 +1,586 @@
+{
+  "files": 677,
+  "hits": [
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "check.sh",
+      "line": 64,
+      "within": "",
+      "text": "holds() { [[ -n ${PASSED:-} ]] \u0026\u0026 { python3 \"$TOOLS/check/record.py\" check || true; } | grep \"^results/$1.txt holds\" | sed 's/^/COUNT /' | grep .; }"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/cpu/aarch64.rs",
+      "line": 296,
+      "within": "",
+      "text": "#[ignore = \"run by the_caller_can_give_the_features_first in a child process\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/cpu/aarch64.rs",
+      "line": 328,
+      "within": "",
+      "text": "#[ignore = \"run by a_processor_below_the_floor_is_told in a child process\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/cpu/x86_64.rs",
+      "line": 327,
+      "within": "",
+      "text": "#[ignore = \"run by any_first_call_detects in a child process\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/cpu/x86_64.rs",
+      "line": 398,
+      "within": "",
+      "text": "#[ignore = \"run by lesser_processors_are_told in a child process\"]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/cpu.rs",
+      "line": 85,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/cpu.rs",
+      "line": 95,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/ct/audit.rs",
+      "line": 14,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/ct/audit.rs",
+      "line": 24,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/ct/barrier.rs",
+      "line": 29,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/ct/barrier.rs",
+      "line": 39,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/ct/barrier.rs",
+      "line": 51,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/ct/tests.rs",
+      "line": 100,
+      "within": "",
+      "text": "#[ignore = \"run by bytes_eq_reads_both_ends_of_differing_strings in a child process\"]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/error.rs",
+      "line": 53,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/buf.rs",
+      "line": 151,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/draws.rs",
+      "line": 32,
+      "within": "",
+      "text": "#[verifier::external_body]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 66,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 77,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 82,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 90,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 107,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 142,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 177,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 206,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 231,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 258,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 285,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 310,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 348,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 381,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 411,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/kernel.rs",
+      "line": 447,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/frodo/mod.rs",
+      "line": 130,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/frodo/residue_tests.rs",
+      "line": 224,
+      "within": "",
+      "text": "#[ignore = \"run in a child process by the test below\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/frodo/tests.rs",
+      "line": 218,
+      "within": "",
+      "text": "#[ignore = \"reads Botan's frodokem_kat.vec, which FRODO_BOTAN_KAT names\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/frodo/tests.rs",
+      "line": 268,
+      "within": "",
+      "text": "#[ignore = \"600 cases\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/kernels/frodo/aarch64/tests.rs",
+      "line": 162,
+      "within": "",
+      "text": "#[ignore = \"run in a child process by the test below\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/kernels/frodo/x86_64/tests.rs",
+      "line": 320,
+      "within": "",
+      "text": "#[ignore = \"run in a child process by the test below\"]"
+    },
+    {
+      "class": "placeholder",
+      "word": "assume",
+      "path": "code/src/kernels/kani_model.rs",
+      "line": 88,
+      "within": "",
+      "text": "kani::assume(false);"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/kernels/scrub.rs",
+      "line": 515,
+      "within": "",
+      "text": "#[ignore = \"a child of a_scrub_past_the_end_of_the_stack_faults_on_the_guard_page\"]"
+    },
+    {
+      "class": "placeholder",
+      "word": "assume",
+      "path": "code/src/rng.rs",
+      "line": 434,
+      "within": "",
+      "text": "kani::assume(ops[0] \u003c 3 \u0026\u0026 ops[1] \u003c 3 \u0026\u0026 ops[2] \u003c 3);"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/rng.rs",
+      "line": 871,
+      "within": "",
+      "text": "#[ignore = \"run by install_after_use_is_refused in a child process\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/rng.rs",
+      "line": 886,
+      "within": "",
+      "text": "#[ignore = \"run by failing_source_fails_every_consumer in a child process\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/rng.rs",
+      "line": 917,
+      "within": "",
+      "text": "#[ignore = \"run by the_system_call_has_no_flags in a child process\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/rng.rs",
+      "line": 969,
+      "within": "",
+      "text": "#[ignore = \"run by silent_source_fails_draws_of_12_bytes_or_more in a child process\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/rng.rs",
+      "line": 1004,
+      "within": "",
+      "text": "#[ignore = \"run by frodo_refuses_a_draw_that_stops_early in a child process\"]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/secret.rs",
+      "line": 131,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/secret.rs",
+      "line": 138,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/secret.rs",
+      "line": 218,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/secret.rs",
+      "line": 339,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/secret.rs",
+      "line": 624,
+      "within": "",
+      "text": "#[ignore = \"run by wipe_bytes_aligns_its_words in a child process\"]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/sha3/mod.rs",
+      "line": 49,
+      "within": "",
+      "text": "#[verifier::external_body]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/sha3/mod.rs",
+      "line": 69,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/sha3/mod.rs",
+      "line": 79,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "code/src/sha3/mod.rs",
+      "line": 91,
+      "within": "",
+      "text": "#[cfg_attr(verus_keep_ghost, verus_verify(external_body))]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/testkit/child.rs",
+      "line": 116,
+      "within": "",
+      "text": "#[ignore = \"run by child_without_last_line_does_not_pass in a child process\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/src/testkit/guarded.rs",
+      "line": 103,
+      "within": "",
+      "text": "#[ignore = \"run by read_of_guard_page_kills_child in a child process\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/tests/interface.rs",
+      "line": 23,
+      "within": "",
+      "text": "#[ignore = \"for a processor below the build's floor, such as Cortex-A72 under QEMU\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/tests/stored_key.rs",
+      "line": 125,
+      "within": "",
+      "text": "#[ignore = \"the whole matrix\"]"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "fuzz/run.sh",
+      "line": 97,
+      "within": "",
+      "text": "SELECTION=${selections%% *} $run ours 1 FrodoKEM-640-SHAKE \u003e out/miri.log 2\u003e\u00261 || true"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorryAx",
+      "path": "lean/tools/Lost.lean",
+      "line": 48,
+      "within": "reason",
+      "text": "if x.isAppOfArity ``sorryAx 2 then open_.modify (·.push (x.getArg! 0).getForallBody))"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean-rust/tools/cosim.sh",
+      "line": 18,
+      "within": "",
+      "text": "xargs -P ${JOBS:-$(nproc)} -L 1 ./cosim \"$here\"/../code/tests/vectors/frodo.txt \u003c runs \u003e result 2\u003e /dev/null || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean-rust/tools/cosim.sh",
+      "line": 19,
+      "within": "",
+      "text": "grep ^differs result || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "tools/guards.sh",
+      "line": 15,
+      "within": "",
+      "text": "--target-dir $out -Zbuild-std 2\u003e\u00261) || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "tools/kani.sh",
+      "line": 33,
+      "within": "",
+      "text": "grep -E '^error|Failed Checks|FAILED' \"$log\" || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "tools/reload/run.sh",
+      "line": 17,
+      "within": "",
+      "text": "{ \"$here/lint.py\" \"$copy\"/src/*/asm/x86_64/*.s || true; } |"
+    },
+    {
+      "class": "placeholder",
+      "word": "assume",
+      "path": "tools/verus-canary.rs",
+      "line": 8,
+      "within": "",
+      "text": "proof! { assume($fact); } // refused: `assume`/`admit`"
+    },
+    {
+      "class": "placeholder",
+      "word": "assume",
+      "path": "tools/verus-canary.rs",
+      "line": 12,
+      "within": "",
+      "text": "fn assumes(x: u8) -\u003e (r: u8) ensures r == 0 { proof { assume(x == 0); } x } // refused: `assume`/`admit`"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "tools/verus-canary.rs",
+      "line": 22,
+      "within": "",
+      "text": "#[verifier::external_body]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "tools/verus-canary.rs",
+      "line": 35,
+      "within": "",
+      "text": "#[verifier::external_body]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "tools/verus-canary.rs",
+      "line": 44,
+      "within": "",
+      "text": "#[verifier::external_body]"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "path": "tools/verus-canary.rs",
+      "line": 48,
+      "within": "",
+      "text": "#[verifier::external_body]"
+    }
+  ],
+  "opaque": {
+    "partial": 4,
+    "unsafe": 1
+  },
+  "problem": ""
+}

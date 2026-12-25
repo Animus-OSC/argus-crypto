@@ -1,0 +1,171 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000166/lean",
+  "title": "A short proof of the Sakoda–Sipser conjecture",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000166-sakoda-sipser-one-way-liveness",
+  "trees": {
+    "notes/000166-sakoda-sipser-one-way-liveness": "8ef4bad4caff7e496a1ca06a87085d5c33864bd3",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000017-index-of-encryption-and-complexity-notes": "e544c73618e0c4c647776569895f1e29f98ccbaf"
+  },
+  "runner": {
+    "kind": "lean",
+    "level": "",
+    "args": [],
+    "project": "sakoda-sipser-one-way-liveness",
+    "umbrella": [
+      "Mathlib.Algebra.Algebra.Epi",
+      "Mathlib.Algebra.BigOperators.Field",
+      "Mathlib.Algebra.Field.ULift",
+      "Mathlib.Algebra.Group.ConjFinite",
+      "Mathlib.Algebra.MvPolynomial.Funext",
+      "Mathlib.Algebra.Order.Field.Subfield",
+      "Mathlib.Algebra.Polynomial.Module.AEval",
+      "Mathlib.Algebra.QuadraticAlgebra.Defs",
+      "Mathlib.Analysis.CStarAlgebra.Module.Synonym",
+      "Mathlib.Analysis.Normed.Lp.WithLp",
+      "Mathlib.Combinatorics.Matroid.Minor.Contract",
+      "Mathlib.Combinatorics.SimpleGraph.Maps",
+      "Mathlib.Computability.NFA",
+      "Mathlib.Data.Analysis.Topology",
+      "Mathlib.Data.Finsupp.PWO",
+      "Mathlib.Data.Finsupp.WellFounded",
+      "Mathlib.Data.Fintype.Shrink",
+      "Mathlib.Data.Fintype.WithTopBot",
+      "Mathlib.Data.Nat.Choose.Multinomial",
+      "Mathlib.Data.Rat.Cast.OfScientific",
+      "Mathlib.Data.Set.Finite.Monad",
+      "Mathlib.Data.Set.FiniteExhaustion",
+      "Mathlib.Data.Set.MemPartition",
+      "Mathlib.Data.Set.PowersetCard",
+      "Mathlib.Data.ZMod.QuotientRing",
+      "Mathlib.Data.ZMod.Units",
+      "Mathlib.FieldTheory.Finite.Extension",
+      "Mathlib.FieldTheory.Finite.Polynomial",
+      "Mathlib.GroupTheory.Abelianization.Finite",
+      "Mathlib.GroupTheory.Commutator.Finite",
+      "Mathlib.GroupTheory.GroupAction.MultipleTransitivity",
+      "Mathlib.GroupTheory.ResiduallyFinite",
+      "Mathlib.GroupTheory.SpecificGroups.KleinFour",
+      "Mathlib.GroupTheory.Sylow",
+      "Mathlib.LinearAlgebra.DirectSum.Finite",
+      "Mathlib.LinearAlgebra.Eigenspace.Minpoly",
+      "Mathlib.LinearAlgebra.Matrix.FiniteDimensional",
+      "Mathlib.LinearAlgebra.Multilinear.FiniteDimensional",
+      "Mathlib.LinearAlgebra.Projectivization.Cardinality",
+      "Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal",
+      "Mathlib.MeasureTheory.Constructions.AddChar",
+      "Mathlib.ModelTheory.Algebra.Field.CharP",
+      "Mathlib.NumberTheory.Height.Basic",
+      "Mathlib.RingTheory.Finiteness.Prod",
+      "Mathlib.RingTheory.Finiteness.Quotient",
+      "Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness",
+      "Mathlib.RingTheory.LocalRing.ResidueField.Basic",
+      "Mathlib.RingTheory.Polynomial.DegreeLT",
+      "Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity",
+      "Mathlib.RingTheory.Spectrum.Prime.Basic",
+      "Mathlib.RingTheory.TensorProduct.IsBaseChangePi",
+      "Mathlib.Tactic.Cases",
+      "Mathlib.Tactic.Monotonicity",
+      "Mathlib.Topology.Algebra.Semigroup",
+      "Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional",
+      "Mathlib.Topology.ClopenBox",
+      "Mathlib.Topology.Connected.LocallyPathConnected",
+      "Mathlib.Topology.DiscreteQuotient",
+      "Mathlib.Topology.FiberPartition",
+      "Mathlib.Topology.Instances.Matrix"
+    ],
+    "script": "",
+    "script_sha256": "",
+    "tools": [
+      "lean-4.34.1",
+      "mathlib-d13f23b7"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 2100,
+    "wall_seconds": 7200,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "build",
+      "kind": "build"
+    },
+    {
+      "name": "statements-alone",
+      "kind": "build"
+    },
+    {
+      "name": "group/main",
+      "kind": "custom"
+    },
+    {
+      "name": "control/1",
+      "kind": "custom"
+    },
+    {
+      "name": "control/2",
+      "kind": "custom"
+    },
+    {
+      "name": "control/3",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [],
+  "claims": [
+    {
+      "id": "conjecture",
+      "quote": {
+        "file": "notes/000166-sakoda-sipser-one-way-liveness/README.md",
+        "line": 1,
+        "text": "A short proof of the Sakoda–Sipser conjecture"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "theorem:TwoWayAutomata.sakoda_sipser",
+        "theorem:TwoWayAutomata.sakoda_sipser_two_way"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "bound",
+      "quote": {
+        "file": "notes/000166-sakoda-sipser-one-way-liveness/README.md",
+        "line": 13,
+        "text": "**A two-way deterministic automaton for this task needs Ω(2<sup>*h*/7</sup>) states, even if the alphabet of possible layers is cut down to four letters.**"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "theorem:TwoWayAutomata.liveness_lower_bound",
+        "theorem:TwoWayAutomata.exponential_gap"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "upper-bound",
+      "quote": {
+        "file": "notes/000166-sakoda-sipser-one-way-liveness/README.md",
+        "line": 9,
+        "text": "A nondeterministic finite automaton can guess the path and remember which lane it is in, so it needs only *h* states."
+      },
+      "headline": false,
+      "support": "check",
+      "evidence": [
+        "theorem:TwoWayAutomata.liveness_by_guessing"
+      ],
+      "limit": null,
+      "gap": ""
+    }
+  ],
+  "exemptions": [],
+  "notes": []
+}

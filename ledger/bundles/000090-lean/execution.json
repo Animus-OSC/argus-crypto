@@ -1,0 +1,18 @@
+{
+  "started": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "cancelled": false,
+  "truncated": false,
+  "uncertain": false,
+  "started_at": "2026-12-25T14:31:10.598278255Z",
+  "finished_at": "2026-12-25T14:35:44.606153833Z",
+  "argv": [
+    "/usr/bin/python3",
+    "check.py",
+    "broken-pke-designs"
+  ],
+  "oom_kills": 0,
+  "refused_tasks": 0,
+  "refusal": ""
+}

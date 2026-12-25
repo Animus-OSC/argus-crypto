@@ -1,0 +1,161 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000090/lean",
+  "title": "How often special public-key designs broke",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000090-broken-pke-designs",
+  "trees": {
+    "notes/000090-broken-pke-designs": "860bb8bdab87e45cbe018677ffab7f7085bc0c04",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000017-index-of-encryption-and-complexity-notes": "e544c73618e0c4c647776569895f1e29f98ccbaf"
+  },
+  "runner": {
+    "kind": "lean",
+    "level": "",
+    "args": [],
+    "project": "broken-pke-designs",
+    "umbrella": [
+      "Mathlib.Algebra.CubicDiscriminant",
+      "Mathlib.Algebra.Quaternion",
+      "Mathlib.Algebra.Tropical.Basic",
+      "Mathlib.Combinatorics.Graph.Basic",
+      "Mathlib.Control.Random",
+      "Mathlib.NumberTheory.Dioph",
+      "Mathlib.NumberTheory.LucasLehmer",
+      "Mathlib.Order.Grade",
+      "Mathlib.Probability.UniformOn",
+      "Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp",
+      "Mathlib.Tactic.Cases"
+    ],
+    "script": "note-000090.py",
+    "script_sha256": "sha256:000e3c685a154a646cf8052870be45c02aef1d5756c41d58df05d47084745861",
+    "tools": [
+      "lean-4.34.1",
+      "mathlib-d13f23b7"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 2100,
+    "wall_seconds": 7200,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "build",
+      "kind": "build"
+    },
+    {
+      "name": "statements-alone",
+      "kind": "build"
+    },
+    {
+      "name": "group/main",
+      "kind": "custom"
+    },
+    {
+      "name": "control/1",
+      "kind": "custom"
+    },
+    {
+      "name": "control/2",
+      "kind": "custom"
+    },
+    {
+      "name": "control/3",
+      "kind": "custom"
+    },
+    {
+      "name": "rest/BrokenDesigns.Transcribe",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/size",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/competitions",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/proposals",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/overruled",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [],
+  "claims": [
+    {
+      "id": "competitions",
+      "quote": {
+        "file": "notes/000090-broken-pke-designs/README.md",
+        "line": 7,
+        "text": "57% of the designs like Rainbow were broken, versus 7% of the designs like MQDSS."
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "theorem:BrokenDesigns.broken_submissions",
+        "recount:size",
+        "recount:competitions"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "proposals",
+      "quote": {
+        "file": "notes/000090-broken-pke-designs/README.md",
+        "line": 19,
+        "text": "we found breaks of 70 of the 292 special ones (24%) and 12 of the 186 generic ones (6%)"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "theorem:BrokenDesigns.broken_proposals",
+        "recount:proposals"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "overruled",
+      "quote": {
+        "file": "notes/000090-broken-pke-designs/README.md",
+        "line": 23,
+        "text": "the rates in the competitions become 45% and 10%"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "theorem:BrokenDesigns.overruling_the_graders",
+        "recount:overruled"
+      ],
+      "limit": null,
+      "gap": ""
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "labels-by-language-models",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "README.md",
+      "detail": "two language models sorted the designs into special and generic, recognized most of them and often knew their fate; the note says so",
+      "count": 478
+    },
+    {
+      "kind": "unchecked-records",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "lean/README.md",
+      "detail": "Lean proves the counts from the records and does not check the records, that is, which attack counts as a break; the note says so",
+      "count": 1
+    }
+  ],
+  "notes": []
+}

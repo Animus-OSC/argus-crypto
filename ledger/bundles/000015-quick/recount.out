@@ -1,0 +1,15 @@
+PASS recount/processors 0
+    the note says (8, 4); counting the records gives (8, 4)
+PASS recount/differences 0
+    the note says 0; adding up the compared forms that differ gives 0
+PASS recount/x86-forms 0
+    the note says 41800; the greatest number of forms with a meaning on one processor, 41759, rounded, which gives 41800
+PASS recount/arm-forms 0
+    the note says 5650; the greatest number of forms with a meaning on one processor, 5653, rounded, which gives 5650
+PASS recount/arm-lists 0
+    the note says (1975, 796, 32); counting its lists, where 585 of 4276 lines repeat another one, gives (1975, 796, 32)
+PASS recount/mutants 0
+    the note says (360, 360); counting the wrong definitions and those that a test caught gives (360, 360)
+PASS recount/arm-patterns 0
+    the note says 322; the stored report of the proof against Sail gives 322
+PASS

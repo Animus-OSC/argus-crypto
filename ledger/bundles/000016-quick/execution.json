@@ -1,0 +1,17 @@
+{
+  "started": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "cancelled": false,
+  "truncated": false,
+  "uncertain": false,
+  "started_at": "2026-12-24T21:21:59.568766278Z",
+  "finished_at": "2026-12-24T21:27:59.723022496Z",
+  "argv": [
+    "/usr/bin/bash",
+    "check.sh",
+    "quick"
+  ],
+  "oom_kills": 0,
+  "refusal": ""
+}

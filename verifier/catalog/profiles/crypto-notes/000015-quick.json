@@ -1,0 +1,171 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000015/quick",
+  "title": "A model of x86-64 and AArch64 for proofs",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000015-processor-model",
+  "trees": {
+    "notes/000015-processor-model": "20ddc87b911073ce21ae328cef4453f3ef37fcb0",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "note-000015.py",
+    "script_sha256": "sha256:4d26cfe86499b4fabcb33c04d123e36346e13f19d80c85f48a1170b235d610db",
+    "tools": [
+      "lean-4.34.1"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 1900,
+    "wall_seconds": 7200,
+    "jobs": 1,
+    "processes": 10000
+  },
+  "stages": [
+    {
+      "name": "text",
+      "kind": "static"
+    },
+    {
+      "name": "tests/forms",
+      "kind": "unit"
+    },
+    {
+      "name": "records",
+      "kind": "static"
+    },
+    {
+      "name": "recount/processors",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/differences",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/x86-forms",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/arm-forms",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/arm-lists",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/mutants",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/arm-patterns",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "prefix": "lean/Isa/",
+      "count": 2,
+      "exempts": false,
+      "reason": "a search and a program that writes terms; the kernel checks what they return"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "test/bytes/run.sh",
+      "count": 1,
+      "exempts": false,
+      "reason": "read in review: a later line tests the output or the state, or the command only cleans up, lists or cuts text"
+    }
+  ],
+  "claims": [
+    {
+      "id": "processors",
+      "quote": {
+        "file": "notes/000015-processor-model/README.md",
+        "line": 16,
+        "text": "About 41,800 x86-64 and 5,650 AArch64 instruction forms were compared"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "recount:processors",
+        "recount:differences",
+        "recount:x86-forms",
+        "recount:arm-forms",
+        "recount:arm-lists",
+        "stage:tests/forms"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "mutants",
+      "quote": {
+        "file": "notes/000015-processor-model/README.md",
+        "line": 16,
+        "text": "The tests catch each of 360 wrong definitions"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "recount:mutants"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "sail",
+      "quote": {
+        "file": "notes/000015-processor-model/README.md",
+        "line": 15,
+        "text": "Our decoders read 417 patterns of x86-64 encodings and 322 of AArch64."
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The proofs against Sail's models take hours and a 64-core machine. results/sail-report-*.txt hold the authors' reports, and the repository holds no stored run of this check.sh."
+    },
+    {
+      "id": "time",
+      "quote": {
+        "file": "notes/000015-processor-model/README.md",
+        "line": 18,
+        "text": "Time depends only on the addresses of instructions, on their accesses to memory and on the words that the rules name."
+      },
+      "headline": true,
+      "support": "unformalized",
+      "evidence": [],
+      "limit": {
+        "file": "notes/000015-processor-model/README.md",
+        "line": 18,
+        "text": "**Assumed.** Time depends only on"
+      },
+      "gap": "An assumption about processors, which no proof can remove."
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "repeated-forms",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "test/run.sh",
+      "detail": "of the 5,662 AArch64 lines that were run, 4,826 are different, and the README calls one line of assembly a form; the others are in more than one list, many of them to run again at the vector length of SVE; this run counted 585 of the 836 repeats in the note's lists, and the others come from its generator; Deicyde/crypto-notes-audit found this first",
+      "count": 836
+    }
+  ],
+  "notes": [
+    "For each declaration that it tests, the build starts a thread that sleeps for five seconds (lean/Isa/Kernelize.lean:141). More than 4,000 of them were alive at once here. Where the number of processes is limited, as it often is in containers, the stage tests/forms ends with “error: build failed” and gives no reason."
+  ]
+}

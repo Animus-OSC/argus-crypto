@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folders": [
+    {
+      "path": "notes/000007-verified-ml-dsa",
+      "tree": "1021e018b1d618c35c8b1b0ad256c8e31cc21654",
+      "files": 1563,
+      "bytes": 16122176,
+      "manifest_sha256": "sha256:7450b299df455886329bb36c696e46c93c83fb375f57c90bbbf2c8a1022d79e5"
+    },
+    {
+      "path": "tools",
+      "tree": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+      "files": 176,
+      "bytes": 1007377,
+      "manifest_sha256": "sha256:477a7b22540d730fa8eb015bade6aad589bfd5edd2354dc45cae1dea35057b8b"
+    }
+  ],
+  "problem": ""
+}

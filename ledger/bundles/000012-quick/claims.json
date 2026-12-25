@@ -1,0 +1,32 @@
+[
+  {
+    "id": "figures",
+    "file": "notes/000012-pq-zcash/README.md",
+    "line": 9,
+    "found": true
+  },
+  {
+    "id": "lattice-key",
+    "file": "notes/000012-pq-zcash/README.md",
+    "line": 21,
+    "found": true
+  },
+  {
+    "id": "ledgers",
+    "file": "notes/000012-pq-zcash/README.md",
+    "line": 9,
+    "found": true
+  },
+  {
+    "id": "multipliers",
+    "file": "notes/000012-pq-zcash/README.md",
+    "line": 49,
+    "found": true
+  },
+  {
+    "id": "circuits",
+    "file": "notes/000012-pq-zcash/README.md",
+    "line": 98,
+    "found": true
+  }
+]

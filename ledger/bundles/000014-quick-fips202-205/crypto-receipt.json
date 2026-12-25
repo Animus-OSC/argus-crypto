@@ -1,0 +1,27 @@
+{
+  "receipt": {
+    "version": "argus.crypto-receipt/v1",
+    "task_id": "crypto-notes-000014-quick-fips202-205-20261225T133604Z",
+    "tenant_id": "local",
+    "project_id": "crypto-notes-000014-quick-fips202-205",
+    "source_sha": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+    "idempotency_key": "crypto-notes-000014-quick-fips202-205-20261225T133604Z",
+    "event_sha256": "sha256:ec8dbc03bebd0e71baa7b3888419f33e81e6cf8f7e122786c7d019f52b3ee14f",
+    "policy_version": "argus-verify-policy/v1",
+    "model": {
+      "provider": "none",
+      "digest": "sha256:7efe3ec0d9b45ffa6f07f390c27420e886dcf0d8b86401eb521077ae76ab8195"
+    },
+    "observation": {
+      "operation": "harness-check/v1",
+      "worker": "linux-bwrap-rootfs/v1",
+      "exit_code": 0,
+      "tests_run": 12,
+      "started_at": "2026-12-25T13:36:22.370138105Z",
+      "finished_at": "2026-12-25T13:41:41.208425346Z",
+      "output_sha256": "sha256:da1175fd027dcf9e64f5d50b013d6ce49ee2313537ae18dab57c1f207ff3cae8"
+    },
+    "state": "PASS"
+  },
+  "sha256": "sha256:babb181a8e4cdb82609b684d2df007d8cd88c34131cba4411c982280e43cd38c"
+}

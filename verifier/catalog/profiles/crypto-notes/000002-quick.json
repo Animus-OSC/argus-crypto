@@ -1,0 +1,276 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000002/quick",
+  "title": "Fast P-384 and P-521",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000002-fast-p521-p384",
+  "trees": {
+    "notes/000002-fast-p521-p384": "1999c7e5890c1ab0efa8944629a17f9dc82c547d",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000015-processor-model": "20ddc87b911073ce21ae328cef4453f3ef37fcb0"
+  },
+  "runner": {
+    "kind": "steps",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "note-000002.py",
+    "script_sha256": "sha256:04eba855f51e7bb85b15bfbb35a00debd9b93587eb9b6aaea5514ae36d08d75e",
+    "tools": [
+      "py-000002",
+      "go-1.26.12",
+      "rust-1.99.1",
+      "crates"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 900,
+    "wall_seconds": 3600,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "map: python3 check.py",
+      "kind": "custom"
+    },
+    {
+      "name": "map: python3 links.py",
+      "kind": "custom"
+    },
+    {
+      "name": "bench: python3 appendix_tables.py",
+      "kind": "custom"
+    },
+    {
+      "name": "formulas: python3 tools/gen_all.py --check",
+      "kind": "custom"
+    },
+    {
+      "name": "proofs: python3 tools-schedule/regen.py --check",
+      "kind": "custom"
+    },
+    {
+      "name": "code/small: make check",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/formulas",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/statements",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/aws-lc",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/verified-garbage",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "compiler-trust",
+      "word": "native_decide",
+      "prefix": "proofs/NistP/",
+      "count": 38,
+      "exempts": true,
+      "reason": "checks evaluated by compiled code, which proofs/README.md discloses with the tag compiler"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "prefix": "proofs/NistP/",
+      "count": 7,
+      "exempts": false,
+      "reason": "programs that search or print; the kernel checks what they return"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "prefix": "proofs/tools-",
+      "count": 2,
+      "exempts": false,
+      "reason": "tools of the audit, which no theorem imports"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "skipKernelTC",
+      "prefix": "proofs/NistP/Kernel/Cert.lean",
+      "count": 1,
+      "exempts": false,
+      "reason": "for definitions that are only run; the theorem goes through the kernel"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "reduceBool",
+      "prefix": "proofs/tools-machine/",
+      "count": 6,
+      "exempts": false,
+      "reason": "names that the audit looks for"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorryAx",
+      "prefix": "proofs/tools-machine/",
+      "count": 2,
+      "exempts": false,
+      "reason": "names that the audit looks for"
+    },
+    {
+      "class": "axiom",
+      "word": "axiom",
+      "prefix": "proofs/tools-eval/Trees.lean",
+      "count": 5,
+      "exempts": false,
+      "reason": "controls that the audit has to refuse"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "prefix": "proofs/tools-linked/",
+      "count": 15,
+      "exempts": false,
+      "reason": "a test program that runs the machine code"
+    },
+    {
+      "class": "placeholder",
+      "word": "assume",
+      "prefix": "code/small/rust/",
+      "count": 1,
+      "exempts": true,
+      "reason": "bounds the inputs of a Kani harness, as its text says"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "prefix": "code/small/rust/",
+      "count": 5,
+      "exempts": true,
+      "reason": "tests that need 4 GB of addresses or a long time; make check-rust runs them"
+    },
+    {
+      "class": "skipped-test",
+      "word": "t.Skip",
+      "prefix": "",
+      "count": 48,
+      "exempts": true,
+      "reason": "tests that need a feature of the processor or the build; check.sh reports such steps as skipped"
+    },
+    {
+      "class": "skipped-test",
+      "word": "testing.Short",
+      "prefix": "",
+      "count": 7,
+      "exempts": false,
+      "reason": "shorter runs of tests on request"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "writeup/keep.sh",
+      "count": 1,
+      "exempts": true,
+      "reason": "shows how varying figures differ from the stored ones without failing"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "",
+      "count": 28,
+      "exempts": false,
+      "reason": "read in review: a later line tests the output or the state, or the command only cleans up, lists or cuts text"
+    }
+  ],
+  "claims": [
+    {
+      "id": "doubling",
+      "quote": {
+        "file": "notes/000002-fast-p521-p384/README.md",
+        "line": 7,
+        "text": "a doubling formula with cost 4M + 3S for arbitrary curve coefficients"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "Its proof needs Mathlib. The repository holds no stored run of this check.sh."
+    },
+    {
+      "id": "catalogue",
+      "quote": {
+        "file": "notes/000002-fast-p521-p384/README.md",
+        "line": 24,
+        "text": "all except five of them over Mathlib's group law"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "recount:formulas",
+        "recount:statements",
+        "stage:formulas: python3 tools/gen_all.py --check"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "aws-lc",
+      "quote": {
+        "file": "notes/000002-fast-p521-p384/README.md",
+        "line": 14,
+        "text": "ECDH in the C implementation is 3.4 to 5.3 times as fast as in AWS-LC"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "recount:aws-lc"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "verified-garbage",
+      "quote": {
+        "file": "notes/000002-fast-p521-p384/README.md",
+        "line": 14,
+        "text": "are 1.3 to 3.7 times as fast as in Verified Garbage"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "recount:verified-garbage"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "lean",
+      "quote": {
+        "file": "notes/000002-fast-p521-p384/README.md",
+        "line": 16,
+        "text": "The formulas and the assembly have Lean proofs."
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "proofs/THEOREMS.md lists 94,010 modules without sorry, 5 of 37,548 headline theorems trusting the compiler. Nothing of it was rebuilt here, and no stored run of this check.sh exists."
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "stored-measurement",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "bench/results",
+      "detail": "the speedups are recomputed from the authors' timings, and nothing was timed here",
+      "count": 1
+    }
+  ],
+  "notes": []
+}

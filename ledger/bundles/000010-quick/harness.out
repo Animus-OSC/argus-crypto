@@ -1,0 +1,7 @@
+PASS text 1 (0 processor-s, 0.0 GB)
+PASS tests/figures 0 (0 processor-s, 0.0 GB)
+PASS tests/names 0 (1 processor-s, 0.0 GB)
+PASS tests/recursion 0 (0 processor-s, 0.0 GB)
+PASS generated 0 (0 processor-s, 0.0 GB)
+PASS records 1 (1 processor-s, 0.0 GB)
+PASS

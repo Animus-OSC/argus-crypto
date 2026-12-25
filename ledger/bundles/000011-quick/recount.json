@@ -1,0 +1,18 @@
+{
+  "started": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "cancelled": false,
+  "truncated": false,
+  "uncertain": false,
+  "started_at": "2026-12-24T21:45:56.678960066Z",
+  "finished_at": "2026-12-24T21:45:57.142270042Z",
+  "argv": [
+    "/usr/bin/env",
+    "python3",
+    "-I",
+    "/mnt/note-000011.py"
+  ],
+  "oom_kills": 0,
+  "refusal": ""
+}

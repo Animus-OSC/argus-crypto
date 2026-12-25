@@ -1,0 +1,92 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000009/quick",
+  "title": "Password-protected secret sharing from hashes",
+  "run_id": "crypto-notes-000009-quick-20261224T214557Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "INCOMPLETE",
+  "reasons": [
+    "claim lean was not checked here: The proofs need Mathlib and about 6 GB. The stored full record reports them as passed."
+  ],
+  "claims": [
+    {
+      "id": "bytes",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "stage:tests/programs"
+    },
+    {
+      "id": "lean",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "The proofs need Mathlib and about 6 GB. The stored full record reports them as passed."
+    }
+  ],
+  "exemptions": [],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "text",
+      "state": "PASS",
+      "seconds": 1,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "tests/programs",
+      "state": "PASS",
+      "seconds": 6,
+      "ignored": 0,
+      "needs": "",
+      "detail": "3 processor-s, 0.0 GB"
+    },
+    {
+      "name": "tests/protocols",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "tests/search",
+      "state": "PASS",
+      "seconds": 10,
+      "ignored": 0,
+      "needs": "",
+      "detail": "6 processor-s, 0.0 GB"
+    },
+    {
+      "name": "tests/replay",
+      "state": "PASS",
+      "seconds": 275,
+      "ignored": 0,
+      "needs": "",
+      "detail": "269 processor-s, 0.1 GB"
+    },
+    {
+      "name": "records",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "recount/stored-records",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "record.py says: check-full holds"
+    }
+  ],
+  "theorems": [],
+  "problem": "",
+  "seconds": 292.6,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

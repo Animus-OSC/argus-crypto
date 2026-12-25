@@ -1,0 +1,99 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000007/xsave-header",
+  "title": "Why the register test of note 000007 fails on Zen 5",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000007-verified-ml-dsa",
+  "trees": {
+    "notes/000007-verified-ml-dsa": "1021e018b1d618c35c8b1b0ad256c8e31cc21654",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a"
+  },
+  "runner": {
+    "kind": "script",
+    "level": "",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "note-000007-xsave.sh",
+    "script_sha256": "sha256:b617545570313d586866a666d5e07f051cbae8bebf6f649b65d8cbcb83b22aa6",
+    "tools": [],
+    "env": {},
+    "processor": [],
+    "memory_mb": 300,
+    "wall_seconds": 600,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "xsave/only-in-use-bitmap",
+      "kind": "security"
+    },
+    {
+      "name": "xsave/no-register-differs",
+      "kind": "security"
+    },
+    {
+      "name": "xsave/control-is-caught",
+      "kind": "security"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "prefix": "lean/",
+      "count": 26,
+      "exempts": false,
+      "reason": "a statement of the note's small programming language, which ends a program"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "skipKernelTC",
+      "prefix": "lean/tools/Reduce.lean",
+      "count": 1,
+      "exempts": false,
+      "reason": "a tool that shortens terms for a test; no claim depends on it"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "lean/models/run.sh",
+      "count": 1,
+      "exempts": false,
+      "reason": "prints what was missed after the failure has been noted"
+    }
+  ],
+  "claims": [
+    {
+      "id": "cleared",
+      "quote": {
+        "file": "notes/000007-verified-ml-dsa/README.md",
+        "line": 12,
+        "text": "the clearing of the workspace, the stack and the registers that a call may leave changed"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "stage:xsave/no-register-differs",
+        "stage:xsave/control-is-caught"
+      ],
+      "limit": null,
+      "gap": ""
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "changed-test",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "code/tests/shell/state.c",
+      "detail": "the test was changed: it leaves out the 64-byte header of the XSAVE image, which holds no register; the test as written can fail on this processor",
+      "count": 1
+    }
+  ],
+  "notes": [
+    "This is our own diagnostic, not a level of the note's check.sh. Its verdict concerns the test of the registers and the stack alone, on the processor that environment.json names."
+  ]
+}

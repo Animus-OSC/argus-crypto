@@ -1,0 +1,42 @@
+{
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folders": [
+    {
+      "path": "notes/000001-threshold-ml-dsa",
+      "tree": "d2441f308463fa88985bb6600453af55eaee560b",
+      "files": 110162,
+      "bytes": 1245439647,
+      "manifest_sha256": "sha256:1cf0144cf2f20c1245b662c135b5a0cf9d4e52113cc8519a946832daa4515f4a"
+    },
+    {
+      "path": "notes/000006-faest",
+      "tree": "1b4e388582944b0c66713bd8b07390f802e07835",
+      "files": 1905,
+      "bytes": 25172393,
+      "manifest_sha256": "sha256:d69a336e9158974280fadebec77fab58fbba660033679c85398f43f691ead40f"
+    },
+    {
+      "path": "notes/000013-pq-vrf",
+      "tree": "434c8e194130fa4ba012d99289dc9ed42915862e",
+      "files": 4434,
+      "bytes": 35912580,
+      "manifest_sha256": "sha256:d805aef9044dd6a22758390bc8a02e84286a4c0c455793536cbd5be91b135345"
+    },
+    {
+      "path": "notes/000014-standards",
+      "tree": "556cf58844f83414d1e6d36243d6db50a4ac5002",
+      "files": 3444,
+      "bytes": 51197166,
+      "manifest_sha256": "sha256:cd03c022d6a4d5cbe4837048b467d8a5bb77ecd8b3e21ace8736deb32e63d54e"
+    },
+    {
+      "path": "tools",
+      "tree": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+      "files": 176,
+      "bytes": 1007377,
+      "manifest_sha256": "sha256:477a7b22540d730fa8eb015bade6aad589bfd5edd2354dc45cae1dea35057b8b"
+    }
+  ],
+  "problem": ""
+}

@@ -1,0 +1,9 @@
+PASS text 2 (2 processor-s, 0.0 GB)
+PASS generated/files 8 (7 processor-s, 0.0 GB)
+PASS generated/params 23 (20 processor-s, 0.1 GB)
+PASS tests/rust 994 (1034 processor-s, 0.5 GB)
+PASS tests/cases 14 (25 processor-s, 0.3 GB)
+PASS tests/reference 80 (152 processor-s, 0.6 GB)
+PASS generated/tables 24 (24 processor-s, 0.1 GB)
+PASS records 11 (13 processor-s, 0.1 GB)
+PASS

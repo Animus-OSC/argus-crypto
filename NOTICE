@@ -1,0 +1,8 @@
+Argus crypto-notes ledger
+Copyright 2026 Animus contributors.
+
+First-party code is published under Apache License 2.0.
+It is built on Argus Open Source, https://github.com/Animus-OSC/argus-connection,
+published under Apache License 2.0 by the same contributors.
+
+The bundles in ledger/ quote anthropics/crypto-notes, by its authors under MIT or CC0.

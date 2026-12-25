@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folders": [
+    {
+      "path": "notes/000009-hash-based-ppss",
+      "tree": "69323575f720a506de8de06c27cfc3d726345607",
+      "files": 121,
+      "bytes": 2329287,
+      "manifest_sha256": "sha256:315a3fdccfd063fba335c81e1b67a499854a9971d065664ea9632ed9e5236e06"
+    },
+    {
+      "path": "tools",
+      "tree": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+      "files": 176,
+      "bytes": 1007377,
+      "manifest_sha256": "sha256:477a7b22540d730fa8eb015bade6aad589bfd5edd2354dc45cae1dea35057b8b"
+    }
+  ],
+  "problem": ""
+}

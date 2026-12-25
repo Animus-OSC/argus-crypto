@@ -1,0 +1,208 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000003/quick",
+  "title": "Fast ML-KEM and ML-DSA",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000003-fast-mlkem-mldsa",
+  "trees": {
+    "notes/000003-fast-mlkem-mldsa": "58c3cce5035ef10b7a1725a0b72cf429c694a0af",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000002-fast-p521-p384": "1999c7e5890c1ab0efa8944629a17f9dc82c547d",
+    "notes/000014-standards": "556cf58844f83414d1e6d36243d6db50a4ac5002",
+    "notes/000015-processor-model": "20ddc87b911073ce21ae328cef4453f3ef37fcb0"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "note-000003.py",
+    "script_sha256": "sha256:f9f64f00fb509f5b8c2dad01d289f715fd0a23c1863228aa8d4816cc788ee76b",
+    "tools": [
+      "rust-1.99.1",
+      "crates"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 900,
+    "wall_seconds": 3600,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "text",
+      "kind": "static"
+    },
+    {
+      "name": "generated/code",
+      "kind": "static"
+    },
+    {
+      "name": "tests/c",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/rust",
+      "kind": "unit"
+    },
+    {
+      "name": "records",
+      "kind": "static"
+    },
+    {
+      "name": "recount/cores",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/libraries",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/encoded",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/precomputed-mlkem",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/precomputed-mldsa",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/slower",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/stored-records",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "prefix": "lean/tests/",
+      "count": 3,
+      "exempts": false,
+      "reason": "a test program, which no theorem imports"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "prefix": "lean/Proof/Lanes/Find.lean",
+      "count": 1,
+      "exempts": false,
+      "reason": "speeds up a search whose result the kernel checks"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "prefix": "lean/base/NistP/",
+      "count": 2,
+      "exempts": false,
+      "reason": "programs that write proof terms; the kernel checks the terms"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "prefix": "lean/",
+      "count": 4,
+      "exempts": false,
+      "reason": "a variable or a constructor of that name, not Lean's tactic"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "",
+      "count": 4,
+      "exempts": false,
+      "reason": "read in review: a later line tests the output or the state, or the command only cleans up, lists or cuts text"
+    }
+  ],
+  "claims": [
+    {
+      "id": "speedup",
+      "quote": {
+        "file": "notes/000003-fast-mlkem-mldsa/README.md",
+        "line": 13,
+        "text": "the median speedup over the fastest of 25 other libraries is around 1.5"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "recount:cores",
+        "recount:libraries",
+        "recount:encoded"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "precomputed",
+      "quote": {
+        "file": "notes/000003-fast-mlkem-mldsa/README.md",
+        "line": 13,
+        "text": "It reaches 2.4 for ML-KEM and 2.3 for ML-DSA with precomputed keys"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "recount:precomputed-mlkem",
+        "recount:precomputed-mldsa"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "lean",
+      "quote": {
+        "file": "notes/000003-fast-mlkem-mldsa/README.md",
+        "line": 15,
+        "text": "They show that the library computes the functions of FIPS 202, 203 and 204, stays within its buffers, and leaks only listed values"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The proofs took 24.4 GB in the stored full record, more than this host has. Here the C and Rust code only passed its tests."
+    },
+    {
+      "id": "slower",
+      "quote": {
+        "file": "notes/000003-fast-mlkem-mldsa/README.md",
+        "line": 133,
+        "text": "in eight of the 600 combinations of state, operation, parameter set, core and form of key"
+      },
+      "headline": false,
+      "support": "check",
+      "evidence": [
+        "recount:slower"
+      ],
+      "limit": null,
+      "gap": ""
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "stored-measurement",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "bench/results",
+      "detail": "the speedups are recomputed from the authors' timings, and nothing was timed here",
+      "count": 1
+    },
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt",
+      "count": 1,
+      "detail": "the harness's own record.py finds that this stored run was made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,10 @@
+PASS text 1 (1 processor-s, 0.1 GB)
+PASS tests 37 (24 processor-s, 0.4 GB)
+PASS generated/assembly 7 (4 processor-s, 0.0 GB)
+PASS generated/schedules 3 (2 processor-s, 0.0 GB)
+PASS generated/tables 2 (1 processor-s, 0.0 GB)
+PASS taint/loaded-words 3 (2 processor-s, 0.0 GB)
+PASS taint/shift-counts 1 (0 processor-s, 0.0 GB)
+PASS records 2 (1 processor-s, 0.0 GB)
+PASS records/proof-mutants 12 (8 processor-s, 0.0 GB)
+PASS

@@ -1,0 +1,120 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000012/quick",
+  "title": "Post-quantum parts for a protocol like Tachyon",
+  "run_id": "crypto-notes-000012-quick-20261225T130939Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "INCOMPLETE",
+  "reasons": [
+    "claim ledgers was not checked here: The prototypes run in the full level only. They passed in the stored full run, which was made from other files than these.",
+    "claim multipliers was not checked here: The proof needs Mathlib. It passed in the stored full run, which was made from other files than these."
+  ],
+  "claims": [
+    {
+      "id": "figures",
+      "headline": false,
+      "status": "CHECKED",
+      "detail": "stage:text"
+    },
+    {
+      "id": "lattice-key",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "stage:tests/figures"
+    },
+    {
+      "id": "ledgers",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "The prototypes run in the full level only. They passed in the stored full run, which was made from other files than these."
+    },
+    {
+      "id": "multipliers",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "The proof needs Mathlib. It passed in the stored full run, which was made from other files than these."
+    },
+    {
+      "id": "circuits",
+      "headline": false,
+      "status": "NOT_CHECKED",
+      "detail": "For the most part these programs run as compiled code, which the README says in the next sentence."
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "compiler-trust",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "lean/systems/recursive-machine-checks/",
+      "detail": "implemented_by: a checking program that runs as compiled code; SOUNDNESS.md lists such checks",
+      "count": 1
+    },
+    {
+      "kind": "placeholder",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "code/",
+      "detail": "todo!: unreachable variants of prototypes",
+      "count": 2
+    },
+    {
+      "kind": "skipped-test",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "code/",
+      "detail": "#[ignore]: programs that print or count, marked as tests",
+      "count": 3
+    },
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt, results/check-timing.txt",
+      "detail": "the harness's own record.py finds that these stored runs were made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+      "count": 2
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "text",
+      "state": "PASS",
+      "seconds": 12,
+      "ignored": 0,
+      "needs": "",
+      "detail": "18 processor-s, 0.1 GB"
+    },
+    {
+      "name": "tests/figures",
+      "state": "PASS",
+      "seconds": 251,
+      "ignored": 0,
+      "needs": "",
+      "detail": "303 processor-s, 1.6 GB"
+    },
+    {
+      "name": "records",
+      "state": "PASS",
+      "seconds": 17,
+      "ignored": 0,
+      "needs": "",
+      "detail": "23 processor-s, 0.2 GB"
+    },
+    {
+      "name": "recount/stored-records",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "record.py says: check-full was made from other files; check-timing was made from other files"
+    }
+  ],
+  "theorems": [],
+  "problem": "",
+  "seconds": 295.1,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

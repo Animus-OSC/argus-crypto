@@ -1,0 +1,50 @@
+# The gateway on a machine of its own. See README.md in this folder.
+[Unit]
+Description=Argus verification gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# A numeric user needs an entry in /etc/passwd: useradd --system --home-dir /var/lib/argus-verify argus
+User=argus
+Group=argus
+ExecStart=/usr/local/bin/argus-verify serve --config /etc/argus-verify/gateway.json
+Restart=on-failure
+RestartSec=5
+# A run in progress is finished and settled before the program ends.
+TimeoutStopSec=300
+KillMode=mixed
+
+# One run at a time. The kernel ends the largest process of a run that needs
+# more, the gateway stays up and the run is INCOMPLETE or ENVIRONMENT_MISSING.
+# "argus-verify list" shows what a profile needs. For crypto-notes/000015/quick,
+# which starts thousands of threads, TasksMax has to be 10000 or more.
+MemoryMax=2G
+MemorySwapMax=0
+OOMPolicy=continue
+TasksMax=768
+CPUWeight=80
+
+# Five settings would stop the sandbox, and the gateway would refuse to start.
+# RestrictNamespaces forbids it namespaces, and ProtectHostname a host name of
+# its own. ProtectKernelLogs and ProtectKernelTunables cover parts of /proc, after
+# which the kernel allows no new one. The sandbox sets the core limit to 1, which
+# keeps the crash handler of the host out, and LimitCORE=0 forbids that.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/argus-verify/scratch
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

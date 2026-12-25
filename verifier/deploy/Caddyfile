@@ -1,0 +1,15 @@
+# The public machine: TLS from Let's Encrypt, then the gateway through WireGuard.
+verify.example.org {
+	request_body {
+		max_size 5MB
+	}
+	reverse_proxy 10.88.0.2:8402 {
+		# The gateway counts requests by the last address in this header
+		# ("behind_proxy": true), so a client must not be able to add to it.
+		header_up X-Forwarded-For {remote_host}
+		transport http {
+			# longer than max_seconds of the gateway plus the time to settle
+			response_header_timeout 20m
+		}
+	}
+}

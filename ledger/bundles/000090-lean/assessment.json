@@ -1,0 +1,206 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000090/lean",
+  "title": "How often special public-key designs broke",
+  "run_id": "crypto-notes-000090-lean-20261225T143017Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "VERIFIED_WITH_EXEMPTIONS",
+  "reasons": [
+    "every headline claim was checked here, with the listed exemptions"
+  ],
+  "claims": [
+    {
+      "id": "competitions",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "theorem:BrokenDesigns.broken_submissions, recount:size, recount:competitions"
+    },
+    {
+      "id": "proposals",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "theorem:BrokenDesigns.broken_proposals, recount:proposals"
+    },
+    {
+      "id": "overruled",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "theorem:BrokenDesigns.overruling_the_graders, recount:overruled"
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "formal-statements",
+      "origin": "harness",
+      "disclosed": true,
+      "where": "statements-alone",
+      "detail": "Lean proves what these lines of definitions and statements say; that the quoted sentences say the same is our reading, which no program checks",
+      "count": 1185
+    },
+    {
+      "kind": "labels-by-language-models",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "README.md",
+      "detail": "two language models sorted the designs into special and generic, recognized most of them and often knew their fate; the note says so",
+      "count": 478
+    },
+    {
+      "kind": "unchecked-records",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "lean/README.md",
+      "detail": "Lean proves the counts from the records and does not check the records, that is, which attack counts as a break; the note says so",
+      "count": 1
+    },
+    {
+      "kind": "reduced-mathlib",
+      "origin": "environment",
+      "disclosed": true,
+      "where": "Mathlib.olean",
+      "detail": "this run replaced Mathlib's umbrella module by one that imports 11 of its modules, because all of Mathlib needs more memory than the run may use; sources, checker and the official modules are unchanged",
+      "count": 11
+    },
+    {
+      "kind": "single-run",
+      "origin": "environment",
+      "disclosed": true,
+      "where": "all checks",
+      "detail": "they ran once here, so that this result does not show that they pass every time",
+      "count": 1
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "build",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "built 13 of 13 modules"
+    },
+    {
+      "name": "statements-alone",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "built 4 of 4 modules"
+    },
+    {
+      "name": "group/main",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "AXIOMS propext Classical.choice Quot.sound"
+    },
+    {
+      "name": "control/1",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the wrong proof"
+    },
+    {
+      "name": "control/2",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the theorem restated as True"
+    },
+    {
+      "name": "control/3",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the ill-typed definition"
+    },
+    {
+      "name": "rest/BrokenDesigns.Transcribe",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "REST 2 modules from BrokenDesigns.Transcribe, 0 theorems, passed"
+    },
+    {
+      "name": "recount/size",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says (125, 478); counting rows gives (125, 478)"
+    },
+    {
+      "name": "recount/competitions",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says ('57%', '7%'); 37 of 65 special and 4 of 60 generic designs broken, which gives ('57%', '7%')"
+    },
+    {
+      "name": "recount/proposals",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says ('24%', '6%'); 70 of 292 special and 12 of 186 generic designs broken, which gives ('24%', '6%')"
+    },
+    {
+      "name": "recount/overruled",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says ('45%', '10%'); 37 of 83 and 4 of 42, which gives ('45%', '10%')"
+    }
+  ],
+  "theorems": [
+    "BrokenDesigns.broken_submissions",
+    "BrokenDesigns.broken_proposals",
+    "BrokenDesigns.weakened_submissions",
+    "BrokenDesigns.opening_example",
+    "BrokenDesigns.graders_named_the_designs",
+    "BrokenDesigns.overruling_the_graders",
+    "BrokenDesigns.breaks_of_2026",
+    "BrokenDesigns.a_third_had_trouble",
+    "BrokenDesigns.most_use_lattices",
+    "BrokenDesigns.samples",
+    "BrokenDesigns.scale",
+    "BrokenDesigns.graders_agree",
+    "BrokenDesigns.gap_in_each_competition",
+    "BrokenDesigns.by_grade",
+    "BrokenDesigns.entered_twice",
+    "BrokenDesigns.half_unexamined",
+    "BrokenDesigns.breaks_come_quickly",
+    "BrokenDesigns.broken_generic_designs",
+    "BrokenDesigns.protocol_flaws",
+    "BrokenDesigns.unfamiliar_proposals",
+    "BrokenDesigns.one_in_ten",
+    "BrokenDesigns.within_families",
+    "BrokenDesigns.counting_shor",
+    "BrokenDesigns.rings",
+    "BrokenDesigns.disguises_and_hints",
+    "BrokenDesigns.other_run",
+    "BrokenDesigns.oddities",
+    "BrokenDesigns.bernsteins_count",
+    "BrokenDesigns.table_1",
+    "BrokenDesigns.gap_in_every_row",
+    "BrokenDesigns.table_2",
+    "BrokenDesigns.reduction_implies_generic",
+    "BrokenDesigns.room_for_error",
+    "BrokenDesigns.close_calls"
+  ],
+  "problem": "",
+  "seconds": 274,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

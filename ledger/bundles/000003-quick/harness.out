@@ -1,0 +1,6 @@
+PASS text 2 (1 processor-s, 0.1 GB)
+PASS generated/code 280 (277 processor-s, 0.5 GB)
+PASS tests/c 304 (279 processor-s, 0.1 GB)
+PASS tests/rust 13 (11 processor-s, 0.3 GB)
+PASS records 2 (2 processor-s, 0.1 GB)
+PASS

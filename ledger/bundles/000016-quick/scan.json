@@ -1,0 +1,1337 @@
+{
+  "files": 323,
+  "hits": [
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "code/c/ct/run.sh",
+      "line": 34,
+      "within": "",
+      "text": "\"${@:2}\" --only \"${on:-} derive_a_affine\" \u003e $OUT/control || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "code/c/ct/run.sh",
+      "line": 90,
+      "within": "",
+      "text": "what=${1:-} \u0026\u0026 shift || true"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 30,
+      "within": "HashToGroup.Claim.admissible",
+      "text": "theorem admissible : Admissible E384 ∧ Admissible E521 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 32,
+      "within": "HashToGroup.Claim.order",
+      "text": "theorem order : N E384 = P384.n ∧ N E521 = P521.n ∧ clog2 P384.p = 8 * 48 ∧ clog2 P521.p + 7 = 8 * 66 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 35,
+      "within": "HashToGroup.Claim.trace_le",
+      "text": "theorem trace_le : τ E ^ 2 ≤ 4 * p := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 37,
+      "within": "HashToGroup.Claim.onCurve_iff",
+      "text": "theorem onCurve_iff (x y : GF p) : E.OnCurve (some (x, y)) ↔ y ^ 2 = g E x := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 41,
+      "within": "HashToGroup.Claim.sqrt",
+      "text": "(SQRT A).2 ^ 2 = (if IS_SQUARE A then A else -A) ∧ IsSquare (SQRT A).2 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 45,
+      "within": "HashToGroup.Claim.no_root",
+      "text": "theorem no_root (x : GF p) : g E x ≠ 0 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 48,
+      "within": "HashToGroup.Claim.tiling",
+      "text": "∀ W ≠ 0, g E (X1 E - ETA E / W) = -g E (X0 E + ETA E * W) / W ^ 3 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 53,
+      "within": "HashToGroup.Claim.cycle",
+      "text": "μ (μ (μ α)) = α ∧ ∀ x, x ^ 3 - 3 * x + ι E.b = (x - α) * (x - μ α) * (x - μ (μ α)) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 56,
+      "within": "HashToGroup.Claim.eta_unique",
+      "text": "theorem eta_unique (η : GF p) : η = ETA E ↔ 3 * η ^ 2 = 4 - E.b ^ 2 ∧ IsSquare η := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 60,
+      "within": "HashToGroup.Claim.tiles",
+      "text": "(IsSquare (g E (X0 E + ETA E * -r ^ 2)) ↔ IsSquare (g E (X1 E - ETA E / -r ^ 2))) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 66,
+      "within": "HashToGroup.Claim.total",
+      "text": "Represents E (DERIVE E L bytes) (onBytes E L bytes) ∧ onBytes E L bytes ≠ 0 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 68,
+      "within": "HashToGroup.Claim.total_onPairs",
+      "text": "theorem total_onPairs (h : GF p × GF p) : Represents E (formB E (mix h)) (onPairs E h) ∧ onPairs E h ≠ 0 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 75,
+      "within": "HashToGroup.Claim.abscissa",
+      "text": "(affine (formB E (s, t))).map (·.1) = some (if other then X1 E - ETA E / W else X0 E + ETA E * W) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 77,
+      "within": "HashToGroup.Claim.onto",
+      "text": "theorem onto (hL : clog2 p ≤ 8 * L) (P : E.Point) (hP : P ≠ 0) : ∃ bytes, onBytes E L bytes = P := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 81,
+      "within": "HashToGroup.Claim.forms",
+      "text": "(formD E st).2 ≠ 0 ∧ (formD E st).1 / (formD E st).2 = (formC E st).1 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 83,
+      "within": "HashToGroup.Claim.form_AC",
+      "text": "theorem form_AC (st : GF p × GF p) : formAC E st = formC E st := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 85,
+      "within": "HashToGroup.Claim.neg_t",
+      "text": "theorem neg_t (s t : GF p) (ht : t ≠ 0) : point E (formB E (s, -t)) = -point E (formB E (s, t)) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 89,
+      "within": "HashToGroup.Claim.not_good",
+      "text": "theorem not_good : (2 * {s | ¬IsSquare (g E (X0 E - ETA E * s ^ 2))}.ncard : ℤ) = p - 1 + 2 * τ E := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 100,
+      "within": "HashToGroup.Claim.count",
+      "text": "if (x, y) = P0 E then bad else 0 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 102,
+      "within": "HashToGroup.Claim.count_P0",
+      "text": "theorem count_P0 (P : E.Point) (hP0 : P.1 = some (P0 E)) : (2 * preimages (onPairs E) P : ℤ) = 3 * p - 1 + 4 * τ E := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 104,
+      "within": "HashToGroup.Claim.count_identity",
+      "text": "theorem count_identity : preimages (onPairs E) 0 = 0 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 107,
+      "within": "HashToGroup.Claim.count_bounds",
+      "text": "p - 1 + 2 * min (τ E) 0 ≤ preimages (onPairs E) P ∧ preimages (onPairs E) P ≤ p - 1 + 2 * max (τ E) 1 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 110,
+      "within": "HashToGroup.Claim.bias_onPairs",
+      "text": "theorem bias_onPairs : bias (onPairs E) ≤ |(τ E : ℝ)| / (2 * p) + 8 / p := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 114,
+      "within": "HashToGroup.Claim.bias_onBytes",
+      "text": "bias (onBytes E L) ≤ bias (onPairs E) + 2 * (1 - p / 2 ^ clog2 p) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 116,
+      "within": "HashToGroup.Claim.bias_numbers",
+      "text": "theorem bias_numbers : bias (onBytes E384 48) ≤ 1 / 2 ^ 195 ∧ bias (onBytes E521 66) ≤ 1 / 2 ^ 263 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 120,
+      "within": "HashToGroup.Claim.pointwise",
+      "text": "|(preimages (onPairs E) P : ℝ) / p ^ 2 * N E - 1| ≤ (|(τ E : ℝ)| + 13) / p := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 123,
+      "within": "HashToGroup.Claim.pointwise_384",
+      "text": "|(preimages (onPairs E384) P : ℝ) / P384.p ^ 2 * P384.n - 1| ≤ 1 / 2 ^ 194 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 126,
+      "within": "HashToGroup.Claim.pointwise_521",
+      "text": "|(preimages (onPairs E521) P : ℝ) / P521.p ^ 2 * P521.n - 1| ≤ 1 / 2 ^ 262 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 130,
+      "within": "HashToGroup.Claim.mixing",
+      "text": "theorem mixing (h : GF p × GF p) : unmix (mix h) = h ∧ mix (unmix h) = h := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 135,
+      "within": "HashToGroup.Claim.on_lines",
+      "text": "preimages f P ≤ if P.1 = some (P0 E) then 3 else 2 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 139,
+      "within": "HashToGroup.Claim.not_abscissa",
+      "text": "theorem not_abscissa (y : GF p) : ¬E.OnCurve (some (X1 E, y)) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 142,
+      "within": "HashToGroup.Claim.try_sound",
+      "text": "affine (formB E st) = some P := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 145,
+      "within": "HashToGroup.Claim.try_exact",
+      "text": "Exact (TRY E P) {st | affine (formB E st) = some P} := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 148,
+      "within": "HashToGroup.Claim.try3_exact",
+      "text": "Exact (TRY3 E P) {st | affine (formB E st) = some P} := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 151,
+      "within": "HashToGroup.Claim.success_near_half",
+      "text": "|success (TRY E P) - 1 / 2| ≤ (2 * |(τ E : ℝ)| + 1) / (2 * p) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 154,
+      "within": "HashToGroup.Claim.success_384",
+      "text": "|success (TRY E384 P) - 1 / 2| ≤ 1 / 2 ^ 194 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 157,
+      "within": "HashToGroup.Claim.success_521",
+      "text": "|success (TRY E521 P) - 1 / 2| ≤ 1 / 2 ^ 262 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 161,
+      "within": "HashToGroup.Claim.write_read",
+      "text": "(write L h pad).map (halves L) = some h := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 164,
+      "within": "HashToGroup.Claim.round_trip",
+      "text": "onBytes E L bytes = P := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 168,
+      "within": "HashToGroup.Claim.invert_numbers",
+      "text": "inverseBias (fun P : E521.Point =\u003e INVERT E521 66 320 P.1) ≤ 1 / 2 ^ 263 + 1 / 2 ^ 319 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 173,
+      "within": "HashToGroup.Claim.invert_fibre",
+      "text": "≤ (1 - success (TRY E P)) ^ k := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 179,
+      "within": "HashToGroup.Claim.invert_fibre_numbers",
+      "text": "{h' | onPairs E521 h' = ⟨some P, h⟩} ≤ 1 / 2 ^ 319 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 188,
+      "within": "HashToGroup.Claim.indifferentiable_384",
+      "text": "(1 / 2 ^ 195 + 1 / 2 ^ 255) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 192,
+      "within": "HashToGroup.Claim.indifferentiable_521",
+      "text": "(1 / 2 ^ 263 + 1 / 2 ^ 319) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 195,
+      "within": "HashToGroup.Claim.simulator_asks_once",
+      "text": "((samplerSim sample).step m s).Asks 1 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 208,
+      "within": "HashToGroup.Claim.composition",
+      "text": "{q : ℕ} (hq : (against G A).Asks q) : |win (out ∘ f) G A - win out G (A.compose S)| ≤ q * ε := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 213,
+      "within": "HashToGroup.Claim.composition_cost",
+      "text": "(against G (A.compose S)).Cost (weights a b) n := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 218,
+      "within": "HashToGroup.Claim.composition_384",
+      "text": "|win (out ∘ onBytes E384 48) G A - win out G A'| ≤ q * 2 ^ (-196.176 : ℝ) ∧ (against G A').Asks q := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 223,
+      "within": "HashToGroup.Claim.composition_521",
+      "text": "|win (out ∘ onBytes E521 66) G A - win out G A'| ≤ q * 2 ^ (-264.493 : ℝ) ∧ (against G A').Asks q := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 228,
+      "within": "HashToGroup.Claim.composition_forms",
+      "text": "(hq : (against G A).Asks q) : |win form G A - win out G (A.compose S)| ≤ q * ε := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 235,
+      "within": "HashToGroup.Claim.composition_triple",
+      "text": "|win form G A - win (fun P =\u003e P.1.elim (0, 1, 0) fun xy =\u003e (xy.1, xy.2, 1)) G (A.compose S)| ≤ q * ε := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 240,
+      "within": "HashToGroup.Claim.composition_affine",
+      "text": "|win (fun bytes =\u003e some (formC E (mix (halves L bytes)))) G A - win (·.1) G (A.compose S)| ≤ q * ε := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 245,
+      "within": "HashToGroup.Claim.target",
+      "text": "win f (targetGame B) A ≤ (q + 1) * (B.card / Fintype.card Y + ε) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 255,
+      "within": "HashToGroup.Claim.logarithm",
+      "text": "+ (q + 1) * ε ∧ solver.Asks (q + 1) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 263,
+      "within": "HashToGroup.Claim.separation",
+      "text": "- D.accept (beside (idealWorld S) randomOracle) ((S.init, fun _ =\u003e none), fun _ =\u003e none)| ≤ q * ε := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 269,
+      "within": "HashToGroup.Claim.independent",
+      "text": "- D.accept (beside (idealWorld S) O) ((S.init, fun _ =\u003e none), s)| ≤ q * ε := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 273,
+      "within": "HashToGroup.Claim.prefixes",
+      "text": "((∀ m m', m ++ a ≠ m' ++ b) ↔ ¬a \u003c:+ b ∧ ¬b \u003c:+ a) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 277,
+      "within": "HashToGroup.Claim.least_error",
+      "text": "(∃ S : Simulator M X Y, Indifferentiable f S ε) ↔ bias f ≤ ε := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 281,
+      "within": "HashToGroup.Claim.memory",
+      "text": "1 - (Fintype.card Y : ℝ) / Fintype.card X ≤ (c + 3) * ε := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 288,
+      "within": "HashToGroup.Claim.retry_cost",
+      "text": "(tries (α := GF p × GF p) k).Asks k ∧ .ofReal (success attempt) * meanTries attempt k ≤ 1 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 293,
+      "within": "HashToGroup.Claim.retry_bytes",
+      "text": "retry L k (fun c : Bool × Vector Byte L =\u003e (TRY E P (c.1, half c.2.toList)).map unmix) coins := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 298,
+      "within": "HashToGroup.Claim.mean_tries",
+      "text": "∀ P, E521.OnCurve (some P) → P ≠ P0 E521 → meanTries (TRY E521 P) k ≤ .ofReal (2 + 1 / 2 ^ 259) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 309,
+      "within": "HashToGroup.Claim.cubic",
+      "text": "(x ^ 3 - 3 * x + φ E.b = 0 → turn x ^ 3 - 3 * turn x + φ E.b = 0 ∧ turn x ≠ x) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 311,
+      "within": "HashToGroup.Claim.first_abscissa",
+      "text": "theorem first_abscissa : {t | IsSquare (g E (X0 E + ETA E * t ^ 2))}.ncard = (p - 1) / 2 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 315,
+      "within": "HashToGroup.Claim.on_line",
+      "text": "preimages (fun j =\u003e onPairs E (h0 + j * d0, h1 + j * d1)) P ≤ if P.1 = some (P0 E) then 3 else 2 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 319,
+      "within": "HashToGroup.Claim.fixed_s",
+      "text": "point E (formB E (s, t)) = if odd t then -point E (formB E (s, 0)) else point E (formB E (s, 0)) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 323,
+      "within": "HashToGroup.Claim.fixed_t",
+      "text": "(h' : ¬IS_SQUARE (g E (X0 E - ETA E * s' ^ 2))) : formB E (s, t) = formB E (s', t) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 326,
+      "within": "HashToGroup.Claim.t_zero",
+      "text": "affine (formB E (s, 0)) = some (P0 E) ↔ s = 0 ∨ ¬IS_SQUARE (g E (X0 E - ETA E * s ^ 2)) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 331,
+      "within": "HashToGroup.Claim.through_origin",
+      "text": "(2 * preimages (fun h =\u003e onPairs E (-2 * h, h)) P : ℤ) = p + 1 + 2 * τ E := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 333,
+      "within": "HashToGroup.Claim.zero_input",
+      "text": "theorem zero_input : affine (DERIVE E L 0) = some (P0 E) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 338,
+      "within": "HashToGroup.Claim.complement_521",
+      "text": "(affine (DERIVE E521 66 (X ++ X.map (~~~·)))).map (·.1) = some (X0 E521) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 346,
+      "within": "HashToGroup.Claim.complement_384",
+      "text": "(onBytes E384 48 (X ++ X.map (~~~·)) = Q ∨ onBytes E384 48 (X ++ X.map (~~~·)) = -Q) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 351,
+      "within": "HashToGroup.Claim.on_lines_384",
+      "text": "preimages (α := Vector Byte 48) f P ≤ if P.1 = some (P0 E384) then 6 else 4 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 355,
+      "within": "HashToGroup.Claim.on_lines_521",
+      "text": "preimages (α := Vector Byte 66) f P ≤ if P.1 = some (P0 E521) then 512 else 384 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 359,
+      "within": "HashToGroup.Claim.count_neg_P0",
+      "text": "theorem count_neg_P0 (P : E.Point) (hP0 : P.1 = some (P0 E)) : preimages (onPairs E) (-P) = p - 1 + τ E := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 361,
+      "within": "HashToGroup.Claim.success_P0",
+      "text": "theorem success_P0 : success (TRY E (P0 E)) = (p + τ E) / (2 * p) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 363,
+      "within": "HashToGroup.Claim.bias_onPairs_lt",
+      "text": "theorem bias_onPairs_lt (h : 0 \u003c τ E) : bias (onPairs E) \u003c (2 * τ E + 3) / (4 * p) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 369,
+      "within": "HashToGroup.Claim.count_attained",
+      "text": "P.1 ≠ some (P0 E521) ∧ preimages (onPairs E521) P = n := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 374,
+      "within": "HashToGroup.Claim.bias_halves",
+      "text": "bias (halves (p := p) L) = (2 * p - 2 ^ clog2 p) ^ 2 * (1 / p ^ 2 - 1 / (2 ^ clog2 p) ^ 2) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 381,
+      "within": "HashToGroup.Claim.exponents_384",
+      "text": "bias (halves (p := P384.p) 48) ∈ Set.Icc (2 ^ (-255 : ℝ)) (2 ^ (-254.999 : ℝ)) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 386,
+      "within": "HashToGroup.Claim.exponents_521",
+      "text": "bias (halves (p := P521.p) 66) ∈ Set.Icc (2 ^ (-520.001 : ℝ)) (2 ^ (-520 : ℝ)) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 392,
+      "within": "HashToGroup.Claim.pointwise_decimal_384",
+      "text": "|success (TRY E384 P) - 1 / 2| ≤ 2 ^ (-194.176 : ℝ) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 397,
+      "within": "HashToGroup.Claim.pointwise_decimal_521",
+      "text": "|success (TRY E521 P) - 1 / 2| ≤ 2 ^ (-262.493 : ℝ) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 407,
+      "within": "HashToGroup.Claim.symbol_384",
+      "text": "Symbol.isSquare x Symbol.P384 = mask ∧ m = mask ∧ inv.length = 6 ∧ Symbol.value inv = a⁻¹.val := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 413,
+      "within": "HashToGroup.Claim.symbol_521",
+      "text": "Symbol.isSquare x Symbol.P521 = mask ∧ m = mask ∧ inv.length = 9 ∧ Symbol.value inv = a⁻¹.val := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 423,
+      "within": "HashToGroup.Claim.symbol_text_384",
+      "text": "∃ inv, Symbol.value inv = a⁻¹.val ∧ Symbol.Returns (Symbol.inverse \"p384_invert_is_square\" 6) x (inv ++ [mask a]) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 430,
+      "within": "HashToGroup.Claim.symbol_text_521",
+      "text": "∃ inv, Symbol.value inv = a⁻¹.val ∧ Symbol.Returns (Symbol.inverse \"p521_invert_is_square\" 9) x (inv ++ [mask a]) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 435,
+      "within": "HashToGroup.Claim.symbol_text_quiet",
+      "text": "\"p521_invert_is_square\"], NistP.Edge.Quiet Symbol.text X f [] [] := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 437,
+      "within": "HashToGroup.Claim.symbol_text_step",
+      "text": "theorem symbol_text_step (w : Symbol.Regs) : Symbol.Returns Symbol.once w.words (Symbol.step w).words := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 445,
+      "within": "HashToGroup.Claim.symbol_frame_384",
+      "text": "∃ inv, Symbol.value inv = a⁻¹.val ∧ Symbol.ReturnsOver (Symbol.inverse \"p384_invert_is_square\" 6) x (inv ++ [mask a]) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 452,
+      "within": "HashToGroup.Claim.symbol_frame_521",
+      "text": "∃ inv, Symbol.value inv = a⁻¹.val ∧ Symbol.ReturnsOver (Symbol.inverse \"p521_invert_is_square\" 9) x (inv ++ [mask a]) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 457,
+      "within": "HashToGroup.Claim.symbol_frame_quiet",
+      "text": "\"p521_invert_is_square\"], NistP.Edge.Quiet Symbol.frame X f [] [\"step\"] := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 464,
+      "within": "HashToGroup.Claim.character_sum",
+      "text": "|((∑ x, quadraticChar (ZMod q) (f.eval x) : ℤ) : ℝ)| ≤ 6 * (f.natDegree + 1) * √q := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 473,
+      "within": "HashToGroup.Claim.classes",
+      "text": "|(κ : ℝ)| ≤ 36 * √p := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 476,
+      "within": "HashToGroup.Claim.bias_onPairs_sharp",
+      "text": "theorem bias_onPairs_sharp : |bias (onPairs E) - |(τ E : ℝ)| / (4 * p)| ≤ 25 / p := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 480,
+      "within": "HashToGroup.Claim.bias_onBytes_sharp",
+      "text": "|bias (onBytes E L) - bias (onPairs E)| ≤ 2 * (1 - p / 2 ^ clog2 p) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 484,
+      "within": "HashToGroup.Claim.bias_numbers_sharp",
+      "text": "bias (onBytes E521 66) ∈ Set.Icc (2 ^ (-264.494 : ℝ)) (2 ^ (-264.493 : ℝ)) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 491,
+      "within": "HashToGroup.Claim.indifferentiable_bits",
+      "text": "(samplerSim fun P coins =\u003e (INVERT_BYTES E521 66 320 P.1 coins).getD 0) (2 ^ (-264.493 : ℝ)) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 501,
+      "within": "HashToGroup.Claim.FourthRoot.root",
+      "text": "(sq ↔ IsSquare s) ∧ z ^ 2 = (if sq then s else -s) ∧ r ^ 2 * q = z ∧ IsSquare (q * r) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 504,
+      "within": "HashToGroup.Claim.FourthRoot.root_unique",
+      "text": "(h1 : z ^ 2 = s ∨ z ^ 2 = -s) (h2 : r ^ 2 * q = z) (h3 : IsSquare (q * r)) : (ROOT s q).2 = (z, r) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 507,
+      "within": "HashToGroup.Claim.FourthRoot.complete_addition",
+      "text": "Represents E (ADD E S T) (P + Q) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 511,
+      "within": "HashToGroup.Claim.FourthRoot.weil",
+      "text": "‖∑ P : E.Point, (P.1.elim 0 fun xy =\u003e quadraticChar (GF p) (xy.1 - c) : ℤ) * ψ P‖ ≤ 2 * √p + 1 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 521,
+      "within": "HashToGroup.Claim.FourthRoot.total",
+      "text": "Represents E (MAP E uv) (point E P1 + point E P2) ∧ FourthRoot.onPairs E uv = point E P1 + point E P2 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 523,
+      "within": "HashToGroup.Claim.FourthRoot.try_exact",
+      "text": "theorem try_exact (P : E.Point) : Exact (FourthRoot.TRY E P.1) {uv | uv.2 ≠ 0 ∧ FourthRoot.onPairs E uv = P} := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 526,
+      "within": "HashToGroup.Claim.FourthRoot.round_trip",
+      "text": "(e : FourthRoot.INVERT E L k P.1 coins = some bytes) : FourthRoot.onBytes E L bytes = P := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 531,
+      "within": "HashToGroup.Claim.FourthRoot.bias_onPairs",
+      "text": "bias (FourthRoot.onPairs E) ≤ √2 / √p + 2200 / p := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 534,
+      "within": "HashToGroup.Claim.FourthRoot.bias_numbers",
+      "text": "bias (FourthRoot.onBytes E384 48) ≤ 2 ^ (-191.499 : ℝ) ∧ bias (FourthRoot.onBytes E521 66) ≤ 2 ^ (-259.999 : ℝ) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 537,
+      "within": "HashToGroup.Claim.FourthRoot.onto",
+      "text": "Function.Surjective (FourthRoot.onPairs E) ∧ Function.Surjective (FourthRoot.onBytes E L) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 542,
+      "within": "HashToGroup.Claim.FourthRoot.count_bounds",
+      "text": "|success (FourthRoot.TRY E P.1) - 1 / 2| ≤ 260 / √p + 64 / p := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 546,
+      "within": "HashToGroup.Claim.FourthRoot.pointwise_384",
+      "text": "|success (FourthRoot.TRY E384 P.1) - 1 / 2| ≤ 1 / 2 ^ 183 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 550,
+      "within": "HashToGroup.Claim.FourthRoot.pointwise_521",
+      "text": "|success (FourthRoot.TRY E521 P.1) - 1 / 2| ≤ 1 / 2 ^ 252 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 554,
+      "within": "HashToGroup.Claim.FourthRoot.invert_numbers",
+      "text": "inverseBias (fun P : E521.Point =\u003e FourthRoot.INVERT E521 66 320 P.1) ≤ 2 ^ (-259.999 : ℝ) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 557,
+      "within": "HashToGroup.Claim.FourthRoot.count_v_zero",
+      "text": "theorem count_v_zero (h16 : p % 16 = 15) (P : E.Point) : preimages (fun u =\u003e FourthRoot.onPairs E (u, 0)) P ≤ 352 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 562,
+      "within": "HashToGroup.Claim.FourthRoot.invert_fibre",
+      "text": "≤ (1 - success (FourthRoot.TRY E P.1)) ^ k + 352 / preimages (FourthRoot.onPairs E) P := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 568,
+      "within": "HashToGroup.Claim.FourthRoot.invert_fibre_numbers",
+      "text": "{uv | FourthRoot.onPairs E521 uv = P} ≤ 1 / 2 ^ 319 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 574,
+      "within": "HashToGroup.Claim.FourthRoot.indifferentiable",
+      "text": "(samplerSim fun P coins =\u003e (FourthRoot.INVERT E521 66 320 P.1 coins).getD 0) (2 ^ (-259.999 : ℝ)) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 581,
+      "within": "HashToGroup.Claim.FourthRoot.indifferentiable_bits",
+      "text": "(samplerSim fun P coins =\u003e (FourthRoot.INVERT_BYTES E521 66 320 P.1 coins).getD 0) (2 ^ (-259.999 : ℝ)) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 596,
+      "within": "HashToGroup.Claim.Sums.oddOrder",
+      "text": "theorem oddOrder [Admissible E] : OddOrder E := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 599,
+      "within": "HashToGroup.Claim.Sums.total_branch",
+      "text": "∀ s, ¬IS_SQUARE (g E (X0 E - ETA E * s ^ 2)) → formB E (s, t) = TOTAL E t := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 601,
+      "within": "HashToGroup.Claim.Sums.total_preimages",
+      "text": "theorem total_preimages (P : E.Point) : preimages (totalBranch E) P ≤ 2 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 603,
+      "within": "HashToGroup.Claim.Sums.total_characters",
+      "text": "theorem total_characters (ψ : AddChar E.Point ℂ) (h : ψ ≠ 1) : ‖∑ t, ψ (totalBranch E t)‖ ≤ 2 * √p + 3 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 608,
+      "within": "HashToGroup.Claim.Sums.total_alone",
+      "text": "|bias (totalBranch E) - 1 / 4| ≤ (12 * √p + 2) / N E := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 613,
+      "within": "HashToGroup.Claim.Sums.bias_add",
+      "text": "≤ (2 * √p + 3) * √(N E * collisions f - Fintype.card α ^ 2) / (2 * p * Fintype.card α) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 616,
+      "within": "HashToGroup.Claim.Sums.bias_add_of_preimages",
+      "text": "bias (fun c : GF p × GF p =\u003e totalBranch E c.1 + f c.2) ≤ (2 * √p + 3) / (2 * p) * √(m * N E / p - 1) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 619,
+      "within": "HashToGroup.Claim.Sums.inverse",
+      "text": "Exact (TRYSUM E (fun j =\u003e (f j).1) P.1) {c | totalBranch E c.1 + f c.2 = P} := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 622,
+      "within": "HashToGroup.Claim.Sums.inverse_mean",
+      "text": "(∑ P : E.Point, success (TRYSUM E (fun j =\u003e (f j).1) P.1)) / N E = p / (2 * N E) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 625,
+      "within": "HashToGroup.Claim.Sums.bias_twice",
+      "text": "≤ (2 * √p + 3) * √(N E * ((3 * p + 1) / 2 + 19 * √p) - p ^ 2) / (2 * p * p) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 628,
+      "within": "HashToGroup.Claim.Sums.twice_eq",
+      "text": "theorem twice_eq (t u : GF p) : (totalBranch E t + totalBranch E u).1 = Baseline.totalTwice E t u := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 634,
+      "within": "HashToGroup.Claim.Sums.twice_numbers",
+      "text": "≤ 2 ^ (-260.999 : ℝ) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 636,
+      "within": "HashToGroup.Claim.Sums.icart",
+      "text": "theorem icart (h : p % 3 = 2) : (∀ u, E.OnCurve (ICART E u)) ∧ ∀ P, preimages (ICART E) P ≤ 4 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 639,
+      "within": "HashToGroup.Claim.Sums.sixth_root",
+      "text": "Represents E (SixthRoot.MAP E (t, u)) (toPoint E (ICART E (3 * CMOV t 1 (t = 0))) + totalBranch E u) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 643,
+      "within": "HashToGroup.Claim.Sums.bias_sixth_root",
+      "text": "≤ (2 * √p + 3) * √(N E * (4 * p + 5) - p ^ 2) / (2 * p * p) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 646,
+      "within": "HashToGroup.Claim.Sums.sixth_root_numbers",
+      "text": "bias (fun X : Vector Byte (2 * 48) =\u003e point E384 (SixthRoot.MAP E384 (halves 48 X))) ≤ 2 ^ (-191.207 : ℝ) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 649,
+      "within": "HashToGroup.Claim.Sums.swu_collisions",
+      "text": "collisions (map_to_curve_simple_swu sqrt E.a E.b Z) ≤ 4 * p + 21 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 657,
+      "within": "HashToGroup.Claim.Sums.swu_numbers",
+      "text": "totalBranch E521 (halves 66 X).1 + toPoint E521 (P521_XMD_SHA512_SSWU_RO.f (halves 66 X).2)) ≤ 2 ^ (-259.707 : ℝ) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 668,
+      "within": "HashToGroup.Claim.AnyPrime.power",
+      "text": "IsRoot (POWER (p := p) k) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 671,
+      "within": "HashToGroup.Claim.AnyPrime.exponents",
+      "text": "(p % 8 = 3 → 4 * ((3 * p - 1) / 8) ≡ 1 [MOD (p - 1) / 2]) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 674,
+      "within": "HashToGroup.Claim.AnyPrime.printed",
+      "text": "theorem printed (h : p % 8 = 7) : MAP E (POWER ((p + 1) / 8)) = FourthRoot.MAP E := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 680,
+      "within": "HashToGroup.Claim.AnyPrime.total",
+      "text": "Represents E (MAP E ROOT uv) (point E P1 + point E P2) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 685,
+      "within": "HashToGroup.Claim.AnyPrime.bias_onPairs",
+      "text": "+ (2 * p - 1) / p ^ 2 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 696,
+      "within": "HashToGroup.Claim.FourthRoot.v_zero",
+      "text": "theorem v_zero (u : GF p) : MAP E (u, 0) = MAP E (u, 1) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 702,
+      "within": "HashToGroup.Claim.FourthRoot.neg",
+      "text": "point E (points E (-u, CNEG v (!sq))).2 = -point E (points E (u, v)).2 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 706,
+      "within": "HashToGroup.Claim.FourthRoot.mean_success",
+      "text": "(∑ P : E.Point, success (FourthRoot.TRY E P.1)) / N E = (p - 1) / (2 * N E) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 719,
+      "within": "Symbol.Asm.x86_step",
+      "text": "∀ l, l ∉ [.a, .g, .c, .s, .t, .z, .p, .i, Name.o].map ρ ++ flags → reg l = s.reg l := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 726,
+      "within": "Symbol.Asm.lanes_step",
+      "text": "∀ l, (∀ x ∈ [.g, .c, .s, .t, .z, .o, Name.n], ∀ j \u003c 8, l ≠ Loc.v (ρ x) j) → reg l = s.reg l := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 731,
+      "within": "Symbol.Asm.a64_step",
+      "text": "∀ l, l ∉ [.g, .c, .s, .t, .n, .h, .p, Name.i].map (A64.xLoc ∘ ρ) ++ flags → reg l = s.reg l := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 754,
+      "within": "HashToGroup.Claim.Code.derive",
+      "text": "B.Affine y 0 (affine (DERIVE E B.L v)) ∧ B.Affine y 1 (affine (DERIVE E B.L u))) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 763,
+      "within": "HashToGroup.Claim.Code.fourth_root",
+      "text": "B.Affine (B.run F \"fourth_root_inverse_in_power_affine\" v.toList) 0 (FourthRoot.ALMOST E (halves B.L v)) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 783,
+      "within": "HashToGroup.Claim.Code.rfc9380_384",
+      "text": "P384_XMD_SHA384_SSWU_NU.encode DST msg = some P := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 803,
+      "within": "HashToGroup.Claim.Code.rfc9380_521",
+      "text": "P521_XMD_SHA512_SSWU_NU.encode DST msg = some P := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 810,
+      "within": "HashToGroup.Claim.Code.others",
+      "text": "B.Map F \"two_symbols\" v.toList 0 (twoSymbols E h.1 h.2) ∧ E.OnCurve (twoSymbols E h.1 h.2) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 815,
+      "within": "HashToGroup.Claim.Code.swiftec",
+      "text": "B.Map F \"swiftec\" v.toList 0 P ∧ E521.OnCurve P := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 820,
+      "within": "HashToGroup.Claim.Code.sixth_root",
+      "text": "B.Affine (B.run F \"sixth_root_inverse_in_power_affine\" v.toList) 0 (SixthRoot.ALMOST E384 (halves B.L v)) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 826,
+      "within": "HashToGroup.Claim.Code.powers",
+      "text": "(B.mag 8 (B.at x 1) → ∀ i \u003c 2, B.Is 1 (B.at (B.own F (\"pow2_\" ++ e.1) x) i) (B.fe p (B.at x i) ^ e.2)) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 829,
+      "within": "HashToGroup.Claim.Code.counts",
+      "text": "theorem counts : (∀ e ∈ counts384, B384.cost e.1 = e.2) ∧ (∀ e ∈ counts521, B521.cost e.1 = e.2) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 834,
+      "within": "HashToGroup.Claim.Code.quoted_counts",
+      "text": "((B.cost e.1).M, (B.cost e.1).S, (B.cost e.1).C) = e.2 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 837,
+      "within": "HashToGroup.Claim.Code.no_branch",
+      "text": "theorem no_branch : ∀ B ∈ [B384, B521, B384Lanes, B521Lanes], ∀ f, some f ∈ B.code → ∀ s ∈ f.body, straight s := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 842,
+      "within": "HashToGroup.Claim.Code.portable_linked",
+      "text": "(∀ F, Portable521 F → Linked B521 F P521.p ∧ Returned B521 F) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 854,
+      "within": "HashToGroup.Claim.Code.lengths",
+      "text": "∀ l ∈ B.lengths (f ++ s.1), l = (g.1, g.2.2 * s.2) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 857,
+      "within": "HashToGroup.Claim.Code.public_counts",
+      "text": "theorem public_counts : (∀ e ∈ counts384, (B384Lanes.cost e.1).secret = 0) ∧ (∀ e ∈ counts521, (B521Lanes.cost e.1).secret = 0) := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 861,
+      "within": "HashToGroup.Claim.Code.linked",
+      "text": "(∃ F, Portable384 F) ∧ ∃ F, Portable521 F := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 867,
+      "within": "HashToGroup.Claim.Code.open_routines",
+      "text": "Fit B384 R384 Field.code portable384 inRuns384 ∧ Fit B521 R521 Field.code portable521 inRuns521 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge.lean",
+      "line": 871,
+      "within": "HashToGroup.Claim.Code.entries",
+      "text": "(∀ B ∈ [B521, B521Lanes], ∀ e ∈ counts521, (B.lengths e.1).isSome) ∧ counts384.length = 41 ∧ counts521.length = 40 := sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Witness/GameValues.lean",
+      "line": 53,
+      "within": "HashToGroup.Game.Values.once",
+      "text": "abbrev once : Bit Bool := .ask true fun _ =\u003e stop"
+    }
+  ],
+  "opaque": {
+    "partial": 22
+  },
+  "problem": ""
+}

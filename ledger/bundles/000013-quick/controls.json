@@ -1,0 +1,17 @@
+[
+  {
+    "name": "fixture-passes",
+    "passed": true,
+    "detail": "as expected"
+  },
+  {
+    "name": "broken-fixture-fails",
+    "passed": true,
+    "detail": "as expected"
+  },
+  {
+    "name": "isolation",
+    "passed": true,
+    "detail": "as expected"
+  }
+]

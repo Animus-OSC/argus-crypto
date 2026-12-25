@@ -1,0 +1,26 @@
+[
+  {
+    "id": "time",
+    "file": "notes/000004-fast-frodokem/README.md",
+    "line": 12,
+    "found": true
+  },
+  {
+    "id": "answers",
+    "file": "notes/000004-fast-frodokem/README.md",
+    "line": 14,
+    "found": true
+  },
+  {
+    "id": "machine-code",
+    "file": "notes/000004-fast-frodokem/README.md",
+    "line": 14,
+    "found": true
+  },
+  {
+    "id": "rust-proofs",
+    "file": "notes/000004-fast-frodokem/README.md",
+    "line": 14,
+    "found": true
+  }
+]

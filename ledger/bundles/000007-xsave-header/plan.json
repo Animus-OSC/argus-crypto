@@ -1,0 +1,43 @@
+{
+  "version": "argus.audit-plan/v1",
+  "run_id": "crypto-notes-000007-xsave-header-20261224T213649Z",
+  "project_id": "crypto-notes:000007:xsave-header",
+  "source": {
+    "repository": "https://github.com/anthropics/crypto-notes",
+    "sha": "a9d52cd52f439085d5bcb306a8c318cd258878e9"
+  },
+  "stages": [
+    {
+      "id": "source-pin",
+      "kind": "static"
+    },
+    {
+      "id": "sandbox-controls",
+      "kind": "security"
+    },
+    {
+      "id": "proof-scan",
+      "kind": "static"
+    },
+    {
+      "id": "claim-map",
+      "kind": "static"
+    },
+    {
+      "id": "harness-inventory",
+      "kind": "static"
+    },
+    {
+      "id": "check:xsave:only-in-use-bitmap",
+      "kind": "security"
+    },
+    {
+      "id": "check:xsave:no-register-differs",
+      "kind": "security"
+    },
+    {
+      "id": "check:xsave:control-is-caught",
+      "kind": "security"
+    }
+  ]
+}

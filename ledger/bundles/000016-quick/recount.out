@@ -1,0 +1,7 @@
+PASS recount/cores 0
+    the note says 14; counting the cores in the tables gives 14
+PASS recount/point 0
+    the note says (50, 92); DERIVE over RFC 9380 in 136 cases gives (50, 92)
+PASS recount/abscissa 0
+    the note says (7, 55); the x-coordinate alone over RFC 9380 in 68 cases gives (7, 55)
+PASS

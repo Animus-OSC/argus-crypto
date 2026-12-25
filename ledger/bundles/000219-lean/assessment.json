@@ -1,0 +1,124 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000219/lean",
+  "title": "Polyhedra have diameter n^O(√log d)",
+  "run_id": "crypto-notes-000219-lean-20261225T141544Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "VERIFIED_WITH_EXEMPTIONS",
+  "reasons": [
+    "every headline claim was checked here, with the listed exemptions"
+  ],
+  "claims": [
+    {
+      "id": "bound",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "theorem:PolyhedronDiameter.short_paths, theorem:PolyhedronDiameter.diameter_bound, theorem:PolyhedronDiameter.asymptotic_diameter_bound"
+    },
+    {
+      "id": "nothing-assumed",
+      "headline": false,
+      "status": "CHECKED",
+      "detail": "stage:group/all"
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "formal-statements",
+      "origin": "harness",
+      "disclosed": true,
+      "where": "statements-alone",
+      "detail": "Lean proves what these lines of definitions and statements say; that the quoted sentences say the same is our reading, which no program checks",
+      "count": 226
+    },
+    {
+      "kind": "reduced-mathlib",
+      "origin": "environment",
+      "disclosed": true,
+      "where": "Mathlib.olean",
+      "detail": "this run replaced Mathlib's umbrella module by one that imports 19 of its modules, because all of Mathlib needs more memory than the run may use; sources, checker and the official modules are unchanged",
+      "count": 19
+    },
+    {
+      "kind": "single-run",
+      "origin": "environment",
+      "disclosed": true,
+      "where": "all checks",
+      "detail": "they ran once here, so that this result does not show that they pass every time",
+      "count": 1
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "build",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "built 36 of 36 modules"
+    },
+    {
+      "name": "statements-alone",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "built 4 of 4 modules"
+    },
+    {
+      "name": "group/all",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "AXIOMS propext Classical.choice Quot.sound"
+    },
+    {
+      "name": "control/1",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the wrong proof"
+    },
+    {
+      "name": "control/2",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the theorem restated as True"
+    },
+    {
+      "name": "control/3",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the ill-typed definition"
+    }
+  ],
+  "theorems": [
+    "PolyhedronDiameter.short_paths",
+    "PolyhedronDiameter.diameter_bound",
+    "PolyhedronDiameter.asymptotic_diameter_bound",
+    "PolyhedronDiameter.largest_length",
+    "PolyhedronDiameter.long_minor",
+    "PolyhedronDiameter.recursion",
+    "PolyhedronDiameter.iterated_bound",
+    "PolyhedronDiameter.logarithmic_bound",
+    "PolyhedronDiameter.length_bound",
+    "PolyhedronDiameter.asymptotic_length_bound",
+    "PolyhedronDiameter.polyhedron_bound",
+    "PolyhedronDiameter.connected_layer_family_bound",
+    "PolyhedronDiameter.set_graph_bound",
+    "PolyhedronDiameter.normal_complex_bound"
+  ],
+  "problem": "",
+  "seconds": 538.5,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

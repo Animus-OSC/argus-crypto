@@ -1,0 +1,95 @@
+{
+  "version": "argus.audit-plan/v1",
+  "run_id": "crypto-notes-000014-quick-fips202-205-20261225T133604Z",
+  "project_id": "crypto-notes:000014:quick-fips202-205",
+  "source": {
+    "repository": "https://github.com/anthropics/crypto-notes",
+    "sha": "a9d52cd52f439085d5bcb306a8c318cd258878e9"
+  },
+  "stages": [
+    {
+      "id": "source-pin",
+      "kind": "static"
+    },
+    {
+      "id": "sandbox-controls",
+      "kind": "security"
+    },
+    {
+      "id": "proof-scan",
+      "kind": "static"
+    },
+    {
+      "id": "claim-map",
+      "kind": "static"
+    },
+    {
+      "id": "harness-inventory",
+      "kind": "static"
+    },
+    {
+      "id": "check:tests:needs",
+      "kind": "unit"
+    },
+    {
+      "id": "check:audit:words",
+      "kind": "static"
+    },
+    {
+      "id": "check:build:definitions",
+      "kind": "build"
+    },
+    {
+      "id": "check:audit:declarations",
+      "kind": "static"
+    },
+    {
+      "id": "check:tests:clauses-Fips202",
+      "kind": "unit"
+    },
+    {
+      "id": "check:vectors:Fips202",
+      "kind": "integration"
+    },
+    {
+      "id": "check:tests:clauses-Fips203",
+      "kind": "unit"
+    },
+    {
+      "id": "check:vectors:Fips203",
+      "kind": "integration"
+    },
+    {
+      "id": "check:tests:clauses-Fips204",
+      "kind": "unit"
+    },
+    {
+      "id": "check:vectors:Fips204",
+      "kind": "integration"
+    },
+    {
+      "id": "check:tests:clauses-Fips205",
+      "kind": "unit"
+    },
+    {
+      "id": "check:vectors:Fips205",
+      "kind": "integration"
+    },
+    {
+      "id": "check:recount:documents",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:clause-tables",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:sentences",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:stored-records",
+      "kind": "custom"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000011/quick",
+  "title": "Backup keys for Bitcoin",
+  "run_id": "crypto-notes-000011-quick-20261224T214228Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "INCOMPLETE",
+  "reasons": [
+    "claim lean was not checked here: The proofs need Mathlib. They passed in the stored runs of the levels one and full, which were made from other files than these."
+  ],
+  "claims": [
+    {
+      "id": "size",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "recount:stateless, recount:stateful"
+    },
+    {
+      "id": "vectors",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "recount:vectors, stage:vectors/short"
+    },
+    {
+      "id": "lean",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "The proofs need Mathlib. They passed in the stored runs of the levels one and full, which were made from other files than these."
+    },
+    {
+      "id": "faest-reference",
+      "headline": false,
+      "status": "NOT_CHECKED",
+      "detail": "check.sh compares with the reference code only if FAEST_REF or SHRINCS_BIP names a copy, and otherwise leaves the stage out without a SKIP line. Neither this run nor the stored full record contains it. REQUIREMENTS.md names both variables."
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "silent-omission",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "check.sh:62",
+      "detail": "two stages, tests/shrincs-reference and tests/faest-reference, are left out without a SKIP line if their variables are unset; REQUIREMENTS.md names them",
+      "count": 2
+    },
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt, results/check-one.txt, results/check-quick.txt",
+      "detail": "the harness's own record.py finds that these stored runs were made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+      "count": 3
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "text",
+      "state": "PASS",
+      "seconds": 1,
+      "ignored": 0,
+      "needs": "",
+      "detail": "1 processor-s, 0.0 GB"
+    },
+    {
+      "name": "tests/short",
+      "state": "PASS",
+      "seconds": 158,
+      "ignored": 0,
+      "needs": "",
+      "detail": "108 processor-s, 0.3 GB"
+    },
+    {
+      "name": "generated/sighashes",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "generated/signatures",
+      "state": "PASS",
+      "seconds": 4,
+      "ignored": 0,
+      "needs": "",
+      "detail": "4 processor-s, 0.0 GB"
+    },
+    {
+      "name": "vectors/short",
+      "state": "PASS",
+      "seconds": 13,
+      "ignored": 0,
+      "needs": "",
+      "detail": "12 processor-s, 0.0 GB"
+    },
+    {
+      "name": "records",
+      "state": "PASS",
+      "seconds": 1,
+      "ignored": 0,
+      "needs": "",
+      "detail": "1 processor-s, 0.0 GB"
+    },
+    {
+      "name": "recount/vectors",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says (156, 10); counting the vectors in both files gives (156, 10)"
+    },
+    {
+      "name": "recount/stateless",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 5777; the longest of 66 valid signatures, in bytes, gives 5777"
+    },
+    {
+      "name": "recount/stateful",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says a tenth; the shortest valid signature, 548 bytes, gives a tenth"
+    },
+    {
+      "name": "recount/stored-records",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "record.py says: check-full was made from other files; check-one was made from other files; check-quick was made from other files"
+    }
+  ],
+  "theorems": [],
+  "problem": "",
+  "seconds": 177.8,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

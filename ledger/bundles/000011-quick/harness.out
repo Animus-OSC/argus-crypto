@@ -1,0 +1,7 @@
+PASS text 1 (1 processor-s, 0.0 GB)
+PASS tests/short 158 (108 processor-s, 0.3 GB)
+PASS generated/sighashes 0 (0 processor-s, 0.0 GB)
+PASS generated/signatures 4 (4 processor-s, 0.0 GB)
+PASS vectors/short 13 (12 processor-s, 0.0 GB)
+PASS records 1 (1 processor-s, 0.0 GB)
+PASS

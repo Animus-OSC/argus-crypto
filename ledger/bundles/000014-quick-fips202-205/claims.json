@@ -1,0 +1,32 @@
+[
+  {
+    "id": "documents",
+    "file": "notes/000014-standards/README.md",
+    "line": 9,
+    "found": true
+  },
+  {
+    "id": "clauses",
+    "file": "notes/000014-standards/README.md",
+    "line": 15,
+    "found": true
+  },
+  {
+    "id": "facts",
+    "file": "notes/000014-standards/README.md",
+    "line": 16,
+    "found": true
+  },
+  {
+    "id": "comparisons",
+    "file": "notes/000014-standards/README.md",
+    "line": 18,
+    "found": true
+  },
+  {
+    "id": "vectors",
+    "file": "notes/000014-standards/README.md",
+    "line": 20,
+    "found": true
+  }
+]

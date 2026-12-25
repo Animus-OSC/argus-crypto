@@ -1,0 +1,145 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000015/quick",
+  "title": "A model of x86-64 and AArch64 for proofs",
+  "run_id": "crypto-notes-000015-quick-20261225T143628Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "INCOMPLETE",
+  "reasons": [
+    "claim sail was not checked here: The proofs against Sail's models take hours and a 64-core machine. results/sail-report-*.txt hold the authors' reports, and the repository holds no stored run of this check.sh."
+  ],
+  "claims": [
+    {
+      "id": "processors",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "recount:processors, recount:differences, recount:x86-forms, recount:arm-forms, recount:arm-lists, stage:tests/forms"
+    },
+    {
+      "id": "mutants",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "recount:mutants"
+    },
+    {
+      "id": "sail",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "The proofs against Sail's models take hours and a 64-core machine. results/sail-report-*.txt hold the authors' reports, and the repository holds no stored run of this check.sh."
+    },
+    {
+      "id": "time",
+      "headline": true,
+      "status": "BEYOND_CHECKS",
+      "detail": "An assumption about processors, which no proof can remove."
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "repeated-forms",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "test/run.sh",
+      "detail": "of the 5,662 AArch64 lines that were run, 4,826 are different, and the README calls one line of assembly a form; the others are in more than one list, many of them to run again at the vector length of SVE; this run counted 585 of the 836 repeats in the note's lists, and the others come from its generator; Deicyde/crypto-notes-audit found this first",
+      "count": 836
+    },
+    {
+      "kind": "unformalized-claim",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "notes/000015-processor-model/README.md:18",
+      "detail": "time: An assumption about processors, which no proof can remove.",
+      "count": 1
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "text",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "tests/forms",
+      "state": "PASS",
+      "seconds": 472,
+      "ignored": 0,
+      "needs": "",
+      "detail": "588 processor-s, 2.0 GB"
+    },
+    {
+      "name": "records",
+      "state": "PASS",
+      "seconds": 1,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "recount/processors",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says (8, 4); counting the records gives (8, 4)"
+    },
+    {
+      "name": "recount/differences",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 0; adding up the compared forms that differ gives 0"
+    },
+    {
+      "name": "recount/x86-forms",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 41800; the greatest number of forms with a meaning on one processor, 41759, rounded, which gives 41800"
+    },
+    {
+      "name": "recount/arm-forms",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 5650; the greatest number of forms with a meaning on one processor, 5653, rounded, which gives 5650"
+    },
+    {
+      "name": "recount/arm-lists",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says (1975, 796, 32); counting its lists, where 585 of 4276 lines repeat another one, gives (1975, 796, 32)"
+    },
+    {
+      "name": "recount/mutants",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says (360, 360); counting the wrong definitions and those that a test caught gives (360, 360)"
+    },
+    {
+      "name": "recount/arm-patterns",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 322; the stored report of the proof against Sail gives 322"
+    }
+  ],
+  "theorems": [],
+  "problem": "",
+  "seconds": 472.5,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

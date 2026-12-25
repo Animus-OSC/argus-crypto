@@ -1,0 +1,8 @@
+{
+  "plan_sha256": "sha256:a62c3c0493f93702199105492287dfa1fc33fdb62d5b7506a863322c4c761ea8",
+  "profile": "crypto-notes/000007/xsave-header",
+  "reserved_at": "2026-12-24T21:36:49.220923578Z",
+  "run_id": "crypto-notes-000007-xsave-header-20261224T213649Z",
+  "tool": "argus-verify/0.1.0",
+  "version": "argus.crypto-attempt/v1"
+}

@@ -1,0 +1,56 @@
+{
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folders": [
+    {
+      "path": "notes/000003-fast-mlkem-mldsa",
+      "tree": "58c3cce5035ef10b7a1725a0b72cf429c694a0af",
+      "files": 3562,
+      "bytes": 23227787,
+      "manifest_sha256": "sha256:17cd1edd52be5327855fb8bb125da735c93ce2d22ac1b608fddb966a7368dd58"
+    },
+    {
+      "path": "notes/000007-verified-ml-dsa",
+      "tree": "1021e018b1d618c35c8b1b0ad256c8e31cc21654",
+      "files": 1563,
+      "bytes": 16122176,
+      "manifest_sha256": "sha256:7450b299df455886329bb36c696e46c93c83fb375f57c90bbbf2c8a1022d79e5"
+    },
+    {
+      "path": "notes/000010-single-framework",
+      "tree": "0d0de93ba59d2a1d0d860acf1a6a527cf15f78d4",
+      "files": 878,
+      "bytes": 14126168,
+      "manifest_sha256": "sha256:358c807f1eac074c2de619e4015bd787b2be23ac5083a2ad330c052df01d8408"
+    },
+    {
+      "path": "notes/000012-pq-zcash",
+      "tree": "47b04a1227dd691778aff73f74f1a9d9f3796f9f",
+      "files": 22333,
+      "bytes": 239548361,
+      "manifest_sha256": "sha256:24b151e287b9400a913fef3ef9daad2c9d59f01f3bcb1b082f39098d8f96b12d"
+    },
+    {
+      "path": "notes/000014-standards",
+      "tree": "556cf58844f83414d1e6d36243d6db50a4ac5002",
+      "files": 3444,
+      "bytes": 51197166,
+      "manifest_sha256": "sha256:cd03c022d6a4d5cbe4837048b467d8a5bb77ecd8b3e21ace8736deb32e63d54e"
+    },
+    {
+      "path": "notes/000015-processor-model",
+      "tree": "20ddc87b911073ce21ae328cef4453f3ef37fcb0",
+      "files": 473,
+      "bytes": 4162564,
+      "manifest_sha256": "sha256:1002bf3681bffb0caa9cc5b46446c267518f4ea53a5e1437187846b3b145cc3e"
+    },
+    {
+      "path": "tools",
+      "tree": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+      "files": 176,
+      "bytes": 1007377,
+      "manifest_sha256": "sha256:477a7b22540d730fa8eb015bade6aad589bfd5edd2354dc45cae1dea35057b8b"
+    }
+  ],
+  "problem": ""
+}

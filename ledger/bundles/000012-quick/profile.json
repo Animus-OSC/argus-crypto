@@ -1,0 +1,217 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000012/quick",
+  "title": "Post-quantum parts for a protocol like Tachyon",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000012-pq-zcash",
+  "trees": {
+    "notes/000012-pq-zcash": "47b04a1227dd691778aff73f74f1a9d9f3796f9f",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000001-threshold-ml-dsa": "d2441f308463fa88985bb6600453af55eaee560b",
+    "notes/000007-verified-ml-dsa": "1021e018b1d618c35c8b1b0ad256c8e31cc21654",
+    "notes/000014-standards": "556cf58844f83414d1e6d36243d6db50a4ac5002"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "stored-records.py",
+    "script_sha256": "sha256:e046503b32c79ddd64dbea6555a27c91f6cbac653eb59b04499ef5e1c9a4019d",
+    "tools": [
+      "py-000012"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 1700,
+    "wall_seconds": 2400,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "text",
+      "kind": "static"
+    },
+    {
+      "name": "tests/figures",
+      "kind": "unit"
+    },
+    {
+      "name": "records",
+      "kind": "static"
+    },
+    {
+      "name": "recount/stored-records",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "prefix": "code/",
+      "count": 3,
+      "exempts": false,
+      "reason": "programs that call C code; no theorem imports them"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "prefix": "code/",
+      "count": 3,
+      "exempts": false,
+      "reason": "programs that write or measure terms; no theorem imports them"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "prefix": "lean/systems/lean-validator-trust/",
+      "count": 1,
+      "exempts": false,
+      "reason": "planted faults that the audit has to refuse"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "prefix": "lean/systems/lean-validator-trust/",
+      "count": 1,
+      "exempts": false,
+      "reason": "planted faults that the audit has to refuse"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "prefix": "lean/shared/recursive-ledger/",
+      "count": 4,
+      "exempts": false,
+      "reason": "searches for attacks on the model that run as programs; no theorem uses them"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "prefix": "lean/systems/recursive-machine-checks/",
+      "count": 1,
+      "exempts": true,
+      "reason": "a checking program that runs as compiled code; SOUNDNESS.md lists such checks"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "prefix": "lean/",
+      "count": 22,
+      "exempts": false,
+      "reason": "a field, a constructor or a variable of that name, not Lean's tactic"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "prefix": "code/",
+      "count": 2,
+      "exempts": true,
+      "reason": "unreachable variants of prototypes"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "prefix": "code/",
+      "count": 3,
+      "exempts": true,
+      "reason": "programs that print or count, marked as tests"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "",
+      "count": 5,
+      "exempts": false,
+      "reason": "read in review: a later line tests the output or the state, or the command only cleans up, lists or cuts text"
+    }
+  ],
+  "claims": [
+    {
+      "id": "figures",
+      "quote": {
+        "file": "notes/000012-pq-zcash/README.md",
+        "line": 9,
+        "text": "This note is not a proposal for Zcash."
+      },
+      "headline": false,
+      "support": "check",
+      "evidence": [
+        "stage:text"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "lattice-key",
+      "quote": {
+        "file": "notes/000012-pq-zcash/README.md",
+        "line": 21,
+        "text": "and its signature take 2.9 kB, or 3.4 kB with challenges too long"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "stage:tests/figures"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "ledgers",
+      "quote": {
+        "file": "notes/000012-pq-zcash/README.md",
+        "line": 9,
+        "text": "then assemble the parts into twelve experimental ledgers"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The prototypes run in the full level only. They passed in the stored full run, which was made from other files than these."
+    },
+    {
+      "id": "multipliers",
+      "quote": {
+        "file": "notes/000012-pq-zcash/README.md",
+        "line": 49,
+        "text": "The main theorem, on which our 81 kB proof relies, is proved in Lean."
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The proof needs Mathlib. It passed in the stored full run, which was made from other files than these."
+    },
+    {
+      "id": "circuits",
+      "quote": {
+        "file": "notes/000012-pq-zcash/README.md",
+        "line": 98,
+        "text": "Most theorems about a circuit assume that it is correct or that a checking program accepts it."
+      },
+      "headline": false,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "For the most part these programs run as compiled code, which the README says in the next sentence."
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt, results/check-timing.txt",
+      "count": 2,
+      "detail": "the harness's own record.py finds that these stored runs were made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)"
+    }
+  ],
+  "notes": [
+    "The authors' stored record of the timing level ends with INCOMPLETE: two stages needed AVX-512."
+  ]
+}

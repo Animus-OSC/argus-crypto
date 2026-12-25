@@ -1,0 +1,19 @@
+{
+  "started": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "cancelled": false,
+  "truncated": false,
+  "uncertain": false,
+  "started_at": "2026-12-25T14:35:44.62715975Z",
+  "finished_at": "2026-12-25T14:35:44.657007265Z",
+  "argv": [
+    "/usr/bin/env",
+    "python3",
+    "-I",
+    "/mnt/note-000090.py"
+  ],
+  "oom_kills": 0,
+  "refused_tasks": 0,
+  "refusal": ""
+}

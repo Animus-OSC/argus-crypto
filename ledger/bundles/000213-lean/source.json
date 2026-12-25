@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folders": [
+    {
+      "path": "notes/000017-index-of-encryption-and-complexity-notes",
+      "tree": "e544c73618e0c4c647776569895f1e29f98ccbaf",
+      "files": 1582,
+      "bytes": 11396387,
+      "manifest_sha256": "sha256:f4eccd9e0b61533b9242f4bb025ff7f4b7f040f5324a3e5fe4b58cef418c371e"
+    },
+    {
+      "path": "notes/000213-additive-basis-conjecture-proof",
+      "tree": "5efc61553f2436b2ec8f0312d30c40c26c5b806e",
+      "files": 44,
+      "bytes": 673017,
+      "manifest_sha256": "sha256:2f9268a7c03a12da1e22613f4a819045d1437c6d19761a9e8ff7e1a5df91344d"
+    },
+    {
+      "path": "tools",
+      "tree": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+      "files": 176,
+      "bytes": 1007377,
+      "manifest_sha256": "sha256:477a7b22540d730fa8eb015bade6aad589bfd5edd2354dc45cae1dea35057b8b"
+    }
+  ],
+  "problem": ""
+}

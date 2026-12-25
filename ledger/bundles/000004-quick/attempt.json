@@ -1,0 +1,8 @@
+{
+  "plan_sha256": "sha256:17d1cd886eb6904cf9fbfdc6cef02e7e1dfbe0aec10ac327c3866c4c98f8f765",
+  "profile": "crypto-notes/000004/quick",
+  "reserved_at": "2026-12-24T21:41:12.542949201Z",
+  "run_id": "crypto-notes-000004-quick-20261224T214112Z",
+  "tool": "argus-verify/0.1.0",
+  "version": "argus.crypto-attempt/v1"
+}

@@ -1,0 +1,9 @@
+PASS recount/vectors 0
+    the note says (156, 10); counting the vectors in both files gives (156, 10)
+PASS recount/stateless 0
+    the note says 5777; the longest of 66 valid signatures, in bytes, gives 5777
+PASS recount/stateful 0
+    the note says a tenth; the shortest valid signature, 548 bytes, gives a tenth
+PASS recount/stored-records 0
+    record.py says: check-full was made from other files; check-one was made from other files; check-quick was made from other files
+PASS

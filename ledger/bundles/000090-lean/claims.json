@@ -1,0 +1,20 @@
+[
+  {
+    "id": "competitions",
+    "file": "notes/000090-broken-pke-designs/README.md",
+    "line": 7,
+    "found": true
+  },
+  {
+    "id": "proposals",
+    "file": "notes/000090-broken-pke-designs/README.md",
+    "line": 19,
+    "found": true
+  },
+  {
+    "id": "overruled",
+    "file": "notes/000090-broken-pke-designs/README.md",
+    "line": 23,
+    "found": true
+  }
+]

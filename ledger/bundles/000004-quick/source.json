@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folders": [
+    {
+      "path": "notes/000002-fast-p521-p384",
+      "tree": "1999c7e5890c1ab0efa8944629a17f9dc82c547d",
+      "files": 12405,
+      "bytes": 359923605,
+      "manifest_sha256": "sha256:a8d0de15ba3aead59b0806cd1a0de7108c158a5aea2e3acfe56f759dd25c01a3"
+    },
+    {
+      "path": "notes/000003-fast-mlkem-mldsa",
+      "tree": "58c3cce5035ef10b7a1725a0b72cf429c694a0af",
+      "files": 3562,
+      "bytes": 23227787,
+      "manifest_sha256": "sha256:17cd1edd52be5327855fb8bb125da735c93ce2d22ac1b608fddb966a7368dd58"
+    },
+    {
+      "path": "notes/000004-fast-frodokem",
+      "tree": "64ca8696be4683533535c6996ef973d395b424b7",
+      "files": 967,
+      "bytes": 16330771,
+      "manifest_sha256": "sha256:90c0deb98c47da11036d90c13c943bc06c2f439f6d760dfe919311a76faf2bf7"
+    },
+    {
+      "path": "tools",
+      "tree": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+      "files": 176,
+      "bytes": 1007377,
+      "manifest_sha256": "sha256:477a7b22540d730fa8eb015bade6aad589bfd5edd2354dc45cae1dea35057b8b"
+    }
+  ],
+  "problem": ""
+}

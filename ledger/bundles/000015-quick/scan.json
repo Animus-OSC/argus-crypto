@@ -1,0 +1,35 @@
+{
+  "files": 416,
+  "hits": [
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/Isa/Found.lean",
+      "line": 15,
+      "within": "Isa.sought",
+      "text": "@[implemented_by sought.run] def sought (search : Unit → α) (p : α → Bool) : α :="
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/Isa/RelocExtract.lean",
+      "line": 17,
+      "within": "Isa.evalProgram",
+      "text": "@[implemented_by evalProgramImpl] opaque evalProgram (n : Name) : CoreM Program"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "test/bytes/run.sh",
+      "line": 34,
+      "within": "",
+      "text": "local l=$(python3 $H/cases.py compare $W/$2-used.list $W/$2-used.cases $W/$2-$3.short $4 \"$5\" 2\u003e /dev/null || true)"
+    }
+  ],
+  "opaque": {
+    "opaque": 4,
+    "partial": 54,
+    "unsafe": 83
+  },
+  "problem": ""
+}

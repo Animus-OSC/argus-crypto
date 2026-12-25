@@ -1,0 +1,71 @@
+{
+  "files": 841,
+  "hits": [
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Frm/InvInst.lean",
+      "line": 31,
+      "within": "Frm.Inv.ecdsaLate",
+      "text": "stop _ _ _ _ vs h := by match vs, h with | _ :: _ :: _, _ =\u003e rfl"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Frm/InvInst.lean",
+      "line": 88,
+      "within": "Frm.Inv.bbsCls",
+      "text": "stop _ _ _ _ vs h := by match vs, h with | _ :: _ :: _, _ =\u003e rfl"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Frm/InvInst.lean",
+      "line": 122,
+      "within": "Frm.Inv.bbCls",
+      "text": "stop _ _ _ _ vs h := by match vs, h with | _ :: _, _ =\u003e rfl"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Frm/InvJoin.lean",
+      "line": 23,
+      "within": "Frm.Inv.ecdsaSeed",
+      "text": "stop _ _ _ _ vs h := by match vs, h with | _ :: _ :: _, _ =\u003e rfl"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Frm/InvOne.lean",
+      "line": 30,
+      "within": "Frm.Inv.bbsOne",
+      "text": "stop _ _ _ _ vs h := by match vs, h with | _ :: _, _ =\u003e rfl"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Frm/InvOne.lean",
+      "line": 51,
+      "within": "Frm.Inv.bbFullCls",
+      "text": "stop _ _ _ _ vs h := by match vs, h with | _ :: _, _ =\u003e rfl"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Frm/TestInv.lean",
+      "line": 20,
+      "within": "Frm.Test.cls",
+      "text": "stop _ _ _ _ vs h := by match vs, h with | _ :: _ :: _, _ =\u003e rfl"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "writeup/build.sh",
+      "line": 13,
+      "within": "",
+      "text": "grep -E 'Overfull|too large' \"$work/main.log\" || true"
+    }
+  ],
+  "opaque": {},
+  "problem": ""
+}

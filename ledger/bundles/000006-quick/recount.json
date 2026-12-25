@@ -1,0 +1,18 @@
+{
+  "started": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "cancelled": false,
+  "truncated": false,
+  "uncertain": false,
+  "started_at": "2026-12-24T21:42:25.830599256Z",
+  "finished_at": "2026-12-24T21:42:28.090020183Z",
+  "argv": [
+    "/usr/bin/env",
+    "python3",
+    "-I",
+    "/mnt/stored-records.py"
+  ],
+  "oom_kills": 0,
+  "refusal": ""
+}

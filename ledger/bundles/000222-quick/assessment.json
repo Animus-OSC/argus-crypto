@@ -1,0 +1,46 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000222/quick",
+  "title": "The notes' security games against VCVio",
+  "run_id": "crypto-notes-000222-quick-20261224T213324Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "INCOMPLETE",
+  "reasons": [
+    "claim agreement was not checked here: The proofs need Mathlib and VCVio. The quick level compares only the stored records with the files."
+  ],
+  "claims": [
+    {
+      "id": "agreement",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "The proofs need Mathlib and VCVio. The quick level compares only the stored records with the files."
+    }
+  ],
+  "exemptions": [],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "records",
+      "state": "PASS",
+      "seconds": 3,
+      "ignored": 0,
+      "needs": "",
+      "detail": "4 processor-s, 0.1 GB"
+    },
+    {
+      "name": "recount/stored-records",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "record.py says: check-full holds"
+    }
+  ],
+  "theorems": [],
+  "problem": "",
+  "seconds": 5.3,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

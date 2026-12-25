@@ -1,0 +1,131 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000166/lean",
+  "title": "A short proof of the Sakoda–Sipser conjecture",
+  "run_id": "crypto-notes-000166-lean-20261225T141002Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "VERIFIED_WITH_EXEMPTIONS",
+  "reasons": [
+    "every headline claim was checked here, with the listed exemptions"
+  ],
+  "claims": [
+    {
+      "id": "conjecture",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "theorem:TwoWayAutomata.sakoda_sipser, theorem:TwoWayAutomata.sakoda_sipser_two_way"
+    },
+    {
+      "id": "bound",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "theorem:TwoWayAutomata.liveness_lower_bound, theorem:TwoWayAutomata.exponential_gap"
+    },
+    {
+      "id": "upper-bound",
+      "headline": false,
+      "status": "CHECKED",
+      "detail": "theorem:TwoWayAutomata.liveness_by_guessing"
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "formal-statements",
+      "origin": "harness",
+      "disclosed": true,
+      "where": "statements-alone",
+      "detail": "Lean proves what these lines of definitions and statements say; that the quoted sentences say the same is our reading, which no program checks",
+      "count": 246
+    },
+    {
+      "kind": "reduced-mathlib",
+      "origin": "environment",
+      "disclosed": true,
+      "where": "Mathlib.olean",
+      "detail": "this run replaced Mathlib's umbrella module by one that imports 60 of its modules, because all of Mathlib needs more memory than the run may use; sources, checker and the official modules are unchanged",
+      "count": 60
+    },
+    {
+      "kind": "single-run",
+      "origin": "environment",
+      "disclosed": true,
+      "where": "all checks",
+      "detail": "they ran once here, so that this result does not show that they pass every time",
+      "count": 1
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "build",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "built 28 of 28 modules"
+    },
+    {
+      "name": "statements-alone",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "built 2 of 2 modules"
+    },
+    {
+      "name": "group/main",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "AXIOMS propext Classical.choice Quot.sound"
+    },
+    {
+      "name": "control/1",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the wrong proof"
+    },
+    {
+      "name": "control/2",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the theorem restated as True"
+    },
+    {
+      "name": "control/3",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the ill-typed definition"
+    }
+  ],
+  "theorems": [
+    "TwoWayAutomata.liveness_lower_bound",
+    "TwoWayAutomata.better_exponent",
+    "TwoWayAutomata.liveness_by_guessing",
+    "TwoWayAutomata.exponential_gap",
+    "TwoWayAutomata.exponential_gap_two_way",
+    "TwoWayAutomata.exponential_gap_binary",
+    "TwoWayAutomata.exponential_suffices",
+    "TwoWayAutomata.sakoda_sipser",
+    "TwoWayAutomata.sakoda_sipser_two_way",
+    "TwoWayAutomata.determinism_gives_equations",
+    "TwoWayAutomata.equations_lower_bound",
+    "TwoWayAutomata.short_words_automaton",
+    "TwoWayAutomata.rational_equations",
+    "TwoWayAutomata.short_words_matrices",
+    "TwoWayAutomata.short_words_equations"
+  ],
+  "problem": "",
+  "seconds": 264.5,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

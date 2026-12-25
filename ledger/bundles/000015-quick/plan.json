@@ -1,0 +1,71 @@
+{
+  "version": "argus.audit-plan/v1",
+  "run_id": "crypto-notes-000015-quick-20261225T143628Z",
+  "project_id": "crypto-notes:000015:quick",
+  "source": {
+    "repository": "https://github.com/anthropics/crypto-notes",
+    "sha": "a9d52cd52f439085d5bcb306a8c318cd258878e9"
+  },
+  "stages": [
+    {
+      "id": "source-pin",
+      "kind": "static"
+    },
+    {
+      "id": "sandbox-controls",
+      "kind": "security"
+    },
+    {
+      "id": "proof-scan",
+      "kind": "static"
+    },
+    {
+      "id": "claim-map",
+      "kind": "static"
+    },
+    {
+      "id": "harness-inventory",
+      "kind": "static"
+    },
+    {
+      "id": "check:text",
+      "kind": "static"
+    },
+    {
+      "id": "check:tests:forms",
+      "kind": "unit"
+    },
+    {
+      "id": "check:records",
+      "kind": "static"
+    },
+    {
+      "id": "check:recount:processors",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:differences",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:x86-forms",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:arm-forms",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:arm-lists",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:mutants",
+      "kind": "custom"
+    },
+    {
+      "id": "check:recount:arm-patterns",
+      "kind": "custom"
+    }
+  ]
+}

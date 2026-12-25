@@ -1,0 +1,184 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000002/quick",
+  "title": "Fast P-384 and P-521",
+  "run_id": "crypto-notes-000002-quick-20261224T203632Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "INCOMPLETE",
+  "reasons": [
+    "claim doubling was not checked here: Its proof needs Mathlib. The repository holds no stored run of this check.sh.",
+    "claim lean was not checked here: proofs/THEOREMS.md lists 94,010 modules without sorry, 5 of 37,548 headline theorems trusting the compiler. Nothing of it was rebuilt here, and no stored run of this check.sh exists."
+  ],
+  "claims": [
+    {
+      "id": "doubling",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "Its proof needs Mathlib. The repository holds no stored run of this check.sh."
+    },
+    {
+      "id": "catalogue",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "recount:formulas, recount:statements, stage:formulas: python3 tools/gen_all.py --check"
+    },
+    {
+      "id": "aws-lc",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "recount:aws-lc"
+    },
+    {
+      "id": "verified-garbage",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "recount:verified-garbage"
+    },
+    {
+      "id": "lean",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "proofs/THEOREMS.md lists 94,010 modules without sorry, 5 of 37,548 headline theorems trusting the compiler. Nothing of it was rebuilt here, and no stored run of this check.sh exists."
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "compiler-trust",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "proofs/NistP/",
+      "detail": "native_decide: checks evaluated by compiled code, which proofs/README.md discloses with the tag compiler",
+      "count": 38
+    },
+    {
+      "kind": "placeholder",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "code/small/rust/",
+      "detail": "assume: bounds the inputs of a Kani harness, as its text says",
+      "count": 1
+    },
+    {
+      "kind": "skipped-test",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "code/small/rust/",
+      "detail": "#[ignore]: tests that need 4 GB of addresses or a long time; make check-rust runs them",
+      "count": 5
+    },
+    {
+      "kind": "skipped-test",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "",
+      "detail": "t.Skip: tests that need a feature of the processor or the build; check.sh reports such steps as skipped",
+      "count": 48
+    },
+    {
+      "kind": "masked-failure",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "writeup/keep.sh",
+      "detail": "|| true: shows how varying figures differ from the stored ones without failing",
+      "count": 1
+    },
+    {
+      "kind": "stored-measurement",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "bench/results",
+      "detail": "the speedups are recomputed from the authors' timings, and nothing was timed here",
+      "count": 1
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "map: python3 check.py",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": ""
+    },
+    {
+      "name": "map: python3 links.py",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": ""
+    },
+    {
+      "name": "bench: python3 appendix_tables.py",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": ""
+    },
+    {
+      "name": "formulas: python3 tools/gen_all.py --check",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": ""
+    },
+    {
+      "name": "proofs: python3 tools-schedule/regen.py --check",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": ""
+    },
+    {
+      "name": "code/small: make check",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": ""
+    },
+    {
+      "name": "recount/formulas",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says (659, True); counting the files and comparing them with the catalogue gives (659, True)"
+    },
+    {
+      "name": "recount/statements",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says (659, 5); counting the theorems and those without a point gives (659, 5)"
+    },
+    {
+      "name": "recount/aws-lc",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 3.4 to 5.3; 10 stored ratios of ECDH on five cores gives 3.4 to 5.3"
+    },
+    {
+      "name": "recount/verified-garbage",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says (12, '1.3 to 3.7'); 96 stored ratios of four operations gives (12, '1.3 to 3.7')"
+    }
+  ],
+  "theorems": [],
+  "problem": "",
+  "seconds": 955.3,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

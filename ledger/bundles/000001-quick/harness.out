@@ -1,0 +1,6 @@
+PASS text 64 (69 processor-s, 0.2 GB)
+PASS tests/rime 961 (1517 processor-s, 0.7 GB)
+PASS vectors/rime 275 (529 processor-s, 0.3 GB)
+PASS generated/lists 30 (24 processor-s, 0.3 GB)
+PASS records 178 (285 processor-s, 0.7 GB)
+PASS

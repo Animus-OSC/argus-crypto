@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://argus.invalid/schemas/crypto-assessment-v1.schema.json",
+  "title": "The result of a bundle",
+  "description": "Derived from the evidence of a bundle, and derived again whenever the bundle is verified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "profile",
+    "title",
+    "run_id",
+    "commit",
+    "verdict",
+    "reasons",
+    "claims",
+    "exemptions",
+    "unexplained",
+    "missing",
+    "audit",
+    "checks",
+    "theorems",
+    "problem",
+    "seconds",
+    "processor",
+    "limitations"
+  ],
+  "properties": {
+    "version": {
+      "const": "argus.crypto-assessment/v1"
+    },
+    "profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "verdict": {
+      "enum": [
+        "VERIFIED",
+        "VERIFIED_WITH_EXEMPTIONS",
+        "OVERCLAIMED",
+        "INCOMPLETE",
+        "ENVIRONMENT_MISSING",
+        "FAILED"
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "headline",
+          "status",
+          "detail"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "headline": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "CHECKED",
+              "CONTRADICTED",
+              "CHECK_FAILED",
+              "NOT_CHECKED",
+              "BEYOND_CHECKS"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "exemptions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/exemption"
+      }
+    },
+    "unexplained": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hit"
+      }
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/missing"
+      }
+    },
+    "audit": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED",
+        "NOT_RUN",
+        "UNCERTAIN"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "theorems": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "problem": {
+      "type": "string"
+    },
+    "seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "processor": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "$defs": {
+    "exemption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "origin",
+        "disclosed",
+        "where",
+        "detail",
+        "count"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "enum": [
+            "harness",
+            "scan",
+            "catalog",
+            "environment"
+          ]
+        },
+        "disclosed": {
+          "type": "boolean"
+        },
+        "where": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "hit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "word",
+        "path",
+        "line",
+        "within",
+        "text"
+      ],
+      "properties": {
+        "class": {
+          "enum": [
+            "placeholder",
+            "axiom",
+            "compiler-trust",
+            "skipped-test",
+            "masked-failure",
+            "test-cheat",
+            "opaque"
+          ]
+        },
+        "word": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "within": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "missing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "what",
+        "detail"
+      ],
+      "properties": {
+        "what": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "state",
+        "seconds",
+        "detail",
+        "needs",
+        "ignored"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "NOT_RUN",
+            "UNCERTAIN"
+          ]
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "detail": {
+          "type": "string"
+        },
+        "needs": {
+          "type": "string"
+        },
+        "ignored": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

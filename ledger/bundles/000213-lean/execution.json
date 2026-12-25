@@ -1,0 +1,18 @@
+{
+  "started": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "cancelled": false,
+  "truncated": false,
+  "uncertain": false,
+  "started_at": "2026-12-25T14:25:58.521642653Z",
+  "finished_at": "2026-12-25T14:30:17.02315615Z",
+  "argv": [
+    "/usr/bin/python3",
+    "check.py",
+    "additive-basis-conjecture-proof"
+  ],
+  "oom_kills": 0,
+  "refused_tasks": 0,
+  "refusal": ""
+}

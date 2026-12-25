@@ -1,0 +1,7 @@
+PASS recount/encapsulation 0
+    the note says 108; the least stored time on Zen 5 in microseconds, 108.111, rounded, which gives 108
+PASS recount/liboqs 0
+    the note says 445; the least stored time of liboqs, 445.303, rounded, which gives 445
+PASS recount/stored-records 0
+    record.py says: check-full was made from other files; check-one was made from other files; check-quick was made from other files
+PASS

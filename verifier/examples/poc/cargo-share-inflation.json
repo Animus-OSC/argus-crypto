@@ -1,0 +1,28 @@
+{
+  "version": "argus.poc-request/v1",
+  "title": "Synthetic pool: a donation makes the next deposit round to zero",
+  "kind": "cargo",
+  "toolchain": "",
+  "chain": "",
+  "tests": [
+    "2/an_offset_makes_the_attack_a_loss",
+    "2/first_depositor_takes_the_second_deposit"
+  ],
+  "claims": [
+    {
+      "id": "theft",
+      "text": "The first depositor can take the whole second deposit by a donation of the same size.",
+      "tests": [
+        "2/first_depositor_takes_the_second_deposit"
+      ]
+    },
+    {
+      "id": "fix",
+      "text": "An offset of 1,000 shares turns the attack into a loss for the attacker, and the victim keeps 99%.",
+      "tests": [
+        "2/an_offset_makes_the_attack_a_loss"
+      ]
+    }
+  ],
+  "files": {}
+}

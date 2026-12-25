@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folders": [
+    {
+      "path": "notes/000017-index-of-encryption-and-complexity-notes",
+      "tree": "e544c73618e0c4c647776569895f1e29f98ccbaf",
+      "files": 1582,
+      "bytes": 11396387,
+      "manifest_sha256": "sha256:f4eccd9e0b61533b9242f4bb025ff7f4b7f040f5324a3e5fe4b58cef418c371e"
+    },
+    {
+      "path": "notes/000219-polyhedron-diameter-bound",
+      "tree": "7f61622759304754240a5f09666c7bd1879b789f",
+      "files": 52,
+      "bytes": 748149,
+      "manifest_sha256": "sha256:d36b04eaa84dc50ec989408af4d0646d0db471f5da09da1f94bb3d55e2439c6e"
+    },
+    {
+      "path": "tools",
+      "tree": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+      "files": 176,
+      "bytes": 1007377,
+      "manifest_sha256": "sha256:477a7b22540d730fa8eb015bade6aad589bfd5edd2354dc45cae1dea35057b8b"
+    }
+  ],
+  "problem": ""
+}

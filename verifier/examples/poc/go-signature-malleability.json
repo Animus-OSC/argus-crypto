@@ -1,0 +1,28 @@
+{
+  "version": "argus.poc-request/v1",
+  "title": "Synthetic ledger: one signature pays twice",
+  "kind": "go",
+  "toolchain": "",
+  "chain": "",
+  "tests": [
+    "example.invalid/signature-malleability.TestLowSPaysOnce",
+    "example.invalid/signature-malleability.TestOneSignaturePaysTwice"
+  ],
+  "claims": [
+    {
+      "id": "double",
+      "text": "Anyone who has seen a payment can have it paid a second time without the key.",
+      "tests": [
+        "example.invalid/signature-malleability.TestOneSignaturePaysTwice"
+      ]
+    },
+    {
+      "id": "fix",
+      "text": "Accepting only the lower half of S stops the second payment.",
+      "tests": [
+        "example.invalid/signature-malleability.TestLowSPaysOnce"
+      ]
+    }
+  ],
+  "files": {}
+}

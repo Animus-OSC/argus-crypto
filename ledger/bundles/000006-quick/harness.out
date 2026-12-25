@@ -1,0 +1,9 @@
+PASS text 1 (1 processor-s, 0.0 GB)
+PASS text/counts 0 (0 processor-s, 0.0 GB)
+PASS text/leaks 0 (0 processor-s, 0.0 GB)
+PASS tests/bounds 37 (33 processor-s, 0.0 GB)
+PASS tests/prototypes 102 (75 processor-s, 0.3 GB)
+PASS generated 2 (1 processor-s, 0.0 GB)
+PASS generated/sums 0 (0 processor-s, 0.0 GB)
+PASS records 3 (2 processor-s, 0.1 GB)
+PASS

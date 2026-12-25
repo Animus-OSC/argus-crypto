@@ -1,0 +1,123 @@
+{
+  "files": 2939,
+  "hits": [
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "bench/compare/plugs/liboqs/one.sh",
+      "line": 23,
+      "within": "",
+      "text": "ninja -C $D -k0 \u003e $D/log2 2\u003e\u00261 || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "code/tests/fuzz/run.sh",
+      "line": 40,
+      "within": "",
+      "text": "found=$SECONDS; sleep 1; kill -- -$! 2\u003e /dev/null || true; wait $! || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "code/tests/fuzz/run.sh",
+      "line": 40,
+      "within": "",
+      "text": "found=$SECONDS; sleep 1; kill -- -$! 2\u003e /dev/null || true; wait $! || true"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/Proof/Lanes/Find.lean",
+      "line": 305,
+      "within": "PQ.Lanes.ptrEq",
+      "text": "@[implemented_by ptrEqImpl] def ptrEq (a b : List Found) : Bool := a.length == b.length"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Proof/Port/Parts.lean",
+      "line": 204,
+      "within": "PQ.Port.Parts.against_follow",
+      "text": "theorem against_follow (stop) (T : Tree) : ∀ S, against (follow stop T S) = follow (fun T S =\u003e against (stop T S)) T S := by"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Witness/Claims/Bytes.lean",
+      "line": 102,
+      "within": "PQ.Bytes.Controls.refused",
+      "text": "have one (n) (stop) := let ⟨u, F⟩ := F none' _ (inside _ len n)"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Witness/Lexer.lean",
+      "line": 68,
+      "within": "PQ.Witness.Lexer.turns",
+      "text": "have far (stop) (h : stop i = false) : i \u003c upTo i stop := by"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/base/NistP/Edge/QuietPlan.lean",
+      "line": 25,
+      "within": "NistP.Edge.Q.value",
+      "text": "@[implemented_by valueImpl] opaque value (α) [Inhabited α] [ToExpr α] (t : Term) : TermElabM α"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "lean/base/NistP/Edge/Texts.lean",
+      "line": 52,
+      "within": "NistP.Edge.programOf",
+      "text": "@[implemented_by programOfImpl] opaque programOf (n : Name) : CoreM Program"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/base/NistP/Read/Basic.lean",
+      "line": 181,
+      "within": "NistP.Read.Range.capped",
+      "text": "| 0, _, _ =\u003e stop"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "lean/tests/Seam.lean",
+      "line": 20,
+      "within": "base",
+      "text": "@[extern \"seam_base\"] opaque base : Unit → UInt64"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "lean/tests/Seam.lean",
+      "line": 21,
+      "within": "noise",
+      "text": "@[extern \"seam_noise\"] opaque noise (n : USize) (seed : UInt64) : ByteArray"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "extern",
+      "path": "lean/tests/Seam.lean",
+      "line": 22,
+      "within": "machine",
+      "text": "@[extern \"seam_call\"] opaque machine (name : @\u0026 String) (memory words : @\u0026 ByteArray) : ByteArray"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/tests/linked.sh",
+      "line": 13,
+      "within": "",
+      "text": "r=$(lake env lean --run tests/Linked.lean $c-nm $t/linked $fault) || true; r=${r##*$'\\n'}; echo \"COUNT control, $fault: $r\"; grep -qE '^([1-9][0-9]*) files, \\1 …"
+    }
+  ],
+  "opaque": {
+    "opaque": 28,
+    "partial": 86,
+    "unsafe": 102
+  },
+  "problem": ""
+}

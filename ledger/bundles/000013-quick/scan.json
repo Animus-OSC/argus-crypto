@@ -1,0 +1,274 @@
+{
+  "files": 3865,
+  "hits": [
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "check.sh",
+      "line": 72,
+      "within": "",
+      "text": "JOBS=4 xargs -P $(((JOBS + 3) / 4)) -I% python3 \"$TOOLS/lean/check.py\" -C lean --part % mutate \"$@\" --resume \"$kept\" --keep-limits \u003e /dev/null || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "designs/d-lattice/run.sh",
+      "line": 29,
+      "within": "",
+      "text": "grep -vE '^v?(mov|broadcast|and|or|xor|shuf|unpck|blend|insert|extract|test)' \u003e $O/code || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "designs/d-lattice/run.sh",
+      "line": 30,
+      "within": "",
+      "text": "awk '{ print $2 }' $O/vrf.nm | grep -vE '^(EVP_|__gmpn_(add_1|divrem_1|lshift|mul_1|rshift)$|(malloc|free|memcpy|memset)$)' \u003e $O/calls || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "designs/d-lattice/run.sh",
+      "line": 31,
+      "within": "",
+      "text": "grep -E '= [us](div|rem) i([0-9]{3}|[7-9][0-9])' $O/vrf.ll \u003e $O/wide || true; }"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "designs/d-ring/rust/src/voleith/gadget/derive.rs",
+      "line": 240,
+      "within": "",
+      "text": "#[ignore = \"prints tables.rs\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "designs/d-ring/rust/src/voleith/tests.rs",
+      "line": 70,
+      "within": "",
+      "text": "#[ignore = \"makes 1,195 proofs\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "designs/d-ring/rust/tests/rejection.rs",
+      "line": 68,
+      "within": "",
+      "text": "#[ignore = \"checks 35,424 proofs\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "designs/d-ring/rust/tests/rejection.rs",
+      "line": 74,
+      "within": "",
+      "text": "#[ignore = \"checks 35,424 proofs\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "designs/d-ring/rust/tests/vectors.rs",
+      "line": 57,
+      "within": "",
+      "text": "#[ignore = \"makes and verifies 2,048 proofs\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "designs/d-symmetric/rust/tests/rejection.rs",
+      "line": 45,
+      "within": "",
+      "text": "#[ignore = \"takes over a minute with AES-NI\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "designs/d-sys-transparency/rust/src/rotation.rs",
+      "line": 276,
+      "within": "",
+      "text": "#[ignore = \"a timing, to be run with --release and --nocapture\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "designs/d-sys-transparency/rust/src/vole/gadget/derive.rs",
+      "line": 257,
+      "within": "",
+      "text": "#[ignore = \"rewrites a source file\"]"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Vrf/Qrom/Proof/Damp/WitBase.lean",
+      "line": 48,
+      "within": "Vrf.Qrom.Damp.Witness.stop_zero",
+      "text": "stop D w t s ψ = 0 := by"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Vrf/Qrom/Proof/Rerand/Cells.lean",
+      "line": 116,
+      "within": "Vrf.Qrom.Rerand.Setting.pr_reduction",
+      "text": "theorem pr_reduction (stop) (D : S.Player R) (i t) :"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Vrf/Qrom/Proof/Rerand/Games.lean",
+      "line": 10,
+      "within": "Vrf.Qrom.Rerand.Setting.lwe_eq",
+      "text": "theorem lwe_eq (stop) (D : S.Player R) : S.lwe E ((S.reduction R stop).run D) ="
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Vrf/Qrom/Proof/Rerand/Games.lean",
+      "line": 16,
+      "within": "Vrf.Qrom.Rerand.Setting.close_play",
+      "text": "theorem close_play (hE : Tabled E a) (F : S.Fits A a all j q d c) {stop} (hs : all = true → stop = none) (f i) (ν ν') {ε : ℝ≥0∞}"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Vrf/Qrom/Proof/Rerand/Games.lean",
+      "line": 26,
+      "within": "Vrf.Qrom.Rerand.Setting.uniform_side",
+      "text": "theorem uniform_side (hE : Tabled E a) (F : S.Fits A a all j q d c) (h : S.Sound all τ) {stop} (hs : all = true → stop = none) {e : ℝ}"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Vrf/Symmetric/AesSum/Witness/Controls.lean",
+      "line": 52,
+      "within": "Vrf.Symmetric.AesSum.Witness.Counts",
+      "text": "¬ C.Budget (fun pk =\u003e hashAt pk x fun _ =\u003e stop) 0 n n n ∧ ¬ C.Budget (fun _ =\u003e askAt x fun _ =\u003e stop) n 0 n n ∧"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Vrf/Symmetric/AesSum/Witness/Controls.lean",
+      "line": 52,
+      "within": "Vrf.Symmetric.AesSum.Witness.Counts",
+      "text": "¬ C.Budget (fun pk =\u003e hashAt pk x fun _ =\u003e stop) 0 n n n ∧ ¬ C.Budget (fun _ =\u003e askAt x fun _ =\u003e stop) n 0 n n ∧"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Vrf/Transparency/Witness/Anchored.lean",
+      "line": 142,
+      "within": "Vrf.Transparency.Anchored.Small.audited",
+      "text": "theorem audited {z shown} {g : Gn} {stop} (m : (anchorsOf H g).1 ∈ shown) (h : (z ≠ .parity → g.pk.odd = false) ∧"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Vrf/Transparency/Witness/Met.lean",
+      "line": 507,
+      "within": "Vrf.Transparency.Met.lemmas",
+      "text": "have key (g : Gn) (stop) (h : H₀.Audited w.shown g stop) (x) (m : x ∈ g.anchors) : g.pk.c ∈ w.keys := by"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/ties/VrfRefine/Primitives/Proof/Sizes.lean",
+      "line": 14,
+      "within": "VrfRefine.Primitives.constant_fails",
+      "text": "stop (by rw [constants.rounds]; scalar_tac) _"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/ties/VrfRefine/Primitives/Proof/Sizes.lean",
+      "line": 16,
+      "within": "VrfRefine.Primitives.sub_blocks_fails",
+      "text": "stop (by rw [constants.blocks]; scalar_tac) _"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/ascon-ring-run.sh",
+      "line": 11,
+      "within": "",
+      "text": "{ \"$work/plain/run\" \"$work/two\" input || true; } | grep '^agree 4 differ 6 '"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/ascon-ring-run.sh",
+      "line": 12,
+      "within": "",
+      "text": "{ \"$work/plain/run\" \"$work/two\" message || true; } | grep '^agree 6 differ 4 '"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/ascon-ring-run.sh",
+      "line": 13,
+      "within": "",
+      "text": "{ \"$work/plain/run\" \"$work/two\" coins || true; } | grep '^agree 8 differ 2 '"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/ascon-ring-run.sh",
+      "line": 15,
+      "within": "",
+      "text": "{ \"$work/gate/run\" \"$work/two\" || true; } | grep '^agree 8 differ 2 .altered, altered'"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/ascon-vrf-run.sh",
+      "line": 19,
+      "within": "",
+      "text": "{ \"${@:2}\" || true; } | grep -E \"^$1\""
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/lattice-vrf-run.sh",
+      "line": 19,
+      "within": "",
+      "text": "{ \"$work/$1/run\" \"$work/v/$2.txt\" $3 || true; } | grep -F \"$4\""
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/primitives-run.sh",
+      "line": 10,
+      "within": "",
+      "text": "{ \"$work/plain/run\" \"$vectors\" \"$name\" || true; } | grep -E '^agree . differ [12] '"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/primitives-run.sh",
+      "line": 13,
+      "within": "",
+      "text": "{ \"$work/gate/run\" \"$vectors\" || true; } | grep '^agree 7 differ 2 '"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/primitives-run.sh",
+      "line": 15,
+      "within": "",
+      "text": "{ \"$work/check/run\" \"$vectors\" || true; } | grep '^stopped: no panic'"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/ties/test/rotatable-run.sh",
+      "line": 10,
+      "within": "",
+      "text": "{ { \"$work/$1/run\" \"${@:3}\" || true; } | grep -E \"$2\"; } \u0026 jobs+=($!)"
+    }
+  ],
+  "opaque": {
+    "partial": 7,
+    "unsafe": 1
+  },
+  "problem": ""
+}

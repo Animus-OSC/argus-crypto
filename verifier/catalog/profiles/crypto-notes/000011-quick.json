@@ -1,0 +1,158 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000011/quick",
+  "title": "Backup keys for Bitcoin",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000011-bitcoin-upgrade",
+  "trees": {
+    "notes/000011-bitcoin-upgrade": "97ce9ba9bc0eb125dd537f649cf2ce7d6e04742e",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000002-fast-p521-p384": "1999c7e5890c1ab0efa8944629a17f9dc82c547d",
+    "notes/000005-pq-voprf": "690f1fbc7422889b3e8449b5fd3fe1b621f21b9d",
+    "notes/000006-faest": "1b4e388582944b0c66713bd8b07390f802e07835",
+    "notes/000008-threshold-mpc-in-the-head": "37392b489075fbf6d062978f487d53e033f29494",
+    "notes/000012-pq-zcash": "47b04a1227dd691778aff73f74f1a9d9f3796f9f",
+    "notes/000014-standards": "556cf58844f83414d1e6d36243d6db50a4ac5002"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "note-000011.py",
+    "script_sha256": "sha256:a2e2337c7ef577f85ace560862c976db691e6b5da303a081de3413a6f5e70096",
+    "tools": [
+      "py-000011"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 900,
+    "wall_seconds": 3600,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "text",
+      "kind": "static"
+    },
+    {
+      "name": "tests/short",
+      "kind": "unit"
+    },
+    {
+      "name": "generated/sighashes",
+      "kind": "static"
+    },
+    {
+      "name": "generated/signatures",
+      "kind": "static"
+    },
+    {
+      "name": "vectors/short",
+      "kind": "integration"
+    },
+    {
+      "name": "records",
+      "kind": "static"
+    },
+    {
+      "name": "recount/vectors",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/stateless",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/stateful",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/stored-records",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [],
+  "claims": [
+    {
+      "id": "size",
+      "quote": {
+        "file": "notes/000011-bitcoin-upgrade/README.md",
+        "line": 15,
+        "text": "A SHRINCS signature takes 5,777 bytes if the signer is *stateless*."
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "recount:stateless",
+        "recount:stateful"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "vectors",
+      "quote": {
+        "file": "notes/000011-bitcoin-upgrade/README.md",
+        "line": 63,
+        "text": "[156 test vectors](scripts/vectors/README.md) for SHRINCS 0.2.0 verifiers"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "recount:vectors",
+        "stage:vectors/short"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "lean",
+      "quote": {
+        "file": "notes/000011-bitcoin-upgrade/README.md",
+        "line": 73,
+        "text": "are also [proved in Lean](lean/README.md)"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The proofs need Mathlib. They passed in the stored runs of the levels one and full, which were made from other files than these."
+    },
+    {
+      "id": "faest-reference",
+      "quote": {
+        "file": "notes/000011-bitcoin-upgrade/README.md",
+        "line": 67,
+        "text": "those of the reference code, version 3.0.3, on FAEST's four sets at that level"
+      },
+      "headline": false,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "check.sh compares with the reference code only if FAEST_REF or SHRINCS_BIP names a copy, and otherwise leaves the stage out without a SKIP line. Neither this run nor the stored full record contains it. REQUIREMENTS.md names both variables."
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "silent-omission",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "check.sh:62",
+      "detail": "two stages, tests/shrincs-reference and tests/faest-reference, are left out without a SKIP line if their variables are unset; REQUIREMENTS.md names them",
+      "count": 2
+    },
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt, results/check-one.txt, results/check-quick.txt",
+      "count": 3,
+      "detail": "the harness's own record.py finds that these stored runs were made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)"
+    }
+  ],
+  "notes": []
+}

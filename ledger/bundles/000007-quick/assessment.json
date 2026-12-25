@@ -1,0 +1,132 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000007/quick",
+  "title": "ML-DSA with proofs about the binaries",
+  "run_id": "crypto-notes-000007-quick-20261224T214249Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "FAILED",
+  "reasons": [
+    "check tests/code failed",
+    "claim lean was not checked here: The proofs need Mathlib. They passed in the stored runs of the levels one and full, which were made from other files than these."
+  ],
+  "claims": [
+    {
+      "id": "lean",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "The proofs need Mathlib. They passed in the stored runs of the levels one and full, which were made from other files than these."
+    },
+    {
+      "id": "vectors",
+      "headline": false,
+      "status": "CHECKED",
+      "detail": "stage:vectors/code"
+    },
+    {
+      "id": "time",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "stage:generated/tables"
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "stored-measurement",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "bench/tables.txt",
+      "detail": "the time comes from the authors' records, and nothing was timed here",
+      "count": 1
+    },
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt, results/check-one.txt",
+      "detail": "the harness's own record.py finds that these stored runs were made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+      "count": 2
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "FAIL",
+  "checks": [
+    {
+      "name": "text",
+      "state": "PASS",
+      "seconds": 1,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "generated/terms",
+      "state": "PASS",
+      "seconds": 21,
+      "ignored": 0,
+      "needs": "",
+      "detail": "13 processor-s, 0.0 GB"
+    },
+    {
+      "name": "generated/sizes",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "tests/code",
+      "state": "FAIL",
+      "seconds": 59,
+      "ignored": 0,
+      "needs": "",
+      "detail": "34 processor-s, 0.0 GB"
+    },
+    {
+      "name": "vectors/code",
+      "state": "PASS",
+      "seconds": 7,
+      "ignored": 0,
+      "needs": "",
+      "detail": "4 processor-s, 0.0 GB"
+    },
+    {
+      "name": "generated/tables",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "generated/timing",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "records",
+      "state": "PASS",
+      "seconds": 25,
+      "ignored": 0,
+      "needs": "",
+      "detail": "16 processor-s, 0.1 GB"
+    },
+    {
+      "name": "recount/stored-records",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "record.py says: check-full was made from other files; check-one was made from other files"
+    }
+  ],
+  "theorems": [],
+  "problem": "",
+  "seconds": 116.6,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

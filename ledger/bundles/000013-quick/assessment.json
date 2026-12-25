@@ -1,0 +1,71 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000013/quick",
+  "title": "Post-quantum VRFs",
+  "run_id": "crypto-notes-000013-quick-20261224T202554Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "ENVIRONMENT_MISSING",
+  "reasons": [
+    "claim sizes was not checked here: no passing run of generated/short",
+    "claim table was not checked here: no passing run of generated/short, tests/table-vrf",
+    "claim lattice was not checked here: no passing run of generated/short",
+    "claim lean was not checked here: The proofs need Mathlib. The repository holds no stored run of this check.sh.",
+    "check text was planned and not reported",
+    "check generated/short was planned and not reported",
+    "check tests/table-vrf was planned and not reported",
+    "check generated/lists was planned and not reported",
+    "check records was planned and not reported",
+    "the audit finalizer reports BLOCKED",
+    "missing: memory (the run needs 5120 MB and may use 1100 MB)"
+  ],
+  "claims": [
+    {
+      "id": "sizes",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "no passing run of generated/short"
+    },
+    {
+      "id": "table",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "no passing run of generated/short, tests/table-vrf"
+    },
+    {
+      "id": "lattice",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "no passing run of generated/short"
+    },
+    {
+      "id": "lean",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "The proofs need Mathlib. The repository holds no stored run of this check.sh."
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "skipped-test",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "designs/",
+      "detail": "#[ignore]: tests that print tables, rewrite a file or take long: tests that their authors switched off by default; this run does not contain them",
+      "count": 8
+    }
+  ],
+  "unexplained": [],
+  "missing": [
+    {
+      "what": "memory",
+      "detail": "the run needs 5120 MB and may use 1100 MB"
+    }
+  ],
+  "audit": "BLOCKED",
+  "checks": [],
+  "theorems": [],
+  "problem": "harness: it was not started: missing: memory",
+  "seconds": 0,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

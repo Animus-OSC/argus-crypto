@@ -1,0 +1,83 @@
+OK AdditiveBases.Definitions 15s
+OK AdditiveBases.Background.Families 12s
+OK AdditiveBases.Statements 14s
+OK AdditiveBases.Conjecture.GroupRing 16s
+OK AdditiveBases.Background.Nilpotent 12s
+OK AdditiveBases.LinearForms.Basic 10s
+OK AdditiveBases.Conjecture.Olson 12s
+OK AdditiveBases.Levels 26s
+OK AdditiveBases.LinearForms.Truncated 18s
+OK AdditiveBases.LinearForms.Contraction 20s
+OK Shared.LinearAlgebra.Definitions.Matrices 11s
+OK AdditiveBases.Conjecture 5s
+OK Shared.LinearAlgebra.Determinant 3s
+OK AdditiveBases.Consequences.Matchings 3s
+OK AdditiveBases.LinearForms 3s
+OK Shared.LinearAlgebra.Permanent 3s
+OK AdditiveBases.Consequences.Subspaces 2s
+OK AdditiveBases.Consequences.Cycles 3s
+OK AdditiveBases.Limits 4s
+OK AdditiveBases.Consequences.Permanents 5s
+OK AdditiveBases.Consequences.Orientations 2s
+OK AdditiveBases.Sanity 3s
+OK AdditiveBases.Consequences.SmallBases 3s
+OK AdditiveBases.Consequences.Coefficients 3s
+OK AdditiveBases.Consequences.FiniteFields 4s
+OK AdditiveBases 2s
+built 26 of 26 modules
+OK AdditiveBases.Definitions 1s
+OK AdditiveBases.Statements 1s
+built 2 of 2 modules
+TRUSTED 2 files, 210 lines
+LIBRARY 0 files, 0 lines
+PASS AdditiveBases.additive_basis_conjecture : AdditiveBases.AdditiveBasisConjecture (142 declarations replayed)
+PASS AdditiveBases.union_of_bases : AdditiveBases.UnionOfBases (0 declarations replayed)
+PASS AdditiveBases.equal_bases : AdditiveBases.EqualBases (8 declarations replayed)
+PASS AdditiveBases.fails_over_other_fields : AdditiveBases.FailsOverOtherFields (4 declarations replayed)
+PASS AdditiveBases.bases_over_finite_fields : AdditiveBases.BasesOverFiniteFields (5 declarations replayed)
+PASS AdditiveBases.orientations : AdditiveBases.Orientations (6 declarations replayed)
+PASS AdditiveBases.lower_bound : AdditiveBases.LowerBound (15 declarations replayed)
+PASS AdditiveBases.least_constant : AdditiveBases.LeastConstant (3 declarations replayed)
+PASS AdditiveBases.olson_fails_modulo_six : AdditiveBases.OlsonFailsModuloSix (3 declarations replayed)
+PASS AdditiveBases.union_of_generating_sets : AdditiveBases.UnionOfGeneratingSets (0 declarations replayed)
+PASS AdditiveBases.davenport_well_defined : AdditiveBases.DavenportWellDefined (2 declarations replayed)
+PASS AdditiveBases.criterion_by_subgroups : AdditiveBases.CriterionBySubgroups (0 declarations replayed)
+PASS AdditiveBases.products_of_linear_forms : AdditiveBases.ProductsOfLinearForms (67 declarations replayed)
+PASS AdditiveBases.bases_contain_full_product : AdditiveBases.BasesContainFullProduct (4 declarations replayed)
+PASS AdditiveBases.small_additive_bases : AdditiveBases.SmallAdditiveBases (12 declarations replayed)
+PASS AdditiveBases.small_additive_bases_sharp : AdditiveBases.SmallAdditiveBasesSharp (0 declarations replayed)
+PASS AdditiveBases.nonzero_permanent : AdditiveBases.NonzeroPermanent (16 declarations replayed)
+PASS AdditiveBases.coefficient_sets : AdditiveBases.CoefficientSets (4 declarations replayed)
+PASS AdditiveBases.bases_with_coefficient_sets : AdditiveBases.BasesWithCoefficientSets (3 declarations replayed)
+PASS AdditiveBases.three_bases_nowhere_zero : AdditiveBases.ThreeBasesNowhereZero (3 declarations replayed)
+PASS AdditiveBases.zero_sum_cycles : AdditiveBases.ZeroSumCycles (60 declarations replayed)
+PROOF-ONLY AdditiveBases.exists_basis_of_isUnit (1 declarations replayed)
+PROOF-ONLY AdditiveBases.isAdditiveBasis_pool_iff (0 declarations replayed)
+PROOF-ONLY AdditiveBases.linearForm_apply (0 declarations replayed)
+PROOF-ONLY AdditiveBases.range_linearForm (0 declarations replayed)
+PROOF-ONLY AdditiveBases.choose_levels [7 declarations outside the trusted modules] (0 declarations replayed)
+PROOF-ONLY AdditiveBases.olson [2 declarations outside the trusted modules] (0 declarations replayed)
+PROOF-ONLY AdditiveBases.mul_ne_zero_of_supported [1 declarations outside the trusted modules] (0 declarations replayed)
+PROOF-ONLY AdditiveBases.three_parts [5 declarations outside the trusted modules] (0 declarations replayed)
+PROOF-ONLY AdditiveBases.subproductsSpan_of_full_length [3 declarations outside the trusted modules] (0 declarations replayed)
+PROOF-ONLY AdditiveBases.exists_nonzero_product [2 declarations outside the trusted modules] (0 declarations replayed)
+PROOF-ONLY AdditiveBases.exists_spanning_matching [3 declarations outside the trusted modules] (0 declarations replayed)
+PROOF-ONLY AdditiveBases.exists_multipliers (0 declarations replayed)
+PROOF-ONLY AdditiveBases.Sanity.in_integers (1 declarations replayed)
+PROOF-ONLY AdditiveBases.Sanity.subset_sums [4 declarations outside the trusted modules] (8 declarations replayed)
+PROOF-ONLY AdditiveBases.Sanity.product_with_period [6 declarations outside the trusted modules] (3 declarations replayed)
+PROOF-ONLY AdditiveBases.Sanity.top_coefficient [4 declarations outside the trusted modules] (3 declarations replayed)
+PROOF-ONLY AdditiveBases.Sanity.outside_zero [2 declarations outside the trusted modules] (2 declarations replayed)
+PROOF-ONLY AdditiveBases.Sanity.codim_bot (1 declarations replayed)
+PROOF-ONLY AdditiveBases.Sanity.davenport_isGreatest (1 declarations replayed)
+PROOF-ONLY AdditiveBases.Sanity.parallel_edges (3 declarations replayed)
+PROOF-ONLY AdditiveBases.Sanity.single_edge (1 declarations replayed)
+PROOF-ONLY AdditiveBases.Sanity.short_cycles (1 declarations replayed)
+PROOF-ONLY AdditiveBases.Sanity.no_zero_sum_cycle (1 declarations replayed)
+PROOF-ONLY AdditiveBases.Sanity.galois_field (1 declarations replayed)
+AXIOMS propext Classical.choice Quot.sound
+DONE bad=0
+GROUP all e79a505b69424495 passed
+CONTROL the wrong proof was rejected
+CONTROL the theorem restated as True was rejected
+CONTROL the ill-typed definition was rejected

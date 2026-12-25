@@ -1,0 +1,143 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000213/lean",
+  "title": "A proof of the additive basis conjecture",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000213-additive-basis-conjecture-proof",
+  "trees": {
+    "notes/000213-additive-basis-conjecture-proof": "5efc61553f2436b2ec8f0312d30c40c26c5b806e",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000017-index-of-encryption-and-complexity-notes": "e544c73618e0c4c647776569895f1e29f98ccbaf"
+  },
+  "runner": {
+    "kind": "lean",
+    "level": "",
+    "args": [],
+    "project": "additive-basis-conjecture-proof",
+    "umbrella": [
+      "Mathlib.Algebra.Algebra.Spectrum.Basic",
+      "Mathlib.Algebra.Group.EvenFunction",
+      "Mathlib.Algebra.Module.Injective",
+      "Mathlib.Algebra.MvPolynomial.Funext",
+      "Mathlib.Combinatorics.Nullstellensatz",
+      "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+      "Mathlib.Data.Nat.Prime.Factorial",
+      "Mathlib.Data.ZMod.Units",
+      "Mathlib.FieldTheory.Finite.GaloisField",
+      "Mathlib.FieldTheory.Finite.Polynomial",
+      "Mathlib.GroupTheory.FiniteAbelian.Basic",
+      "Mathlib.LinearAlgebra.Matrix.AbsoluteValue",
+      "Mathlib.LinearAlgebra.Matrix.Permanent",
+      "Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal",
+      "Mathlib.Tactic.Bound",
+      "Mathlib.Tactic.Cases",
+      "Mathlib.Tactic.DeriveFintype",
+      "Mathlib.Tactic.Monotonicity",
+      "Mathlib.Topology.Defs.Basic"
+    ],
+    "script": "",
+    "script_sha256": "",
+    "tools": [
+      "lean-4.34.1",
+      "mathlib-d13f23b7"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 2100,
+    "wall_seconds": 7200,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "build",
+      "kind": "build"
+    },
+    {
+      "name": "statements-alone",
+      "kind": "build"
+    },
+    {
+      "name": "group/all",
+      "kind": "custom"
+    },
+    {
+      "name": "control/1",
+      "kind": "custom"
+    },
+    {
+      "name": "control/2",
+      "kind": "custom"
+    },
+    {
+      "name": "control/3",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [],
+  "claims": [
+    {
+      "id": "theorem",
+      "quote": {
+        "file": "notes/000213-additive-basis-conjecture-proof/README.md",
+        "line": 9,
+        "text": "In any dimension, every vector is a subset sum of any 2(p − 1) bases."
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "theorem:AdditiveBases.union_of_bases"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "conjecture",
+      "quote": {
+        "file": "notes/000213-additive-basis-conjecture-proof/README.md",
+        "line": 7,
+        "text": "this note proves the conjecture for every prime"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "theorem:AdditiveBases.additive_basis_conjecture"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "prime-powers",
+      "quote": {
+        "file": "notes/000213-additive-basis-conjecture-proof/README.md",
+        "line": 11,
+        "text": "The statement is also true for vectors of integers modulo a prime power q, with 2(q − 1) bases."
+      },
+      "headline": false,
+      "support": "check",
+      "evidence": [
+        "theorem:AdditiveBases.union_of_bases"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "nothing-assumed",
+      "quote": {
+        "file": "notes/000213-additive-basis-conjecture-proof/lean/README.md",
+        "line": 10,
+        "text": "The only axioms are `propext`, `Classical.choice` and `Quot.sound`."
+      },
+      "headline": false,
+      "support": "check",
+      "evidence": [
+        "stage:group/all"
+      ],
+      "limit": null,
+      "gap": ""
+    }
+  ],
+  "exemptions": [],
+  "notes": []
+}

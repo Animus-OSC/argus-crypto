@@ -1,0 +1,137 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000006/quick",
+  "title": "FAEST′ and threshold signing",
+  "run_id": "crypto-notes-000006-quick-20261224T213943Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "INCOMPLETE",
+  "reasons": [
+    "claim network-times was not checked here: A measurement on the authors' machine with an emulated network. No level of check.sh repeats it.",
+    "claim signing-time was not checked here: A measurement on the authors' machine. No level of check.sh repeats it.",
+    "claim lean was not checked here: The proofs need Mathlib. They passed in the stored full run, which was made from other files than these."
+  ],
+  "claims": [
+    {
+      "id": "network-times",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "A measurement on the authors' machine with an emulated network. No level of check.sh repeats it."
+    },
+    {
+      "id": "signing-time",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "A measurement on the authors' machine. No level of check.sh repeats it."
+    },
+    {
+      "id": "lean",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "The proofs need Mathlib. They passed in the stored full run, which was made from other files than these."
+    },
+    {
+      "id": "bounds",
+      "headline": false,
+      "status": "CHECKED",
+      "detail": "stage:tests/bounds"
+    },
+    {
+      "id": "counts",
+      "headline": false,
+      "status": "CHECKED",
+      "detail": "stage:text/counts"
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt",
+      "detail": "the harness's own record.py finds that this stored run was made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+      "count": 1
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "text",
+      "state": "PASS",
+      "seconds": 1,
+      "ignored": 0,
+      "needs": "",
+      "detail": "1 processor-s, 0.0 GB"
+    },
+    {
+      "name": "text/counts",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "text/leaks",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "tests/bounds",
+      "state": "PASS",
+      "seconds": 37,
+      "ignored": 0,
+      "needs": "",
+      "detail": "33 processor-s, 0.0 GB"
+    },
+    {
+      "name": "tests/prototypes",
+      "state": "PASS",
+      "seconds": 102,
+      "ignored": 0,
+      "needs": "",
+      "detail": "75 processor-s, 0.3 GB"
+    },
+    {
+      "name": "generated",
+      "state": "PASS",
+      "seconds": 2,
+      "ignored": 0,
+      "needs": "",
+      "detail": "1 processor-s, 0.0 GB"
+    },
+    {
+      "name": "generated/sums",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "records",
+      "state": "PASS",
+      "seconds": 3,
+      "ignored": 0,
+      "needs": "",
+      "detail": "2 processor-s, 0.1 GB"
+    },
+    {
+      "name": "recount/stored-records",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "record.py says: check-full was made from other files"
+    }
+  ],
+  "theorems": [],
+  "problem": "",
+  "seconds": 147.3,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

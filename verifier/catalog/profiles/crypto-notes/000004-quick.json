@@ -1,0 +1,222 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000004/quick",
+  "title": "Fast FrodoKEM",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000004-fast-frodokem",
+  "trees": {
+    "notes/000004-fast-frodokem": "64ca8696be4683533535c6996ef973d395b424b7",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000002-fast-p521-p384": "1999c7e5890c1ab0efa8944629a17f9dc82c547d",
+    "notes/000003-fast-mlkem-mldsa": "58c3cce5035ef10b7a1725a0b72cf429c694a0af"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "note-000004.py",
+    "script_sha256": "sha256:6f0fb4329c88ea8835d8be97c5022ae37949fcf723d1f004078323ff6e6e2081",
+    "tools": [
+      "rust-1.99.0",
+      "crates"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 900,
+    "wall_seconds": 1800,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "text",
+      "kind": "static"
+    },
+    {
+      "name": "tests",
+      "kind": "unit"
+    },
+    {
+      "name": "generated/assembly",
+      "kind": "static"
+    },
+    {
+      "name": "generated/schedules",
+      "kind": "static"
+    },
+    {
+      "name": "generated/tables",
+      "kind": "static"
+    },
+    {
+      "name": "taint/loaded-words",
+      "kind": "security"
+    },
+    {
+      "name": "taint/shift-counts",
+      "kind": "security"
+    },
+    {
+      "name": "records",
+      "kind": "static"
+    },
+    {
+      "name": "records/proof-mutants",
+      "kind": "static"
+    },
+    {
+      "name": "recount/encapsulation",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/liboqs",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/stored-records",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "prefix": "code/src/",
+      "count": 35,
+      "exempts": true,
+      "reason": "contracts that Verus assumes of the assembly routines and of a few calls; the README says so"
+    },
+    {
+      "class": "axiom",
+      "word": "external_body",
+      "prefix": "tools/verus-canary.rs",
+      "count": 4,
+      "exempts": false,
+      "reason": "planted faults that the audit has to refuse"
+    },
+    {
+      "class": "placeholder",
+      "word": "assume",
+      "prefix": "tools/verus-canary.rs",
+      "count": 2,
+      "exempts": false,
+      "reason": "planted faults that the audit has to refuse"
+    },
+    {
+      "class": "placeholder",
+      "word": "assume",
+      "prefix": "code/src/",
+      "count": 2,
+      "exempts": true,
+      "reason": "assumptions of Kani harnesses, which bound a search and support no proof"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorryAx",
+      "prefix": "lean/tools/",
+      "count": 1,
+      "exempts": false,
+      "reason": "a tool that looks for this name"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "prefix": "code/",
+      "count": 21,
+      "exempts": true,
+      "reason": "18 tests run in a child process of another test, and three need a special processor or a long time"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "",
+      "count": 7,
+      "exempts": false,
+      "reason": "read in review: a later line tests the output or the state, or the command only cleans up, lists or cuts text"
+    }
+  ],
+  "claims": [
+    {
+      "id": "time",
+      "quote": {
+        "file": "notes/000004-fast-frodokem/README.md",
+        "line": 12,
+        "text": "completes in 108 µs on a Zen 5 server core"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "recount:encapsulation",
+        "recount:liboqs",
+        "stage:generated/tables"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "answers",
+      "quote": {
+        "file": "notes/000004-fast-frodokem/README.md",
+        "line": 14,
+        "text": "It supports all twelve parameter sets of version 03"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "stage:tests"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "machine-code",
+      "quote": {
+        "file": "notes/000004-fast-frodokem/README.md",
+        "line": 14,
+        "text": "The machine code of the routines is proved correct in Lean, on a model of both processors."
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The proofs need Mathlib. They passed in the stored runs of the levels one and full, which were made from other files than these."
+    },
+    {
+      "id": "rust-proofs",
+      "quote": {
+        "file": "notes/000004-fast-frodokem/README.md",
+        "line": 14,
+        "text": "both assuming contracts for the routines, which Lean proves of the assembly"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "Verus, Aeneas and Mathlib are needed. Both passed in the stored full run, which was made from other files than these."
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "stored-measurement",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "bench/raw/zen5.txt",
+      "detail": "the time is recomputed from the authors' records, and nothing was timed here",
+      "count": 1
+    },
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt, results/check-one.txt, results/check-quick.txt",
+      "count": 3,
+      "detail": "the harness's own record.py finds that these stored runs were made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)"
+    }
+  ],
+  "notes": [
+    "The stored full record passed with 18 tests ignored."
+  ]
+}

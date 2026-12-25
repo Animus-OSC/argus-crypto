@@ -1,0 +1,115 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000219/lean",
+  "title": "Polyhedra have diameter n^O(√log d)",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000219-polyhedron-diameter-bound",
+  "trees": {
+    "notes/000219-polyhedron-diameter-bound": "7f61622759304754240a5f09666c7bd1879b789f",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000017-index-of-encryption-and-complexity-notes": "e544c73618e0c4c647776569895f1e29f98ccbaf"
+  },
+  "runner": {
+    "kind": "lean",
+    "level": "",
+    "args": [],
+    "project": "polyhedron-diameter-bound",
+    "umbrella": [
+      "Mathlib.Algebra.Order.Floor.Semifield",
+      "Mathlib.Analysis.Complex.ExponentialBounds",
+      "Mathlib.Analysis.Convex.Exposed",
+      "Mathlib.Analysis.Convex.Strict.Extreme",
+      "Mathlib.Analysis.SpecialFunctions.Log.Base",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+      "Mathlib.Combinatorics.SetFamily.FourFunctions",
+      "Mathlib.Combinatorics.SetFamily.HarrisKleitman",
+      "Mathlib.Combinatorics.SimpleGraph.Bipartite",
+      "Mathlib.Combinatorics.SimpleGraph.Diam",
+      "Mathlib.Combinatorics.SimpleGraph.Ends.Defs",
+      "Mathlib.Combinatorics.SimpleGraph.Sum",
+      "Mathlib.Data.Finset.Functor",
+      "Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal",
+      "Mathlib.ModelTheory.Graph",
+      "Mathlib.RingTheory.Length",
+      "Mathlib.Tactic.Cases",
+      "Mathlib.Tactic.Monotonicity",
+      "Mathlib.Topology.Algebra.Module.FiniteDimension"
+    ],
+    "script": "",
+    "script_sha256": "",
+    "tools": [
+      "lean-4.34.1",
+      "mathlib-d13f23b7"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 2100,
+    "wall_seconds": 7200,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "build",
+      "kind": "build"
+    },
+    {
+      "name": "statements-alone",
+      "kind": "build"
+    },
+    {
+      "name": "group/all",
+      "kind": "custom"
+    },
+    {
+      "name": "control/1",
+      "kind": "custom"
+    },
+    {
+      "name": "control/2",
+      "kind": "custom"
+    },
+    {
+      "name": "control/3",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [],
+  "claims": [
+    {
+      "id": "bound",
+      "quote": {
+        "file": "notes/000219-polyhedron-diameter-bound/README.md",
+        "line": 7,
+        "text": "**Our bound lowers the exponent to O(√log *d*).**"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "theorem:PolyhedronDiameter.short_paths",
+        "theorem:PolyhedronDiameter.diameter_bound",
+        "theorem:PolyhedronDiameter.asymptotic_diameter_bound"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "nothing-assumed",
+      "quote": {
+        "file": "notes/000219-polyhedron-diameter-bound/lean/README.md",
+        "line": 7,
+        "text": "Every theorem, proposition, lemma and corollary of the paper is proved, and nothing is assumed."
+      },
+      "headline": false,
+      "support": "check",
+      "evidence": [
+        "stage:group/all"
+      ],
+      "limit": null,
+      "gap": ""
+    }
+  ],
+  "exemptions": [],
+  "notes": []
+}

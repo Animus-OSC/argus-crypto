@@ -1,0 +1,116 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000008/quick",
+  "title": "Threshold MQOM and SDitH",
+  "run_id": "crypto-notes-000008-quick-20261224T213744Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "INCOMPLETE",
+  "reasons": [
+    "claim verifier was not checked here: The tests of the Rust code belong to the full level, which also needs the reference code.",
+    "claim lean was not checked here: The proofs need Mathlib. They passed in the stored full run, which was made from other files than these."
+  ],
+  "claims": [
+    {
+      "id": "cost",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "stage:generated/tables"
+    },
+    {
+      "id": "verifier",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "The tests of the Rust code belong to the full level, which also needs the reference code."
+    },
+    {
+      "id": "lean",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "The proofs need Mathlib. They passed in the stored full run, which was made from other files than these."
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "skipped-test",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "rust/crates/",
+      "detail": "#[ignore]: slow tests: tests that their authors switched off by default; this run does not contain them",
+      "count": 3
+    },
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt",
+      "detail": "the harness's own record.py finds that this stored run was made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+      "count": 1
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "text",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "generated/tables",
+      "state": "PASS",
+      "seconds": 24,
+      "ignored": 0,
+      "needs": "",
+      "detail": "15 processor-s, 0.1 GB"
+    },
+    {
+      "name": "generated/sums",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "vectors/python",
+      "state": "PASS",
+      "seconds": 64,
+      "ignored": 0,
+      "needs": "",
+      "detail": "70 processor-s, 0.2 GB"
+    },
+    {
+      "name": "tests/python",
+      "state": "PASS",
+      "seconds": 13,
+      "ignored": 0,
+      "needs": "",
+      "detail": "12 processor-s, 0.1 GB"
+    },
+    {
+      "name": "records",
+      "state": "PASS",
+      "seconds": 1,
+      "ignored": 0,
+      "needs": "",
+      "detail": "1 processor-s, 0.1 GB"
+    },
+    {
+      "name": "recount/stored-records",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "record.py says: check-full was made from other files"
+    }
+  ],
+  "theorems": [],
+  "problem": "",
+  "seconds": 103.2,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

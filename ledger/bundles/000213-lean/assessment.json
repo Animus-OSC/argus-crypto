@@ -1,0 +1,143 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000213/lean",
+  "title": "A proof of the additive basis conjecture",
+  "run_id": "crypto-notes-000213-lean-20261225T142520Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "VERIFIED_WITH_EXEMPTIONS",
+  "reasons": [
+    "every headline claim was checked here, with the listed exemptions"
+  ],
+  "claims": [
+    {
+      "id": "theorem",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "theorem:AdditiveBases.union_of_bases"
+    },
+    {
+      "id": "conjecture",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "theorem:AdditiveBases.additive_basis_conjecture"
+    },
+    {
+      "id": "prime-powers",
+      "headline": false,
+      "status": "CHECKED",
+      "detail": "theorem:AdditiveBases.union_of_bases"
+    },
+    {
+      "id": "nothing-assumed",
+      "headline": false,
+      "status": "CHECKED",
+      "detail": "stage:group/all"
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "formal-statements",
+      "origin": "harness",
+      "disclosed": true,
+      "where": "statements-alone",
+      "detail": "Lean proves what these lines of definitions and statements say; that the quoted sentences say the same is our reading, which no program checks",
+      "count": 210
+    },
+    {
+      "kind": "reduced-mathlib",
+      "origin": "environment",
+      "disclosed": true,
+      "where": "Mathlib.olean",
+      "detail": "this run replaced Mathlib's umbrella module by one that imports 19 of its modules, because all of Mathlib needs more memory than the run may use; sources, checker and the official modules are unchanged",
+      "count": 19
+    },
+    {
+      "kind": "single-run",
+      "origin": "environment",
+      "disclosed": true,
+      "where": "all checks",
+      "detail": "they ran once here, so that this result does not show that they pass every time",
+      "count": 1
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "build",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "built 26 of 26 modules"
+    },
+    {
+      "name": "statements-alone",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "built 2 of 2 modules"
+    },
+    {
+      "name": "group/all",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "AXIOMS propext Classical.choice Quot.sound"
+    },
+    {
+      "name": "control/1",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the wrong proof"
+    },
+    {
+      "name": "control/2",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the theorem restated as True"
+    },
+    {
+      "name": "control/3",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the ill-typed definition"
+    }
+  ],
+  "theorems": [
+    "AdditiveBases.additive_basis_conjecture",
+    "AdditiveBases.union_of_bases",
+    "AdditiveBases.equal_bases",
+    "AdditiveBases.fails_over_other_fields",
+    "AdditiveBases.bases_over_finite_fields",
+    "AdditiveBases.orientations",
+    "AdditiveBases.lower_bound",
+    "AdditiveBases.least_constant",
+    "AdditiveBases.olson_fails_modulo_six",
+    "AdditiveBases.union_of_generating_sets",
+    "AdditiveBases.davenport_well_defined",
+    "AdditiveBases.criterion_by_subgroups",
+    "AdditiveBases.products_of_linear_forms",
+    "AdditiveBases.bases_contain_full_product",
+    "AdditiveBases.small_additive_bases",
+    "AdditiveBases.small_additive_bases_sharp",
+    "AdditiveBases.nonzero_permanent",
+    "AdditiveBases.coefficient_sets",
+    "AdditiveBases.bases_with_coefficient_sets",
+    "AdditiveBases.three_bases_nowhere_zero",
+    "AdditiveBases.zero_sum_cycles"
+  ],
+  "problem": "",
+  "seconds": 258.5,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

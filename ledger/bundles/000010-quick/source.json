@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folders": [
+    {
+      "path": "notes/000010-single-framework",
+      "tree": "0d0de93ba59d2a1d0d860acf1a6a527cf15f78d4",
+      "files": 878,
+      "bytes": 14126168,
+      "manifest_sha256": "sha256:358c807f1eac074c2de619e4015bd787b2be23ac5083a2ad330c052df01d8408"
+    },
+    {
+      "path": "notes/000014-standards",
+      "tree": "556cf58844f83414d1e6d36243d6db50a4ac5002",
+      "files": 3444,
+      "bytes": 51197166,
+      "manifest_sha256": "sha256:cd03c022d6a4d5cbe4837048b467d8a5bb77ecd8b3e21ace8736deb32e63d54e"
+    },
+    {
+      "path": "tools",
+      "tree": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+      "files": 176,
+      "bytes": 1007377,
+      "manifest_sha256": "sha256:477a7b22540d730fa8eb015bade6aad589bfd5edd2354dc45cae1dea35057b8b"
+    }
+  ],
+  "problem": ""
+}

@@ -1,0 +1,137 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000008/quick",
+  "title": "Threshold MQOM and SDitH",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000008-threshold-mpc-in-the-head",
+  "trees": {
+    "notes/000008-threshold-mpc-in-the-head": "37392b489075fbf6d062978f487d53e033f29494",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000005-pq-voprf": "690f1fbc7422889b3e8449b5fd3fe1b621f21b9d",
+    "notes/000006-faest": "1b4e388582944b0c66713bd8b07390f802e07835",
+    "notes/000014-standards": "556cf58844f83414d1e6d36243d6db50a4ac5002"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "stored-records.py",
+    "script_sha256": "sha256:e046503b32c79ddd64dbea6555a27c91f6cbac653eb59b04499ef5e1c9a4019d",
+    "tools": [
+      "py-000008"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 900,
+    "wall_seconds": 1800,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "text",
+      "kind": "static"
+    },
+    {
+      "name": "generated/tables",
+      "kind": "static"
+    },
+    {
+      "name": "generated/sums",
+      "kind": "static"
+    },
+    {
+      "name": "vectors/python",
+      "kind": "integration"
+    },
+    {
+      "name": "tests/python",
+      "kind": "unit"
+    },
+    {
+      "name": "records",
+      "kind": "static"
+    },
+    {
+      "name": "recount/stored-records",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "prefix": "rust/crates/",
+      "count": 3,
+      "exempts": true,
+      "reason": "slow tests: tests that their authors switched off by default; this run does not contain them"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "",
+      "count": 7,
+      "exempts": false,
+      "reason": "read in review: a later line tests the output or the state, or the command only cleans up, lists or cuts text"
+    }
+  ],
+  "claims": [
+    {
+      "id": "cost",
+      "quote": {
+        "file": "notes/000008-threshold-mpc-in-the-head/README.md",
+        "line": 9,
+        "text": "a presignature costs 137 message delays and 10.5 MB of traffic per party"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "stage:generated/tables"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "verifier",
+      "quote": {
+        "file": "notes/000008-threshold-mpc-in-the-head/README.md",
+        "line": 9,
+        "text": "a Rust implementation of threshold MQOM whose signatures the reference verifier accepts"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The tests of the Rust code belong to the full level, which also needs the reference code."
+    },
+    {
+      "id": "lean",
+      "quote": {
+        "file": "notes/000008-threshold-mpc-in-the-head/README.md",
+        "line": 10,
+        "text": "Lean proofs, in a model with an ideal MPC, of the theorem"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The proofs need Mathlib. They passed in the stored full run, which was made from other files than these."
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt",
+      "count": 1,
+      "detail": "the harness's own record.py finds that this stored run was made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)"
+    }
+  ],
+  "notes": [
+    "The stored full record passed with 7 tests ignored."
+  ]
+}

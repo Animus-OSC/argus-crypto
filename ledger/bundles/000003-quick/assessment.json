@@ -1,0 +1,161 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000003/quick",
+  "title": "Fast ML-KEM and ML-DSA",
+  "run_id": "crypto-notes-000003-quick-20261224T215117Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "INCOMPLETE",
+  "reasons": [
+    "claim lean was not checked here: The proofs took 24.4 GB in the stored full record, more than this host has. Here the C and Rust code only passed its tests."
+  ],
+  "claims": [
+    {
+      "id": "speedup",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "recount:cores, recount:libraries, recount:encoded"
+    },
+    {
+      "id": "precomputed",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "recount:precomputed-mlkem, recount:precomputed-mldsa"
+    },
+    {
+      "id": "lean",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "The proofs took 24.4 GB in the stored full record, more than this host has. Here the C and Rust code only passed its tests."
+    },
+    {
+      "id": "slower",
+      "headline": false,
+      "status": "CHECKED",
+      "detail": "recount:slower"
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "stored-measurement",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "bench/results",
+      "detail": "the speedups are recomputed from the authors' timings, and nothing was timed here",
+      "count": 1
+    },
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt",
+      "detail": "the harness's own record.py finds that this stored run was made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+      "count": 1
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "text",
+      "state": "PASS",
+      "seconds": 2,
+      "ignored": 0,
+      "needs": "",
+      "detail": "1 processor-s, 0.1 GB"
+    },
+    {
+      "name": "generated/code",
+      "state": "PASS",
+      "seconds": 280,
+      "ignored": 0,
+      "needs": "",
+      "detail": "277 processor-s, 0.5 GB"
+    },
+    {
+      "name": "tests/c",
+      "state": "PASS",
+      "seconds": 304,
+      "ignored": 0,
+      "needs": "",
+      "detail": "279 processor-s, 0.1 GB"
+    },
+    {
+      "name": "tests/rust",
+      "state": "PASS",
+      "seconds": 13,
+      "ignored": 0,
+      "needs": "",
+      "detail": "11 processor-s, 0.3 GB"
+    },
+    {
+      "name": "records",
+      "state": "PASS",
+      "seconds": 2,
+      "ignored": 0,
+      "needs": "",
+      "detail": "2 processor-s, 0.1 GB"
+    },
+    {
+      "name": "recount/cores",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 10; counting the cores in the table gives 10"
+    },
+    {
+      "name": "recount/libraries",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 25; counting the libraries in the table gives 25"
+    },
+    {
+      "name": "recount/encoded",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 1.5; the median over 180 rows with encoded keys gives 1.5"
+    },
+    {
+      "name": "recount/precomputed-mlkem",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 2.4; the median over 60 rows with precomputed keys gives 2.4"
+    },
+    {
+      "name": "recount/precomputed-mldsa",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 2.3; the median over 60 rows with precomputed keys gives 2.3"
+    },
+    {
+      "name": "recount/slower",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says (8, 600); counting the rows of the two cold states in which another library is faster gives (8, 600)"
+    },
+    {
+      "name": "recount/stored-records",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "record.py says: check-full was made from other files"
+    }
+  ],
+  "theorems": [],
+  "problem": "",
+  "seconds": 604.5,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

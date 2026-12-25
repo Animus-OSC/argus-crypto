@@ -1,0 +1,216 @@
+{
+  "version": "argus.audit-results/v1",
+  "plan_sha256": "sha256:83a6ad276ad99dfc58b713f42d0ebfb2d70163b2bd210f9d20185354c1ec5249",
+  "run_id": "crypto-notes-000219-lean-20261225T141544Z",
+  "project_id": "crypto-notes:000219:lean",
+  "source_sha": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "stages": [
+    {
+      "stage_id": "source-pin",
+      "state": "PASS",
+      "exit_code": 0,
+      "checks_run": 1810,
+      "summary": "Every file of the pinned folders has the object name that the commit records",
+      "evidence": [
+        {
+          "path": "source.json",
+          "sha256": "sha256:dc6fdb6dc2d8a9aac6c80dd164d711791f4b50494ef886b9c0a03e77c8d80263"
+        }
+      ]
+    },
+    {
+      "stage_id": "sandbox-controls",
+      "state": "PASS",
+      "exit_code": 0,
+      "checks_run": 3,
+      "summary": "In this sandbox the good fixture passes, the bad one fails and the isolation holds",
+      "evidence": [
+        {
+          "path": "controls.json",
+          "sha256": "sha256:15e605a679d95ac4f694933b2c33c63739feb5f0c66c65cc6ac73ec9e6611d52"
+        },
+        {
+          "path": "control-pass.receipt-v1.json",
+          "sha256": "sha256:6315743dc8cd5c2ade4ddb23082926eaf6442e190e120fc90358a84235aa17e2"
+        },
+        {
+          "path": "control-fail.receipt-v1.json",
+          "sha256": "sha256:7377790cb0ad44ad3146224562da3c13332e5bddf83e9ac5b55400df8bc6d1af"
+        }
+      ]
+    },
+    {
+      "stage_id": "proof-scan",
+      "state": "PASS",
+      "exit_code": 0,
+      "checks_run": 27,
+      "summary": "All files with rules were read; the hits count as exemptions or as open questions",
+      "evidence": [
+        {
+          "path": "scan.json",
+          "sha256": "sha256:d3ed14489b686d2ee3484de310c0a0625818cc010e7018a6776c76286cebf747"
+        }
+      ]
+    },
+    {
+      "stage_id": "claim-map",
+      "state": "PASS",
+      "exit_code": 0,
+      "checks_run": 2,
+      "summary": "Every quoted claim and limit stands at its line of the pinned source",
+      "evidence": [
+        {
+          "path": "claims.json",
+          "sha256": "sha256:8f075dc39f39ec040c7b7227a5d38a45f867129fe2c7831c44f6de3360e8ebed"
+        }
+      ]
+    },
+    {
+      "stage_id": "harness-inventory",
+      "state": "PASS",
+      "exit_code": 0,
+      "checks_run": 6,
+      "summary": "The harness reported exactly the checks of the catalog, and its closing line, list and exit code agree",
+      "evidence": [
+        {
+          "path": "harness.out",
+          "sha256": "sha256:8ac944b5289d41b60b25ac0fdb5e2352f15b70b79209cafaa9f3dc4fc0e7c3ad"
+        },
+        {
+          "path": "harness.err",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "execution.json",
+          "sha256": "sha256:a557f98c18e92e909ffd8902d6e540b7a61175d71b0faf8588a319d1aade02e5"
+        }
+      ]
+    },
+    {
+      "stage_id": "check:build",
+      "state": "PASS",
+      "exit_code": 0,
+      "checks_run": 1,
+      "summary": "Reported as passed by the harness",
+      "evidence": [
+        {
+          "path": "harness.out",
+          "sha256": "sha256:8ac944b5289d41b60b25ac0fdb5e2352f15b70b79209cafaa9f3dc4fc0e7c3ad"
+        },
+        {
+          "path": "harness.err",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "execution.json",
+          "sha256": "sha256:a557f98c18e92e909ffd8902d6e540b7a61175d71b0faf8588a319d1aade02e5"
+        }
+      ]
+    },
+    {
+      "stage_id": "check:statements-alone",
+      "state": "PASS",
+      "exit_code": 0,
+      "checks_run": 1,
+      "summary": "Reported as passed by the harness",
+      "evidence": [
+        {
+          "path": "harness.out",
+          "sha256": "sha256:8ac944b5289d41b60b25ac0fdb5e2352f15b70b79209cafaa9f3dc4fc0e7c3ad"
+        },
+        {
+          "path": "harness.err",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "execution.json",
+          "sha256": "sha256:a557f98c18e92e909ffd8902d6e540b7a61175d71b0faf8588a319d1aade02e5"
+        }
+      ]
+    },
+    {
+      "stage_id": "check:group:all",
+      "state": "PASS",
+      "exit_code": 0,
+      "checks_run": 1,
+      "summary": "Reported as passed by the harness",
+      "evidence": [
+        {
+          "path": "harness.out",
+          "sha256": "sha256:8ac944b5289d41b60b25ac0fdb5e2352f15b70b79209cafaa9f3dc4fc0e7c3ad"
+        },
+        {
+          "path": "harness.err",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "execution.json",
+          "sha256": "sha256:a557f98c18e92e909ffd8902d6e540b7a61175d71b0faf8588a319d1aade02e5"
+        }
+      ]
+    },
+    {
+      "stage_id": "check:control:1",
+      "state": "PASS",
+      "exit_code": 0,
+      "checks_run": 1,
+      "summary": "Reported as passed by the harness",
+      "evidence": [
+        {
+          "path": "harness.out",
+          "sha256": "sha256:8ac944b5289d41b60b25ac0fdb5e2352f15b70b79209cafaa9f3dc4fc0e7c3ad"
+        },
+        {
+          "path": "harness.err",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "execution.json",
+          "sha256": "sha256:a557f98c18e92e909ffd8902d6e540b7a61175d71b0faf8588a319d1aade02e5"
+        }
+      ]
+    },
+    {
+      "stage_id": "check:control:2",
+      "state": "PASS",
+      "exit_code": 0,
+      "checks_run": 1,
+      "summary": "Reported as passed by the harness",
+      "evidence": [
+        {
+          "path": "harness.out",
+          "sha256": "sha256:8ac944b5289d41b60b25ac0fdb5e2352f15b70b79209cafaa9f3dc4fc0e7c3ad"
+        },
+        {
+          "path": "harness.err",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "execution.json",
+          "sha256": "sha256:a557f98c18e92e909ffd8902d6e540b7a61175d71b0faf8588a319d1aade02e5"
+        }
+      ]
+    },
+    {
+      "stage_id": "check:control:3",
+      "state": "PASS",
+      "exit_code": 0,
+      "checks_run": 1,
+      "summary": "Reported as passed by the harness",
+      "evidence": [
+        {
+          "path": "harness.out",
+          "sha256": "sha256:8ac944b5289d41b60b25ac0fdb5e2352f15b70b79209cafaa9f3dc4fc0e7c3ad"
+        },
+        {
+          "path": "harness.err",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "execution.json",
+          "sha256": "sha256:a557f98c18e92e909ffd8902d6e540b7a61175d71b0faf8588a319d1aade02e5"
+        }
+      ]
+    }
+  ]
+}

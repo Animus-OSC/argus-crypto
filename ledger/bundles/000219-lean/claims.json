@@ -1,0 +1,14 @@
+[
+  {
+    "id": "bound",
+    "file": "notes/000219-polyhedron-diameter-bound/README.md",
+    "line": 7,
+    "found": true
+  },
+  {
+    "id": "nothing-assumed",
+    "file": "notes/000219-polyhedron-diameter-bound/lean/README.md",
+    "line": 7,
+    "found": true
+  }
+]

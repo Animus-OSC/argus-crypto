@@ -1,0 +1,26 @@
+[
+  {
+    "id": "speedup",
+    "file": "notes/000003-fast-mlkem-mldsa/README.md",
+    "line": 13,
+    "found": true
+  },
+  {
+    "id": "precomputed",
+    "file": "notes/000003-fast-mlkem-mldsa/README.md",
+    "line": 13,
+    "found": true
+  },
+  {
+    "id": "lean",
+    "file": "notes/000003-fast-mlkem-mldsa/README.md",
+    "line": 15,
+    "found": true
+  },
+  {
+    "id": "slower",
+    "file": "notes/000003-fast-mlkem-mldsa/README.md",
+    "line": 133,
+    "found": true
+  }
+]

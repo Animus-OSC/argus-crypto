@@ -1,0 +1,22 @@
+{
+  "version": "argus.poc-request/v1",
+  "title": "Synthetic chain: the deployed vault can be drained",
+  "kind": "forge-fork",
+  "toolchain": "",
+  "chain": "31337",
+  "tests": [
+    "test/LiveVault.t.sol:LiveVaultTest/testDrainsTheLiveVault()",
+    "test/LiveVault.t.sol:LiveVaultTest/testStateIsTheExpectedOne()"
+  ],
+  "claims": [
+    {
+      "id": "drain",
+      "text": "Anyone with 1 ether can take the 10 ether that the deployed vault holds in the saved state.",
+      "tests": [
+        "test/LiveVault.t.sol:LiveVaultTest/testDrainsTheLiveVault()",
+        "test/LiveVault.t.sol:LiveVaultTest/testStateIsTheExpectedOne()"
+      ]
+    }
+  ],
+  "files": {}
+}

@@ -1,0 +1,34 @@
+# Builds the program against the pinned Argus and checks every published bundle.
+# It does not run the notes, and it leaves out the tests that need a sandbox.
+name: Check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@0aaccfd150d50ccaeb58ebd88d36e91967a5f35b
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Build and test
+        working-directory: verifier
+        run: |
+          set -euo pipefail
+          test -z "$(gofmt -l .)"
+          go mod verify
+          go vet ./...
+          go test ./catalog ./gap ./harness ./jcs ./ledger ./receipt ./scan ./seal
+          CGO_ENABLED=0 go build -trimpath -o "$RUNNER_TEMP/argus-verify" ./cmd/argus-verify
+          "$RUNNER_TEMP/argus-verify" ledger --bundles ../ledger/bundles --trust ../ledger/ledger.pub --output ../ledger --check
+      - name: Check the seals with the second program
+        run: python3 -B verifier/scripts/verify_seal.py --trust ledger/ledger.pub ledger/bundles/*

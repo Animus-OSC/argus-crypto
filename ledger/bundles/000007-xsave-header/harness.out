@@ -1,0 +1,7 @@
+PASS xsave/only-in-use-bitmap 0
+    as written the test failed in 12 of 18 runs; all 27 differing words are word 64, XSTATE_BV; bits that changed: 80
+PASS xsave/no-register-differs 0
+    without the header no register and no stack word differs in 18 runs
+PASS xsave/control-is-caught 0
+    a shell that clears nothing is caught in all 6 builds, also without the header
+PASS

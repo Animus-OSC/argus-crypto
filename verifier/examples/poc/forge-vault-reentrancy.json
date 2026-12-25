@@ -1,0 +1,28 @@
+{
+  "version": "argus.poc-request/v1",
+  "title": "Synthetic vault: a withdrawal can be entered again",
+  "kind": "forge",
+  "toolchain": "",
+  "chain": "",
+  "tests": [
+    "test/Reentrancy.t.sol:ReentrancyTest/testDrainsTheVault()",
+    "test/Reentrancy.t.sol:ReentrancyTest/testFixedVaultHolds()"
+  ],
+  "claims": [
+    {
+      "id": "drain",
+      "text": "A depositor of 1 ether can take the whole balance of the vault, here 11 ether.",
+      "tests": [
+        "test/Reentrancy.t.sol:ReentrancyTest/testDrainsTheVault()"
+      ]
+    },
+    {
+      "id": "fix",
+      "text": "With the two steps of withdraw() swapped, the same attack gains nothing.",
+      "tests": [
+        "test/Reentrancy.t.sol:ReentrancyTest/testFixedVaultHolds()"
+      ]
+    }
+  ],
+  "files": {}
+}

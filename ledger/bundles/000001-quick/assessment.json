@@ -1,0 +1,131 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000001/quick",
+  "title": "Threshold ML-DSA",
+  "run_id": "crypto-notes-000001-quick-20261225T124235Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "INCOMPLETE",
+  "reasons": [
+    "claim proofs was not checked here: Of the 35 designs, this run tests the code of one, Rime. The other crates and all Lean proofs are in the stored full record: 229,979 processor-seconds and 88.9 GB. It was made from other files than these."
+  ],
+  "claims": [
+    {
+      "id": "designs",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "recount:designs, recount:parts, recount:links"
+    },
+    {
+      "id": "proofs",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "Of the 35 designs, this run tests the code of one, Rime. The other crates and all Lean proofs are in the stored full record: 229,979 processor-seconds and 88.9 GB. It was made from other files than these."
+    },
+    {
+      "id": "open-case",
+      "headline": false,
+      "status": "CHECKED",
+      "detail": "stage:text"
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "skipped-test",
+      "origin": "scan",
+      "disclosed": true,
+      "where": "code/",
+      "detail": "#[ignore]: slow or generating tests: tests that their authors switched off by default; this run does not contain them",
+      "count": 268
+    },
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt",
+      "detail": "the harness's own record.py finds that this stored run was made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+      "count": 1
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "text",
+      "state": "PASS",
+      "seconds": 64,
+      "ignored": 0,
+      "needs": "",
+      "detail": "69 processor-s, 0.2 GB"
+    },
+    {
+      "name": "tests/rime",
+      "state": "PASS",
+      "seconds": 961,
+      "ignored": 0,
+      "needs": "",
+      "detail": "1517 processor-s, 0.7 GB"
+    },
+    {
+      "name": "vectors/rime",
+      "state": "PASS",
+      "seconds": 275,
+      "ignored": 0,
+      "needs": "",
+      "detail": "529 processor-s, 0.3 GB"
+    },
+    {
+      "name": "generated/lists",
+      "state": "PASS",
+      "seconds": 30,
+      "ignored": 0,
+      "needs": "",
+      "detail": "24 processor-s, 0.3 GB"
+    },
+    {
+      "name": "records",
+      "state": "PASS",
+      "seconds": 178,
+      "ignored": 0,
+      "needs": "",
+      "detail": "285 processor-s, 0.7 GB"
+    },
+    {
+      "name": "recount/designs",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 35; counting the rows of designs.md gives 35"
+    },
+    {
+      "name": "recount/parts",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 0; counting designs without a specification, a proof, Rust code or a benchmark page gives 0"
+    },
+    {
+      "name": "recount/links",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 0; following the links of these rows gives 0"
+    },
+    {
+      "name": "recount/stored-records",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "record.py says: check-full was made from other files"
+    }
+  ],
+  "theorems": [],
+  "problem": "",
+  "seconds": 1550.9,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

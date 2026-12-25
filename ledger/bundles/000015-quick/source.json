@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folders": [
+    {
+      "path": "notes/000015-processor-model",
+      "tree": "20ddc87b911073ce21ae328cef4453f3ef37fcb0",
+      "files": 473,
+      "bytes": 4162564,
+      "manifest_sha256": "sha256:1002bf3681bffb0caa9cc5b46446c267518f4ea53a5e1437187846b3b145cc3e"
+    },
+    {
+      "path": "tools",
+      "tree": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+      "files": 176,
+      "bytes": 1007377,
+      "manifest_sha256": "sha256:477a7b22540d730fa8eb015bade6aad589bfd5edd2354dc45cae1dea35057b8b"
+    }
+  ],
+  "problem": ""
+}

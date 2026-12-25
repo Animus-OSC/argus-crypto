@@ -1,0 +1,234 @@
+{
+  "files": 1408,
+  "hits": [
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/44/OnProgram/Code.lean",
+      "line": 88,
+      "within": "",
+      "text": "if ok == 0 { reply(pk[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/44/OnProgram/Code.lean",
+      "line": 301,
+      "within": "",
+      "text": "if len(priv) != 2560 { reply(sig[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/44/OnProgram/Code.lean",
+      "line": 309,
+      "within": "",
+      "text": "if len(priv) != 2560 || len(msg) != 64 { reply(sig[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/44/OnProgram/Code.lean",
+      "line": 317,
+      "within": "",
+      "text": "if len(priv) != 2560 { reply(sig[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/44/OnProgram/Code.lean",
+      "line": 325,
+      "within": "",
+      "text": "if len(priv) != 2560 || len(msg) != 64 { reply(sig[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/44/OnProgram/Code.lean",
+      "line": 370,
+      "within": "",
+      "text": "if len(inp) != 1312 || len(priv) != 2420 { reply(out); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/44/OnProgram/Code.lean",
+      "line": 375,
+      "within": "",
+      "text": "if ok == 0 || vin(z, 79, 262066) == 0 { reply(out); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/44/OnProgram/Code.lean",
+      "line": 378,
+      "within": "",
+      "text": "if ok == 0 || full == 0 { reply(out); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/65/OnProgram/Code.lean",
+      "line": 87,
+      "within": "",
+      "text": "if ok == 0 { reply(pk[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/65/OnProgram/Code.lean",
+      "line": 297,
+      "within": "",
+      "text": "if len(priv) != 4032 { reply(sig[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/65/OnProgram/Code.lean",
+      "line": 305,
+      "within": "",
+      "text": "if len(priv) != 4032 || len(msg) != 64 { reply(sig[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/65/OnProgram/Code.lean",
+      "line": 313,
+      "within": "",
+      "text": "if len(priv) != 4032 { reply(sig[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/65/OnProgram/Code.lean",
+      "line": 321,
+      "within": "",
+      "text": "if len(priv) != 4032 || len(msg) != 64 { reply(sig[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/65/OnProgram/Code.lean",
+      "line": 366,
+      "within": "",
+      "text": "if len(inp) != 1952 || len(priv) != 3309 { reply(out); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/65/OnProgram/Code.lean",
+      "line": 371,
+      "within": "",
+      "text": "if ok == 0 || vin(z, 197, 1048380) == 0 { reply(out); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/65/OnProgram/Code.lean",
+      "line": 374,
+      "within": "",
+      "text": "if ok == 0 || full == 0 { reply(out); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/87/OnProgram/Code.lean",
+      "line": 88,
+      "within": "",
+      "text": "if ok == 0 { reply(pk[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/87/OnProgram/Code.lean",
+      "line": 298,
+      "within": "",
+      "text": "if len(priv) != 4896 || len(msg) == 0 { reply(sig[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/87/OnProgram/Code.lean",
+      "line": 306,
+      "within": "",
+      "text": "if len(priv) != 4896 || len(msg) != 64 { reply(sig[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/87/OnProgram/Code.lean",
+      "line": 314,
+      "within": "",
+      "text": "if len(priv) != 4896 || len(msg) == 0 { reply(sig[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/87/OnProgram/Code.lean",
+      "line": 322,
+      "within": "",
+      "text": "if len(priv) != 4896 || len(msg) != 64 { reply(sig[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/87/OnProgram/Code.lean",
+      "line": 367,
+      "within": "",
+      "text": "if len(inp) != 2592 || len(priv) != 4627 || len(msg) == 0 { reply(out); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/87/OnProgram/Code.lean",
+      "line": 372,
+      "within": "",
+      "text": "if ok == 0 || vin(z, 121, 1048456) == 0 { reply(out); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/87/OnProgram/Code.lean",
+      "line": 375,
+      "within": "",
+      "text": "if ok == 0 || full == 0 { reply(out); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/common/Lang/Demo.lean",
+      "line": 15,
+      "within": "",
+      "text": "if len(inp) != 1 || len(priv) != 32 { reply(out[0 :+ 0]); stop; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/common/Lang/Demo.lean",
+      "line": 16,
+      "within": "",
+      "text": "if inp[0] == 255 { reply(out[0 :+ 1]); stop; } else if inp[0] == 0 { skip; }"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "lean/models/run.sh",
+      "line": 23,
+      "within": "",
+      "text": "[ $i != 0 ] \u0026\u0026 [ \"$(grep -c ^found \"$W/tried\")\" = $i ] || { echo \"not all found\"; grep ^missed \"$W/tried\" || true; bad=1; }"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "skipKernelTC",
+      "path": "lean/tools/Reduce.lean",
+      "line": 286,
+      "within": "Copy.copy",
+      "text": "withOptions (debug.skipKernelTC.set · true) do addDecl (.mutualDefnDecl defs.toList)"
+    }
+  ],
+  "opaque": {
+    "partial": 67,
+    "unsafe": 25
+  },
+  "problem": ""
+}

@@ -1,0 +1,134 @@
+{
+  "version": "argus.seal/v1",
+  "statement": {
+    "version": "argus.seal-statement/v1",
+    "subject": {
+      "profile": "crypto-notes/000014/quick-fips202-205",
+      "run_id": "crypto-notes-000014-quick-fips202-205-20261225T133604Z",
+      "repository": "https://github.com/anthropics/crypto-notes",
+      "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9"
+    },
+    "verdict": "INCOMPLETE",
+    "sealed_at": "2026-12-25T13:41:42Z",
+    "tool": "argus-verify/0.1.0",
+    "artifacts": [
+      {
+        "path": "assessment.json",
+        "sha256": "sha256:bf11d2021372ccd71e1359828f9bc7ffad452e825f4c3e80791fae8a2f714515",
+        "bytes": 5812
+      },
+      {
+        "path": "attempt.json",
+        "sha256": "sha256:275ab0a2aa6d5170214012a3504ea43362fa8890757846a364d2e00496ddf63e",
+        "bytes": 342
+      },
+      {
+        "path": "audit.md",
+        "sha256": "sha256:d77aa51f87d4347a4700eb19d77769d44de52895adbf69291d076ea3055f088c",
+        "bytes": 11778
+      },
+      {
+        "path": "claims.json",
+        "sha256": "sha256:c56747b2ec9da84df4c345f6fa672c295949ceb26f185a7d2d7daaa4c890bb16",
+        "bytes": 566
+      },
+      {
+        "path": "control-fail.receipt-v1.json",
+        "sha256": "sha256:59f6bd8d76cd059219f23c1edf07e328069de92d3a96aea5e9b412bdb89c95dd",
+        "bytes": 1101
+      },
+      {
+        "path": "control-pass.receipt-v1.json",
+        "sha256": "sha256:29bf858004e5f7a65af6c8927c6ef0f19236dd4a115f28b33f3a28c0d933b3fe",
+        "bytes": 1102
+      },
+      {
+        "path": "controls.json",
+        "sha256": "sha256:15e605a679d95ac4f694933b2c33c63739feb5f0c66c65cc6ac73ec9e6611d52",
+        "bytes": 265
+      },
+      {
+        "path": "crypto-receipt.json",
+        "sha256": "sha256:0963040ea3523046b4b807d47901d18b2d9381377c2482fc3d75d888cdc2d037",
+        "bytes": 1113
+      },
+      {
+        "path": "environment.json",
+        "sha256": "sha256:6b856ad5f4b8095bfe442cbce12b4554ad7f12b77646e1347d3ee6d00f3d43e7",
+        "bytes": 1639
+      },
+      {
+        "path": "execution.json",
+        "sha256": "sha256:aa4f794c6df82912883cf151dca348b94d253ea9d38aedd3c54cd4d733bd6ee2",
+        "bytes": 390
+      },
+      {
+        "path": "harness.err",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "harness.out",
+        "sha256": "sha256:25808fd8f9c6202340ee42fad41302d4249cc63ca3a905c323627a6ad337e0bd",
+        "bytes": 603
+      },
+      {
+        "path": "plan.json",
+        "sha256": "sha256:ec8dbc03bebd0e71baa7b3888419f33e81e6cf8f7e122786c7d019f52b3ee14f",
+        "bytes": 1860
+      },
+      {
+        "path": "plan.sha256",
+        "sha256": "sha256:0d7a10b3b3440304477b09b6d662bb6aa8287c8069c2733e54b53f60b07a758f",
+        "bytes": 72
+      },
+      {
+        "path": "profile.json",
+        "sha256": "sha256:7efe3ec0d9b45ffa6f07f390c27420e886dcf0d8b86401eb521077ae76ab8195",
+        "bytes": 5656
+      },
+      {
+        "path": "recount.err",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "recount.json",
+        "sha256": "sha256:5eb1ed73cc528fd7a917bb3565bd08f55baffec4af4ee41f67d0ed1ff731f3a4",
+        "bytes": 352
+      },
+      {
+        "path": "recount.out",
+        "sha256": "sha256:b2d465d30197dd7ec6fed031a0b683b4a94a6ac5c56f985a3fb3c10e8a5d5fd4",
+        "bytes": 465
+      },
+      {
+        "path": "results.json",
+        "sha256": "sha256:260a6429a4cedceddd7d732639a238b69236b892c5f15f642428b8366c4dd0a4",
+        "bytes": 13848
+      },
+      {
+        "path": "scan.json",
+        "sha256": "sha256:d4de82532610028a669827e991bb4ccec8f5892f34b916d42661bf9ddbfd1cd0",
+        "bytes": 2230
+      },
+      {
+        "path": "script.txt",
+        "sha256": "sha256:6b0b8fd8946b8892887a9d8c389903797eff44e6718ce2b86166eb18025d550f",
+        "bytes": 2298
+      },
+      {
+        "path": "source.json",
+        "sha256": "sha256:ce9318ab18c543a0c306cf4f329530bfa942b261fdad3ce792ea48da22efb07d",
+        "bytes": 650
+      }
+    ]
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "canonicalization": "RFC8785",
+    "public_key": "rVOhpuZczNOeJw0PTVRCfkF6MnHlXP6Q7sJxIBZdPoQ=",
+    "key_id": "sha256:4b18ffcc51e3a10034715138f53ef184d2ba233d14031cf38fb48fad638dd771",
+    "value": "vndpmy0h8d02fn7Twvav4JQqvJkpKfjMqHwNgoBLc2/7Z0cx0w8hj8PBPe6msh3OTYTmPZ8QpGbY3wLFbgpuDA=="
+  }
+}

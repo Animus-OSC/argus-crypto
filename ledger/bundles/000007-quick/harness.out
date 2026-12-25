@@ -1,0 +1,30 @@
+PASS text 1 (0 processor-s, 0.0 GB)
+PASS generated/terms 21 (13 processor-s, 0.0 GB)
+PASS generated/sizes 0 (0 processor-s, 0.0 GB)
+FAIL tests/code 59 (34 processor-s, 0.0 GB)
+    44 callbacks: 6 registers besides sp, arguments and mode have to come back; 0 did not, 0 other registers did after reply; passed
+    control 44 callbacks: 7 registers besides sp, arguments and mode have to come back; 200 did not, 0 other registers did after reply; caught
+    65 callbacks: 6 registers besides sp, arguments and mode have to come back; 0 did not, 0 other registers did after reply; passed
+    control 65 callbacks: 7 registers besides sp, arguments and mode have to come back; 200 did not, 0 other registers did after reply; caught
+    87 callbacks: 6 registers besides sp, arguments and mode have to come back; 0 did not, 0 other registers did after reply; passed
+    control 87 callbacks: 7 registers besides sp, arguments and mode have to come back; 200 did not, 0 other registers did after reply; caught
+    x64 44 state: mode wrong at 0 of 64 reveals; in 133 pairs 1 register and 0 stack words differ; 0 of 1734 freed blocks not zero; 0 of 539 short stacks died, calls work from 22 KiB; FAILED
+    x64 control 44 state: mode wrong at 68 of 68 reveals; in 133 pairs 161 register and 820 stack words differ; 1612 of 1734 freed blocks not zero; 0 of 539 short stacks died, calls work from 22 KiB; caug
+    c 44 state: mode wrong at 0 of 87 reveals; in 133 pairs 0 register and 0 stack words differ; 0 of 1734 freed blocks not zero; 0 of 539 short stacks died, calls work from 62 KiB; passed
+    c control 44 state: mode wrong at 61 of 61 reveals; in 133 pairs 2344 register and 819 stack words differ; 1612 of 1734 freed blocks not zero; 0 of 539 short stacks died, calls work from 62 KiB; caugh
+    x64 65 state: mode wrong at 0 of 75 reveals; in 133 pairs 1 register and 0 stack words differ; 0 of 1734 freed blocks not zero; 0 of 539 short stacks died, calls work from 22 KiB; FAILED
+    x64 control 65 state: mode wrong at 85 of 85 reveals; in 133 pairs 169 register and 820 stack words differ; 1612 of 1734 freed blocks not zero; 0 of 539 short stacks died, calls work from 22 KiB; caug
+    c 65 state: mode wrong at 0 of 61 reveals; in 133 pairs 1 register and 0 stack words differ; 0 of 1734 freed blocks not zero; 0 of 539 short stacks died, calls work from 88 KiB; FAILED
+    c control 65 state: mode wrong at 80 of 80 reveals; in 133 pairs 2548 register and 821 stack words differ; 1612 of 1734 freed blocks not zero; 0 of 539 short stacks died, calls work from 88 KiB; caugh
+    x64 87 state: mode wrong at 0 of 81 reveals; in 133 pairs 6 register and 0 stack words differ; 0 of 1734 freed blocks not zero; 0 of 539 short stacks died, calls work from 22 KiB; FAILED
+    x64 control 87 state: mode wrong at 90 of 90 reveals; in 133 pairs 169 register and 819 stack words differ; 1612 of 1734 freed blocks not zero; 0 of 539 short stacks died, calls work from 22 KiB; caug
+    c 87 state: mode wrong at 0 of 107 reveals; in 133 pairs 0 register and 0 stack words differ; 0 of 1734 freed blocks not zero; 0 of 539 short stacks died, calls work from 130 KiB; passed
+    c control 87 state: mode wrong at 62 of 62 reveals; in 133 pairs 2563 register and 817 stack words differ; 1612 of 1734 freed blocks not zero; 0 of 539 short stacks died, calls work from 130 KiB; caug
+    FAILED: shell
+    tests: FAILED
+PASS vectors/code 7 (4 processor-s, 0.0 GB)
+PASS generated/tables 0 (0 processor-s, 0.0 GB)
+PASS generated/timing 0 (0 processor-s, 0.0 GB)
+PASS records 25 (16 processor-s, 0.1 GB)
+logs: /tmp/tmp.v3JW7gfX8Q
+FAIL

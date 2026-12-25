@@ -1,0 +1,15 @@
+{
+  "files": 202,
+  "hits": [
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "check.sh",
+      "line": 24,
+      "within": "",
+      "text": "said=$(checks basis || true)"
+    }
+  ],
+  "opaque": {},
+  "problem": ""
+}

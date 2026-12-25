@@ -1,0 +1,206 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000005/quick",
+  "title": "Sylvanite, a post-quantum VOPRF",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000005-pq-voprf",
+  "trees": {
+    "notes/000005-pq-voprf": "690f1fbc7422889b3e8449b5fd3fe1b621f21b9d",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000014-standards": "556cf58844f83414d1e6d36243d6db50a4ac5002"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "stored-records.py",
+    "script_sha256": "sha256:e046503b32c79ddd64dbea6555a27c91f6cbac653eb59b04499ef5e1c9a4019d",
+    "tools": [
+      "py-000005",
+      "rust-nightly-2026-08-15",
+      "crates"
+    ],
+    "env": {
+      "SYLV_TC": "/opt/rust-nightly-2026-08-15"
+    },
+    "processor": [],
+    "memory_mb": 900,
+    "wall_seconds": 5400,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "text",
+      "kind": "static"
+    },
+    {
+      "name": "generated/files",
+      "kind": "static"
+    },
+    {
+      "name": "generated/params",
+      "kind": "static"
+    },
+    {
+      "name": "tests/rust",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/cases",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/reference",
+      "kind": "unit"
+    },
+    {
+      "name": "generated/tables",
+      "kind": "static"
+    },
+    {
+      "name": "records",
+      "kind": "static"
+    },
+    {
+      "name": "recount/stored-records",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "prefix": "lean/Challenge/",
+      "count": 22,
+      "exempts": false,
+      "reason": "statement files for the Comparator, which are meant to hold no proof"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorryAx",
+      "prefix": "tools/",
+      "count": 3,
+      "exempts": false,
+      "reason": "names that the audit looks for"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "prefix": "lean/Sylvanite/",
+      "count": 4,
+      "exempts": false,
+      "reason": "a variable or a field of that name, not Lean's tactic"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "prefix": "tools/ct/src/cases/",
+      "count": 13,
+      "exempts": false,
+      "reason": "a stand-in for a trait of which the timing test uses one method"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "prefix": "tools/models/",
+      "count": 1,
+      "exempts": false,
+      "reason": "a planted panic for the translation test"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "prefix": "tools/cosim/",
+      "count": 1,
+      "exempts": false,
+      "reason": "a test program, which no theorem imports"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "prefix": "code/ct/",
+      "count": 4,
+      "exempts": true,
+      "reason": "tests that another program starts under a report"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "prefix": "code/sylvanite/",
+      "count": 2,
+      "exempts": true,
+      "reason": "tests of 2^32 nonces or 24,000 requests: tests that their authors switched off by default; this run does not contain them"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "",
+      "count": 12,
+      "exempts": false,
+      "reason": "read in review: a later line tests the output or the state, or the command only cleans up, lists or cuts text"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sizes",
+      "quote": {
+        "file": "notes/000005-pq-voprf/README.md",
+        "line": 5,
+        "text": "The verifiable variant has a 415 kB public key"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "stage:generated/tables",
+        "stage:tests/rust"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "soundness-error",
+      "quote": {
+        "file": "notes/000005-pq-voprf/README.md",
+        "line": 7,
+        "text": "with probability $2^{-39}$ on each attempt"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "stage:generated/params"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "lean",
+      "quote": {
+        "file": "notes/000005-pq-voprf/README.md",
+        "line": 5,
+        "text": "Lean proofs that establish concrete security bounds for the source code"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The proofs need Mathlib, Charon and Aeneas. They passed in the stored runs of the levels one and full, which were made from other files than these."
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "stale-record",
+      "origin": "catalog",
+      "disclosed": false,
+      "where": "results/check-full.txt, results/check-one.txt",
+      "count": 2,
+      "detail": "the harness's own record.py finds that these stored runs were made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)"
+    }
+  ],
+  "notes": [
+    "The stored full record passed with 1 test ignored."
+  ]
+}

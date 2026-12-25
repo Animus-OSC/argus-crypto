@@ -1,0 +1,109 @@
+{
+  "version": "argus.seal/v1",
+  "statement": {
+    "version": "argus.seal-statement/v1",
+    "subject": {
+      "profile": "crypto-notes/000013/quick",
+      "run_id": "crypto-notes-000013-quick-20261224T202554Z",
+      "repository": "https://github.com/anthropics/crypto-notes",
+      "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9"
+    },
+    "verdict": "ENVIRONMENT_MISSING",
+    "sealed_at": "2026-12-24T20:26:32Z",
+    "tool": "argus-verify/0.1.0",
+    "artifacts": [
+      {
+        "path": "assessment.json",
+        "sha256": "sha256:debb67347381c74d2d730cdf1010bf8ab3e3627892660ffd3dcd8c03f2e9855c",
+        "bytes": 2585
+      },
+      {
+        "path": "attempt.json",
+        "sha256": "sha256:8eb0dfc6faa1082fab4ca7ec0f8cc433c2c41095ceb470036b410e6ec8e28c8d",
+        "bytes": 318
+      },
+      {
+        "path": "audit.md",
+        "sha256": "sha256:15144d328fea7f96d43f1daaea351da5cd6825460d70568f4087c445df328524",
+        "bytes": 5391
+      },
+      {
+        "path": "claims.json",
+        "sha256": "sha256:5e4e1eabf428bed641b7d90eb326a0cfee5b085b39cb8709aa3505d7c1b08215",
+        "bytes": 431
+      },
+      {
+        "path": "control-fail.receipt-v1.json",
+        "sha256": "sha256:bb2c8b23196b2e69aaa268eaf5653be38f74a1e468198f2d460eed98c6dafcda",
+        "bytes": 1077
+      },
+      {
+        "path": "control-pass.receipt-v1.json",
+        "sha256": "sha256:7aa33acf473d21332ad9638f084b8799ffff41ce9bee41855112f0cddb641fb8",
+        "bytes": 1078
+      },
+      {
+        "path": "controls.json",
+        "sha256": "sha256:15e605a679d95ac4f694933b2c33c63739feb5f0c66c65cc6ac73ec9e6611d52",
+        "bytes": 265
+      },
+      {
+        "path": "environment.json",
+        "sha256": "sha256:da231dbddf776dbe8c171253c3fb67b715dfad0d1c558e6e868316d249f709d1",
+        "bytes": 1783
+      },
+      {
+        "path": "execution.json",
+        "sha256": "sha256:18ce5a09f168d30f927256fcf9be718b8a031e1e1faf803adabae38f323f787d",
+        "bytes": 275
+      },
+      {
+        "path": "harness.err",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "harness.out",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "plan.json",
+        "sha256": "sha256:d0c2435d91d77a860200f38a4979ce01a95a4580a538916ce1d0e0a4a378f21f",
+        "bytes": 965
+      },
+      {
+        "path": "plan.sha256",
+        "sha256": "sha256:102710aa8fa793566d6b83938203dd9d54fd8b952a5c2bb6e443345b5186f979",
+        "bytes": 72
+      },
+      {
+        "path": "profile.json",
+        "sha256": "sha256:4be2ba72b0af2eae149ddf4e7fbf92df4276786d91724d8ab367e7eeda5e297f",
+        "bytes": 3801
+      },
+      {
+        "path": "results.json",
+        "sha256": "sha256:532658275850d008b6c04489883626a992826715b8013791e2354bffcb428e24",
+        "bytes": 6045
+      },
+      {
+        "path": "scan.json",
+        "sha256": "sha256:30ea407063baf60d7709e240231804c513df847b2fb06c414b0990eaedc9d9ac",
+        "bytes": 8987
+      },
+      {
+        "path": "source.json",
+        "sha256": "sha256:58e6a3108f2028c81e63299b71a67f172cabc0b6c3ee36ceb12da6a7e4fa6755",
+        "bytes": 1422
+      }
+    ]
+  },
+  "signature": {
+    "algorithm": "Ed25519",
+    "canonicalization": "RFC8785",
+    "public_key": "rVOhpuZczNOeJw0PTVRCfkF6MnHlXP6Q7sJxIBZdPoQ=",
+    "key_id": "sha256:4b18ffcc51e3a10034715138f53ef184d2ba233d14031cf38fb48fad638dd771",
+    "value": "09KbGJw1bOdQVnPHMbwqcNNAjfA2LvGuEMajEDl6XCzxA89S4PZbhW6kMFpJ6U2/Awemd4aEMmlqFyQy3V1SDg=="
+  }
+}

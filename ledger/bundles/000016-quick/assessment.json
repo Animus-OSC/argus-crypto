@@ -1,0 +1,179 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000016/quick",
+  "title": "Hashing to P-384 and P-521",
+  "run_id": "crypto-notes-000016-quick-20261224T212138Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "INCOMPLETE",
+  "reasons": [
+    "claim lean was not checked here: The proofs need Mathlib. The repository holds no stored run of this check.sh."
+  ],
+  "claims": [
+    {
+      "id": "speed",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "recount:cores, recount:point, recount:abscissa, stage:generated"
+    },
+    {
+      "id": "lean",
+      "headline": true,
+      "status": "NOT_CHECKED",
+      "detail": "The proofs need Mathlib. The repository holds no stored run of this check.sh."
+    },
+    {
+      "id": "code",
+      "headline": false,
+      "status": "CHECKED",
+      "detail": "stage:tests/gcc, stage:tests/clang, stage:vectors"
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "stored-measurement",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "bench/results",
+      "detail": "the shares are recomputed from the authors' timings, and nothing was timed here",
+      "count": 1
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "text",
+      "state": "PASS",
+      "seconds": 1,
+      "ignored": 0,
+      "needs": "",
+      "detail": "0 processor-s, 0.0 GB"
+    },
+    {
+      "name": "text/names",
+      "state": "PASS",
+      "seconds": 8,
+      "ignored": 0,
+      "needs": "",
+      "detail": "8 processor-s, 0.1 GB"
+    },
+    {
+      "name": "tests/reference",
+      "state": "PASS",
+      "seconds": 14,
+      "ignored": 0,
+      "needs": "",
+      "detail": "13 processor-s, 0.0 GB"
+    },
+    {
+      "name": "tests/gcc",
+      "state": "PASS",
+      "seconds": 90,
+      "ignored": 0,
+      "needs": "",
+      "detail": "86 processor-s, 0.3 GB"
+    },
+    {
+      "name": "tests/clang",
+      "state": "PASS",
+      "seconds": 93,
+      "ignored": 0,
+      "needs": "",
+      "detail": "73 processor-s, 0.1 GB"
+    },
+    {
+      "name": "tests/listing",
+      "state": "PASS",
+      "seconds": 2,
+      "ignored": 0,
+      "needs": "",
+      "detail": "1 processor-s, 0.0 GB"
+    },
+    {
+      "name": "tests/lto",
+      "state": "PASS",
+      "seconds": 32,
+      "ignored": 0,
+      "needs": "",
+      "detail": "15 processor-s, 0.3 GB"
+    },
+    {
+      "name": "tests/symbol",
+      "state": "PASS",
+      "seconds": 70,
+      "ignored": 0,
+      "needs": "",
+      "detail": "51 processor-s, 0.1 GB"
+    },
+    {
+      "name": "tests/flattened",
+      "state": "PASS",
+      "seconds": 21,
+      "ignored": 0,
+      "needs": "",
+      "detail": "18 processor-s, 0.3 GB"
+    },
+    {
+      "name": "tests/bench",
+      "state": "PASS",
+      "seconds": 11,
+      "ignored": 0,
+      "needs": "",
+      "detail": "10 processor-s, 0.3 GB"
+    },
+    {
+      "name": "generated",
+      "state": "PASS",
+      "seconds": 10,
+      "ignored": 0,
+      "needs": "",
+      "detail": "9 processor-s, 0.1 GB"
+    },
+    {
+      "name": "vectors",
+      "state": "PASS",
+      "seconds": 7,
+      "ignored": 0,
+      "needs": "",
+      "detail": "7 processor-s, 0.0 GB"
+    },
+    {
+      "name": "records",
+      "state": "PASS",
+      "seconds": 1,
+      "ignored": 0,
+      "needs": "",
+      "detail": "1 processor-s, 0.0 GB"
+    },
+    {
+      "name": "recount/cores",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says 14; counting the cores in the tables gives 14"
+    },
+    {
+      "name": "recount/point",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says (50, 92); DERIVE over RFC 9380 in 136 cases gives (50, 92)"
+    },
+    {
+      "name": "recount/abscissa",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "the note says (7, 55); the x-coordinate alone over RFC 9380 in 68 cases gives (7, 55)"
+    }
+  ],
+  "theorems": [],
+  "problem": "",
+  "seconds": 360.2,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

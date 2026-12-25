@@ -1,0 +1,71 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000222/quick",
+  "title": "The notes' security games against VCVio",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000222-security-games-against-vcvio",
+  "trees": {
+    "notes/000222-security-games-against-vcvio": "23224ea311fac8e96daf88920ff3d027a9cac9d9",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000001-threshold-ml-dsa": "d2441f308463fa88985bb6600453af55eaee560b",
+    "notes/000006-faest": "1b4e388582944b0c66713bd8b07390f802e07835",
+    "notes/000007-verified-ml-dsa": "1021e018b1d618c35c8b1b0ad256c8e31cc21654",
+    "notes/000008-threshold-mpc-in-the-head": "37392b489075fbf6d062978f487d53e033f29494",
+    "notes/000010-single-framework": "0d0de93ba59d2a1d0d860acf1a6a527cf15f78d4",
+    "notes/000012-pq-zcash": "47b04a1227dd691778aff73f74f1a9d9f3796f9f"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "stored-records.py",
+    "script_sha256": "sha256:e046503b32c79ddd64dbea6555a27c91f6cbac653eb59b04499ef5e1c9a4019d",
+    "tools": [],
+    "env": {},
+    "processor": [],
+    "memory_mb": 900,
+    "wall_seconds": 1800,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "records",
+      "kind": "static"
+    },
+    {
+      "name": "recount/stored-records",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "check.sh",
+      "count": 1,
+      "exempts": false,
+      "reason": "the output is compared on the next lines"
+    }
+  ],
+  "claims": [
+    {
+      "id": "agreement",
+      "quote": {
+        "file": "notes/000222-security-games-against-vcvio/README.md",
+        "line": 5,
+        "text": "this note proves that these models agree with one another"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The proofs need Mathlib and VCVio. The quick level compares only the stored records with the files."
+    }
+  ],
+  "exemptions": [],
+  "notes": []
+}

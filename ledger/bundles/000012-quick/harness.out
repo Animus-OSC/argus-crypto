@@ -1,0 +1,4 @@
+PASS text 12 (18 processor-s, 0.1 GB)
+PASS tests/figures 251 (303 processor-s, 1.6 GB)
+PASS records 17 (23 processor-s, 0.2 GB)
+PASS

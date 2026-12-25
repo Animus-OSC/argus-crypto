@@ -1,0 +1,184 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000016/quick",
+  "title": "Hashing to P-384 and P-521",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000016-fast-hash-to-group-p384-p521",
+  "trees": {
+    "notes/000016-fast-hash-to-group-p384-p521": "3ff2d3f3112628fd43840516262c98891dbd2989",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000002-fast-p521-p384": "1999c7e5890c1ab0efa8944629a17f9dc82c547d",
+    "notes/000014-standards": "556cf58844f83414d1e6d36243d6db50a4ac5002",
+    "notes/000015-processor-model": "20ddc87b911073ce21ae328cef4453f3ef37fcb0"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "note-000016.py",
+    "script_sha256": "sha256:68ab5515f41b87cdc04b3c515da08415081fd0ba4cd139963e5950c3f69ce54c",
+    "tools": [],
+    "env": {},
+    "processor": [],
+    "memory_mb": 900,
+    "wall_seconds": 7200,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "text",
+      "kind": "static"
+    },
+    {
+      "name": "text/names",
+      "kind": "static"
+    },
+    {
+      "name": "tests/reference",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/gcc",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/clang",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/listing",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/lto",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/symbol",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/flattened",
+      "kind": "unit"
+    },
+    {
+      "name": "tests/bench",
+      "kind": "unit"
+    },
+    {
+      "name": "generated",
+      "kind": "static"
+    },
+    {
+      "name": "vectors",
+      "kind": "integration"
+    },
+    {
+      "name": "records",
+      "kind": "static"
+    },
+    {
+      "name": "recount/cores",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/point",
+      "kind": "custom"
+    },
+    {
+      "name": "recount/abscissa",
+      "kind": "custom"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "prefix": "lean/Challenge.lean",
+      "count": 163,
+      "exempts": false,
+      "reason": "a statement file for the Comparator, which is meant to hold no proof"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "prefix": "lean/Witness/GameValues.lean",
+      "count": 1,
+      "exempts": false,
+      "reason": "a constructor of that name, not Lean's tactic"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "code/c/ct/run.sh",
+      "count": 2,
+      "exempts": false,
+      "reason": "read in review: a later line tests the output or the state, or the command only cleans up, lists or cuts text"
+    }
+  ],
+  "claims": [
+    {
+      "id": "speed",
+      "quote": {
+        "file": "notes/000016-fast-hash-to-group-p384-p521/README.md",
+        "line": 11,
+        "text": "On the same field code and fourteen kinds of core, the fastest form of DERIVE takes 50 to 92% of the time"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "recount:cores",
+        "recount:point",
+        "recount:abscissa",
+        "stage:generated"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "lean",
+      "quote": {
+        "file": "notes/000016-fast-hash-to-group-p384-p521/README.md",
+        "line": 11,
+        "text": "Lean proves the distances, the inverses and indifferentiability, Weil's bound included"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The proofs need Mathlib. The repository holds no stored run of this check.sh."
+    },
+    {
+      "id": "code",
+      "quote": {
+        "file": "notes/000016-fast-hash-to-group-p384-p521/README.md",
+        "line": 11,
+        "text": "[spec.md](writeup/spec.md) specifies both maps."
+      },
+      "headline": false,
+      "support": "check",
+      "evidence": [
+        "stage:tests/gcc",
+        "stage:tests/clang",
+        "stage:vectors"
+      ],
+      "limit": null,
+      "gap": ""
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "stored-measurement",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "bench/results",
+      "detail": "the shares are recomputed from the authors' timings, and nothing was timed here",
+      "count": 1
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,9 @@
+PASS recount/designs 0
+    the note says 35; counting the rows of designs.md gives 35
+PASS recount/parts 0
+    the note says 0; counting designs without a specification, a proof, Rust code or a benchmark page gives 0
+PASS recount/links 0
+    the note says 0; following the links of these rows gives 0
+PASS recount/stored-records 0
+    record.py says: check-full was made from other files
+PASS

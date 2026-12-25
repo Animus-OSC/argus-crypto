@@ -1,0 +1,18 @@
+{
+  "started": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "cancelled": false,
+  "truncated": false,
+  "uncertain": false,
+  "started_at": "2026-12-25T14:10:34.537153067Z",
+  "finished_at": "2026-12-25T14:14:59.066657671Z",
+  "argv": [
+    "/usr/bin/python3",
+    "check.py",
+    "sakoda-sipser-one-way-liveness"
+  ],
+  "oom_kills": 0,
+  "refused_tasks": 0,
+  "refusal": ""
+}

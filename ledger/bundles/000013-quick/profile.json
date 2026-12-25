@@ -1,0 +1,148 @@
+{
+  "version": "argus.crypto-profile/v1",
+  "id": "crypto-notes/000013/quick",
+  "title": "Post-quantum VRFs",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "folder": "notes/000013-pq-vrf",
+  "trees": {
+    "notes/000013-pq-vrf": "434c8e194130fa4ba012d99289dc9ed42915862e",
+    "tools": "27fc464ef3e362620f776f3ebca02f6bddaebf7a",
+    "notes/000001-threshold-ml-dsa": "d2441f308463fa88985bb6600453af55eaee560b",
+    "notes/000006-faest": "1b4e388582944b0c66713bd8b07390f802e07835",
+    "notes/000014-standards": "556cf58844f83414d1e6d36243d6db50a4ac5002"
+  },
+  "runner": {
+    "kind": "check-sh",
+    "level": "quick",
+    "args": [],
+    "project": "",
+    "umbrella": [],
+    "script": "",
+    "script_sha256": "",
+    "tools": [
+      "py-000013",
+      "rust-1.99.1",
+      "crates"
+    ],
+    "env": {},
+    "processor": [],
+    "memory_mb": 5120,
+    "wall_seconds": 3600,
+    "jobs": 1
+  },
+  "stages": [
+    {
+      "name": "text",
+      "kind": "static"
+    },
+    {
+      "name": "generated/short",
+      "kind": "static"
+    },
+    {
+      "name": "tests/table-vrf",
+      "kind": "unit"
+    },
+    {
+      "name": "generated/lists",
+      "kind": "static"
+    },
+    {
+      "name": "records",
+      "kind": "static"
+    }
+  ],
+  "scan_skip": [],
+  "rules": [
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "prefix": "lean/",
+      "count": 11,
+      "exempts": false,
+      "reason": "a constructor or a variable of that name, not Lean's tactic"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "prefix": "designs/",
+      "count": 8,
+      "exempts": true,
+      "reason": "tests that print tables, rewrite a file or take long: tests that their authors switched off by default; this run does not contain them"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "prefix": "",
+      "count": 14,
+      "exempts": false,
+      "reason": "read in review: a later line tests the output or the state, or the command only cleans up, lists or cuts text"
+    }
+  ],
+  "claims": [
+    {
+      "id": "sizes",
+      "quote": {
+        "file": "notes/000013-pq-vrf/README.md",
+        "line": 9,
+        "text": "proofs of 4,962 B from AES or 3,464 B from Ascon"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "stage:generated/short"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "table",
+      "quote": {
+        "file": "notes/000013-pq-vrf/README.md",
+        "line": 10,
+        "text": "at 656 B for 2^20 inputs"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "stage:generated/short",
+        "stage:tests/table-vrf"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "lattice",
+      "quote": {
+        "file": "notes/000013-pq-vrf/README.md",
+        "line": 11,
+        "text": "**a VRF from module-LWE with proofs of 886 bytes,** under a 323 kB public key"
+      },
+      "headline": true,
+      "support": "check",
+      "evidence": [
+        "stage:generated/short"
+      ],
+      "limit": null,
+      "gap": ""
+    },
+    {
+      "id": "lean",
+      "quote": {
+        "file": "notes/000013-pq-vrf/README.md",
+        "line": 15,
+        "text": "The designs' main reductions, which assume ideal hashes and in places ideal ciphers, are [proved in Lean]"
+      },
+      "headline": true,
+      "support": "record",
+      "evidence": [],
+      "limit": null,
+      "gap": "The proofs need Mathlib. The repository holds no stored run of this check.sh."
+    }
+  ],
+  "exemptions": [],
+  "notes": [
+    "tests/table-vrf allocates 4,294,967,301 bytes to test lengths beyond 32 bits. It cannot pass with less memory."
+  ]
+}

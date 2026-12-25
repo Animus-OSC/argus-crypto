@@ -1,0 +1,506 @@
+{
+  "files": 4563,
+  "hits": [
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/ct/tests/processors.rs",
+      "line": 81,
+      "within": "",
+      "text": "#[ignore = \"runs under a report\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/ct/tests/processors.rs",
+      "line": 99,
+      "within": "",
+      "text": "#[ignore = \"runs under a report\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/ct/tests/processors.rs",
+      "line": 165,
+      "within": "",
+      "text": "#[ignore = \"runs under a report\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/ct/tests/processors.rs",
+      "line": 202,
+      "within": "",
+      "text": "#[ignore = \"runs under a report\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/sylvanite/tests/edge.rs",
+      "line": 290,
+      "within": "",
+      "text": "#[ignore = \"each case tries 2^32 nonces\"]"
+    },
+    {
+      "class": "skipped-test",
+      "word": "#[ignore]",
+      "path": "code/sylvanite/tests/flip_in_constant.rs",
+      "line": 167,
+      "within": "",
+      "text": "#[ignore = \"about 24,000 requests\"]"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Clients.lean",
+      "line": 88,
+      "within": "Sylvanite.Claim.ind",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Clients.lean",
+      "line": 100,
+      "within": "Sylvanite.Claim.client",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Code.lean",
+      "line": 127,
+      "within": "Sylvanite.Claim.correct",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Code.lean",
+      "line": 143,
+      "within": "Sylvanite.Claim.ct",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Code.lean",
+      "line": 156,
+      "within": "Sylvanite.Claim.fault",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Hardening.lean",
+      "line": 239,
+      "within": "Sylvanite.Claim.harden",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Hardening.lean",
+      "line": 274,
+      "within": "Sylvanite.Claim.hidden",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Hash.lean",
+      "line": 11,
+      "within": "Sylvanite.Claim.fips",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Keccak.lean",
+      "line": 54,
+      "within": "Sylvanite.Claim.perm",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Live.lean",
+      "line": 75,
+      "within": "Sylvanite.Claim.live",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Qrom.lean",
+      "line": 56,
+      "within": "Sylvanite.Claim.qomu",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Qrom.lean",
+      "line": 85,
+      "within": "Sylvanite.Claim.qprf",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Qrom.lean",
+      "line": 114,
+      "within": "Sylvanite.Claim.qpriv",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Rom.lean",
+      "line": 51,
+      "within": "Sylvanite.Claim.omu",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Rom.lean",
+      "line": 73,
+      "within": "Sylvanite.Claim.prf",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Rom.lean",
+      "line": 100,
+      "within": "Sylvanite.Claim.priv",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Rom.lean",
+      "line": 138,
+      "within": "Sylvanite.Claim.ver",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Simulation.lean",
+      "line": 53,
+      "within": "Sylvanite.Claim.uc",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Time.lean",
+      "line": 41,
+      "within": "Sylvanite.Claim.time",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Tokens.lean",
+      "line": 164,
+      "within": "Sylvanite.Claim.tok",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Tokens.lean",
+      "line": 192,
+      "within": "Sylvanite.Claim.desk",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorry",
+      "path": "lean/Challenge/Traces.lean",
+      "line": 48,
+      "within": "Sylvanite.Claim.traced",
+      "text": "sorry"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Sylvanite/Proof/Defs/Tokens/DeskCoarse.lean",
+      "line": 61,
+      "within": "Sylvanite.Tok.Desk.Clerk.plan",
+      "text": "last := if counts a ∧ drawn = false then min stop (now + 300) else stop"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Sylvanite/Proof/Impl/Ind/ShippedExchange.lean",
+      "line": 689,
+      "within": "Sylvanite.Ind.Shipped.private_holds",
+      "text": "stop _ _ _ _ _ _ := rfl"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Sylvanite/Witness/TokDesk/Box.lean",
+      "line": 129,
+      "within": "Sylvanite.Tok.Desk.Weak.Seat.enter",
+      "text": "last := if raises y.2.2 ∧ s.drawn = false then min stop (now + 300) else stop"
+    },
+    {
+      "class": "placeholder",
+      "word": "stop",
+      "path": "lean/Sylvanite/Witness/TokDesk/TieMove.lean",
+      "line": 47,
+      "within": "Sylvanite.Tok.Desk.Weak.Planned",
+      "text": "s.last = (if raises s.todo ∧ s.drawn = false then min stop (now + 300) else stop) ∧"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "params/verify.sh",
+      "line": 4,
+      "within": "",
+      "text": "python3 check.py | diff -q - check.out \u003e /dev/null || { grep FAIL \u003c(python3 check.py --fast) || true; echo \"check.py fails or check.out is stale\"; exit 1; }"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorryAx",
+      "path": "tools/References.lean",
+      "line": 35,
+      "within": "main",
+      "text": "if c matches .axiomInfo _ || c.getUsedConstantsAsSet.contains ``sorryAx then bad := bad.push s!\"{m}: {c.name} is an axiom or has a hole\""
+    },
+    {
+      "class": "placeholder",
+      "word": "sorryAx",
+      "path": "tools/comparator/Match.lean",
+      "line": 27,
+      "within": "isOpen",
+      "text": "| e =\u003e e.isAppOf ``sorryAx"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "tools/comparator/run.sh",
+      "line": 9,
+      "within": "",
+      "text": "root=$(cd \"$(dirname \"$0\")/../..\" \u0026\u0026 pwd); cd \"$root\"; C=$root/tools/comparator; X=$root/tools/kernels/.lake/build/bin; mode=${1:-full}; shift || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "tools/comparator/run.sh",
+      "line": 18,
+      "within": "",
+      "text": "n=$(grep -c '^import' $W/names || true)"
+    },
+    {
+      "class": "compiler-trust",
+      "word": "implemented_by",
+      "path": "tools/cosim/fast/Aeneas.lean",
+      "line": 244,
+      "within": "Aeneas.Std.take",
+      "text": "@[implemented_by takeImpl] def take (a : _root_.Array α) (i : Usize) : Result (α × (α → _root_.Array α)) := fail panic"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "tools/coverage/decisions-selftest.sh",
+      "line": 8,
+      "within": "",
+      "text": "tools/coverage/decisions.py \u003e good 2\u003e\u00261 || true"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "tools/coverage/selftest.sh",
+      "line": 11,
+      "within": "",
+      "text": "tools/coverage/run.py --check \u003e good 2\u003e\u00261 || true"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "tools/ct/src/cases/api.rs",
+      "line": 35,
+      "within": "",
+      "text": "unimplemented!()"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "tools/ct/src/cases/api.rs",
+      "line": 38,
+      "within": "",
+      "text": "unimplemented!()"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "tools/ct/src/cases/tokens.rs",
+      "line": 44,
+      "within": "",
+      "text": "fn generate_coins(_: u8) -\u003e usize { todo!() }"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "tools/ct/src/cases/tokens.rs",
+      "line": 45,
+      "within": "",
+      "text": "fn generate(_: u8, _: \u0026[u8]) -\u003e Out\u003c((), Vec\u003cu8\u003e)\u003e { todo!() }"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "tools/ct/src/cases/tokens.rs",
+      "line": 46,
+      "within": "",
+      "text": "fn load(_: u8, _: \u0026[u8]) -\u003e Out\u003c()\u003e { todo!() }"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "tools/ct/src/cases/tokens.rs",
+      "line": 47,
+      "within": "",
+      "text": "fn secret_ref(_: \u0026()) -\u003e Vec\u003cu8\u003e { todo!() }"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "tools/ct/src/cases/tokens.rs",
+      "line": 48,
+      "within": "",
+      "text": "fn secret_bytes(_: \u0026()) -\u003e Vec\u003cu8\u003e { todo!() }"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "tools/ct/src/cases/tokens.rs",
+      "line": 49,
+      "within": "",
+      "text": "fn evaluation_key(_: \u0026()) -\u003e Vec\u003cu8\u003e { todo!() }"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "tools/ct/src/cases/tokens.rs",
+      "line": 50,
+      "within": "",
+      "text": "fn blind_evaluate(_: \u0026(), _: \u0026[u8], _: \u0026[u8]) -\u003e Out\u003cVec\u003cu8\u003e\u003e { todo!() }"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "tools/ct/src/cases/tokens.rs",
+      "line": 51,
+      "within": "",
+      "text": "fn evaluator(_: u8, _: \u0026[u8]) -\u003e Out\u003c()\u003e { todo!() }"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "tools/ct/src/cases/tokens.rs",
+      "line": 52,
+      "within": "",
+      "text": "fn eval_ref(_: \u0026()) -\u003e Vec\u003cu8\u003e { todo!() }"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "tools/ct/src/cases/tokens.rs",
+      "line": 53,
+      "within": "",
+      "text": "fn evaluate(_: \u0026(), _: \u0026[u8], _: \u0026[u8]) -\u003e Out\u003c[u8; DIGEST_BYTES]\u003e { todo!() }"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "tools/ct/src/cases/tokens.rs",
+      "line": 54,
+      "within": "",
+      "text": "fn verify(_: \u0026(), _: \u0026[u8], _: \u0026[u8], _: \u0026[u8]) -\u003e bool { todo!() }"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "tools/gate.sh",
+      "line": 59,
+      "within": "",
+      "text": "all() { modules; (cd lean; ls Challenge/*.lean Challenge.lean Solution.lean 2\u003e /dev/null || true) | sed 's/\\.lean$//; s|/|.|g'; }"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "tools/gate.sh",
+      "line": 133,
+      "within": "",
+      "text": "changes() { { git diff -- . ':!results' 2\u003e /dev/null || true; } | sha256sum; }; before=$(changes)"
+    },
+    {
+      "class": "placeholder",
+      "word": "todo!",
+      "path": "tools/models/slices.rs",
+      "line": 162,
+      "within": "",
+      "text": "pub fn panics(a: u8) -\u003e u8 { match a { 0 =\u003e panic!(), 1 =\u003e panic!(\"x\"), 2 =\u003e unreachable!(), 3 =\u003e todo!(), _ =\u003e a } }"
+    },
+    {
+      "class": "placeholder",
+      "word": "sorryAx",
+      "path": "tools/mutate-spec/Elab.lean",
+      "line": 16,
+      "within": "graph",
+      "text": "let ours (n : Name) := n == ``sorryAx || match env.getModuleIdxFor? n with"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "tools/selftest/evidence.sh",
+      "line": 17,
+      "within": "",
+      "text": "passes() { python3 params/check.py \u003e params/check.out || true; [[ $(params/verify.sh || true) != *\"check.py fails\"* ]]; }"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "tools/selftest/evidence.sh",
+      "line": 17,
+      "within": "",
+      "text": "passes() { python3 params/check.py \u003e params/check.out || true; [[ $(params/verify.sh || true) != *\"check.py fails\"* ]]; }"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "tools/selftest/record.sh",
+      "line": 9,
+      "within": "",
+      "text": "failed() { : \u003e $w/parts; PATH=$w/bin:$PATH SYLV_TC=$w ONLY=${1:-'^(generated/files|audit|build|lock|kernels)'} ./check.sh full ${2:-} | awk '1; /^(PASS|FAIL) / …"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "tools/selftest/run.sh",
+      "line": 359,
+      "within": "",
+      "text": "(cd \"$w\"/ref || exit; python3 gen_vectors.py --check 2\u003e\u00261 || true) | grep -q 'AssertionError: primitives.json' || refuse \"selftest: accepted: other tags in ref\"…"
+    },
+    {
+      "class": "masked-failure",
+      "word": "|| true",
+      "path": "writeup/build.sh",
+      "line": 10,
+      "within": "",
+      "text": "grep -aE 'Overfull .hbox .[0-9]{2,}' build/main.log || true"
+    }
+  ],
+  "opaque": {
+    "partial": 208,
+    "unsafe": 21
+  },
+  "problem": ""
+}

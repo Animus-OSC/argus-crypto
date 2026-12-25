@@ -1,0 +1,71 @@
+{
+  "version": "argus.crypto-assessment/v1",
+  "profile": "crypto-notes/000007/xsave-header",
+  "title": "Why the register test of note 000007 fails on Zen 5",
+  "run_id": "crypto-notes-000007-xsave-header-20261224T213649Z",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "verdict": "VERIFIED_WITH_EXEMPTIONS",
+  "reasons": [
+    "every headline claim was checked here, with the listed exemptions"
+  ],
+  "claims": [
+    {
+      "id": "cleared",
+      "headline": true,
+      "status": "CHECKED",
+      "detail": "stage:xsave/no-register-differs, stage:xsave/control-is-caught"
+    }
+  ],
+  "exemptions": [
+    {
+      "kind": "changed-test",
+      "origin": "catalog",
+      "disclosed": true,
+      "where": "code/tests/shell/state.c",
+      "detail": "the test was changed: it leaves out the 64-byte header of the XSAVE image, which holds no register; the test as written can fail on this processor",
+      "count": 1
+    },
+    {
+      "kind": "single-run",
+      "origin": "environment",
+      "disclosed": true,
+      "where": "all checks",
+      "detail": "they ran once here, so that this result does not show that they pass every time",
+      "count": 1
+    }
+  ],
+  "unexplained": [],
+  "missing": [],
+  "audit": "PASS",
+  "checks": [
+    {
+      "name": "xsave/only-in-use-bitmap",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "as written the test failed in 12 of 18 runs; all 27 differing words are word 64, XSTATE_BV; bits that changed: 80"
+    },
+    {
+      "name": "xsave/no-register-differs",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "without the header no register and no stack word differs in 18 runs"
+    },
+    {
+      "name": "xsave/control-is-caught",
+      "state": "PASS",
+      "seconds": 0,
+      "ignored": 0,
+      "needs": "",
+      "detail": "a shell that clears nothing is caught in all 6 builds, also without the header"
+    }
+  ],
+  "theorems": [],
+  "problem": "",
+  "seconds": 36.7,
+  "processor": "AMD EPYC 9J45 128-Core Processor",
+  "limitations": "This result covers the listed checks at one commit on one machine. The digests and the signature show who vouches for these files, not that the run took place. No audit of the research, of its design or of its claims beyond the list is implied."
+}

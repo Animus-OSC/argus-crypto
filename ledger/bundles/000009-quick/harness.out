@@ -1,0 +1,7 @@
+PASS text 1 (0 processor-s, 0.0 GB)
+PASS tests/programs 6 (3 processor-s, 0.0 GB)
+PASS tests/protocols 0 (0 processor-s, 0.0 GB)
+PASS tests/search 10 (6 processor-s, 0.0 GB)
+PASS tests/replay 275 (269 processor-s, 0.1 GB)
+PASS records 0 (0 processor-s, 0.0 GB)
+PASS

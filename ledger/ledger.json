@@ -1,0 +1,3480 @@
+{
+  "version": "argus.crypto-ledger/v1",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "signer": "sha256:4b18ffcc51e3a10034715138f53ef184d2ba233d14031cf38fb48fad638dd771",
+  "tool": "argus-verify/0.1.0",
+  "entries": [
+    {
+      "profile": "crypto-notes/000001/quick",
+      "title": "Threshold ML-DSA",
+      "folder": "notes/000001-threshold-ml-dsa",
+      "bundle": "bundles/000001-quick",
+      "run_id": "crypto-notes-000001-quick-20261225T124235Z",
+      "seal_sha256": "sha256:010a77247f7c2e21f7ec0c3f4ce7e9d1b645cbf31d79e2c7be03ef029afe2cf7",
+      "sealed_at": "2026-12-25T13:09:34Z",
+      "verdict": "INCOMPLETE",
+      "audit": "PASS",
+      "seconds": 1550.9,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "claim proofs was not checked here: Of the 35 designs, this run tests the code of one, Rime. The other crates and all Lean proofs are in the stored full record: 229,979 processor-seconds and 88.9 GB. It was made from other files than these."
+      ],
+      "claims": [
+        {
+          "id": "designs",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "recount:designs, recount:parts, recount:links",
+          "quote": {
+            "file": "notes/000001-threshold-ml-dsa/README.md",
+            "line": 5,
+            "text": "35 fully worked-out designs"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "proofs",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "Of the 35 designs, this run tests the code of one, Rime. The other crates and all Lean proofs are in the stored full record: 229,979 processor-seconds and 88.9 GB. It was made from other files than these.",
+          "quote": {
+            "file": "notes/000001-threshold-ml-dsa/README.md",
+            "line": 5,
+            "text": "with specifications, proofs, Rust implementations and benchmarks"
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "open-case",
+          "headline": false,
+          "status": "CHECKED",
+          "detail": "stage:text",
+          "quote": {
+            "file": "notes/000001-threshold-ml-dsa/README.md",
+            "line": 23,
+            "text": "Whether the last row is reachable with a few kilobytes and milliseconds is unresolved"
+          },
+          "limit": null,
+          "support": "check"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "skipped-test",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "code/",
+          "detail": "#[ignore]: slow or generating tests: tests that their authors switched off by default; this run does not contain them",
+          "count": 268
+        },
+        {
+          "kind": "stale-record",
+          "origin": "catalog",
+          "disclosed": false,
+          "where": "results/check-full.txt",
+          "detail": "the harness's own record.py finds that this stored run was made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+          "count": 1
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "text",
+          "state": "PASS",
+          "seconds": 64,
+          "ignored": 0,
+          "needs": "",
+          "detail": "69 processor-s, 0.2 GB"
+        },
+        {
+          "name": "tests/rime",
+          "state": "PASS",
+          "seconds": 961,
+          "ignored": 0,
+          "needs": "",
+          "detail": "1517 processor-s, 0.7 GB"
+        },
+        {
+          "name": "vectors/rime",
+          "state": "PASS",
+          "seconds": 275,
+          "ignored": 0,
+          "needs": "",
+          "detail": "529 processor-s, 0.3 GB"
+        },
+        {
+          "name": "generated/lists",
+          "state": "PASS",
+          "seconds": 30,
+          "ignored": 0,
+          "needs": "",
+          "detail": "24 processor-s, 0.3 GB"
+        },
+        {
+          "name": "records",
+          "state": "PASS",
+          "seconds": 178,
+          "ignored": 0,
+          "needs": "",
+          "detail": "285 processor-s, 0.7 GB"
+        },
+        {
+          "name": "recount/designs",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 35; counting the rows of designs.md gives 35"
+        },
+        {
+          "name": "recount/parts",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 0; counting designs without a specification, a proof, Rust code or a benchmark page gives 0"
+        },
+        {
+          "name": "recount/links",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 0; following the links of these rows gives 0"
+        },
+        {
+          "name": "recount/stored-records",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "record.py says: check-full was made from other files"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [
+        "The stored full record passed with 10 tests ignored."
+      ],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000001/quick"
+    },
+    {
+      "profile": "crypto-notes/000002/quick",
+      "title": "Fast P-384 and P-521",
+      "folder": "notes/000002-fast-p521-p384",
+      "bundle": "bundles/000002-quick",
+      "run_id": "crypto-notes-000002-quick-20261224T203632Z",
+      "seal_sha256": "sha256:f25ce30f202bbfa7598e606f67090c8584bd160fb69ddcc6ab1617a880974bee",
+      "sealed_at": "2026-12-24T20:52:49Z",
+      "verdict": "INCOMPLETE",
+      "audit": "PASS",
+      "seconds": 955.3,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "claim doubling was not checked here: Its proof needs Mathlib. The repository holds no stored run of this check.sh.",
+        "claim lean was not checked here: proofs/THEOREMS.md lists 94,010 modules without sorry, 5 of 37,548 headline theorems trusting the compiler. Nothing of it was rebuilt here, and no stored run of this check.sh exists."
+      ],
+      "claims": [
+        {
+          "id": "doubling",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "Its proof needs Mathlib. The repository holds no stored run of this check.sh.",
+          "quote": {
+            "file": "notes/000002-fast-p521-p384/README.md",
+            "line": 7,
+            "text": "a doubling formula with cost 4M + 3S for arbitrary curve coefficients"
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "catalogue",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "recount:formulas, recount:statements, stage:formulas: python3 tools/gen_all.py --check",
+          "quote": {
+            "file": "notes/000002-fast-p521-p384/README.md",
+            "line": 24,
+            "text": "all except five of them over Mathlib's group law"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "aws-lc",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "recount:aws-lc",
+          "quote": {
+            "file": "notes/000002-fast-p521-p384/README.md",
+            "line": 14,
+            "text": "ECDH in the C implementation is 3.4 to 5.3 times as fast as in AWS-LC"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "verified-garbage",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "recount:verified-garbage",
+          "quote": {
+            "file": "notes/000002-fast-p521-p384/README.md",
+            "line": 14,
+            "text": "are 1.3 to 3.7 times as fast as in Verified Garbage"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "lean",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "proofs/THEOREMS.md lists 94,010 modules without sorry, 5 of 37,548 headline theorems trusting the compiler. Nothing of it was rebuilt here, and no stored run of this check.sh exists.",
+          "quote": {
+            "file": "notes/000002-fast-p521-p384/README.md",
+            "line": 16,
+            "text": "The formulas and the assembly have Lean proofs."
+          },
+          "limit": null,
+          "support": "record"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "compiler-trust",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "proofs/NistP/",
+          "detail": "native_decide: checks evaluated by compiled code, which proofs/README.md discloses with the tag compiler",
+          "count": 38
+        },
+        {
+          "kind": "placeholder",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "code/small/rust/",
+          "detail": "assume: bounds the inputs of a Kani harness, as its text says",
+          "count": 1
+        },
+        {
+          "kind": "skipped-test",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "code/small/rust/",
+          "detail": "#[ignore]: tests that need 4 GB of addresses or a long time; make check-rust runs them",
+          "count": 5
+        },
+        {
+          "kind": "skipped-test",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "",
+          "detail": "t.Skip: tests that need a feature of the processor or the build; check.sh reports such steps as skipped",
+          "count": 48
+        },
+        {
+          "kind": "masked-failure",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "writeup/keep.sh",
+          "detail": "|| true: shows how varying figures differ from the stored ones without failing",
+          "count": 1
+        },
+        {
+          "kind": "stored-measurement",
+          "origin": "catalog",
+          "disclosed": true,
+          "where": "bench/results",
+          "detail": "the speedups are recomputed from the authors' timings, and nothing was timed here",
+          "count": 1
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "map: python3 check.py",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": ""
+        },
+        {
+          "name": "map: python3 links.py",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": ""
+        },
+        {
+          "name": "bench: python3 appendix_tables.py",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": ""
+        },
+        {
+          "name": "formulas: python3 tools/gen_all.py --check",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": ""
+        },
+        {
+          "name": "proofs: python3 tools-schedule/regen.py --check",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": ""
+        },
+        {
+          "name": "code/small: make check",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": ""
+        },
+        {
+          "name": "recount/formulas",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says (659, True); counting the files and comparing them with the catalogue gives (659, True)"
+        },
+        {
+          "name": "recount/statements",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says (659, 5); counting the theorems and those without a point gives (659, 5)"
+        },
+        {
+          "name": "recount/aws-lc",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 3.4 to 5.3; 10 stored ratios of ECDH on five cores gives 3.4 to 5.3"
+        },
+        {
+          "name": "recount/verified-garbage",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says (12, '1.3 to 3.7'); 96 stored ratios of four operations gives (12, '1.3 to 3.7')"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000002/quick"
+    },
+    {
+      "profile": "crypto-notes/000003/quick",
+      "title": "Fast ML-KEM and ML-DSA",
+      "folder": "notes/000003-fast-mlkem-mldsa",
+      "bundle": "bundles/000003-quick",
+      "run_id": "crypto-notes-000003-quick-20261224T215117Z",
+      "seal_sha256": "sha256:a50e175547b8719ec2738c70fbb500b134cd6573b7caa28631a298ceb107b6f2",
+      "sealed_at": "2026-12-24T22:01:43Z",
+      "verdict": "INCOMPLETE",
+      "audit": "PASS",
+      "seconds": 604.5,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "claim lean was not checked here: The proofs took 24.4 GB in the stored full record, more than this host has. Here the C and Rust code only passed its tests."
+      ],
+      "claims": [
+        {
+          "id": "speedup",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "recount:cores, recount:libraries, recount:encoded",
+          "quote": {
+            "file": "notes/000003-fast-mlkem-mldsa/README.md",
+            "line": 13,
+            "text": "the median speedup over the fastest of 25 other libraries is around 1.5"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "precomputed",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "recount:precomputed-mlkem, recount:precomputed-mldsa",
+          "quote": {
+            "file": "notes/000003-fast-mlkem-mldsa/README.md",
+            "line": 13,
+            "text": "It reaches 2.4 for ML-KEM and 2.3 for ML-DSA with precomputed keys"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "lean",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The proofs took 24.4 GB in the stored full record, more than this host has. Here the C and Rust code only passed its tests.",
+          "quote": {
+            "file": "notes/000003-fast-mlkem-mldsa/README.md",
+            "line": 15,
+            "text": "They show that the library computes the functions of FIPS 202, 203 and 204, stays within its buffers, and leaks only listed values"
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "slower",
+          "headline": false,
+          "status": "CHECKED",
+          "detail": "recount:slower",
+          "quote": {
+            "file": "notes/000003-fast-mlkem-mldsa/README.md",
+            "line": 133,
+            "text": "in eight of the 600 combinations of state, operation, parameter set, core and form of key"
+          },
+          "limit": null,
+          "support": "check"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "stored-measurement",
+          "origin": "catalog",
+          "disclosed": true,
+          "where": "bench/results",
+          "detail": "the speedups are recomputed from the authors' timings, and nothing was timed here",
+          "count": 1
+        },
+        {
+          "kind": "stale-record",
+          "origin": "catalog",
+          "disclosed": false,
+          "where": "results/check-full.txt",
+          "detail": "the harness's own record.py finds that this stored run was made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+          "count": 1
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "text",
+          "state": "PASS",
+          "seconds": 2,
+          "ignored": 0,
+          "needs": "",
+          "detail": "1 processor-s, 0.1 GB"
+        },
+        {
+          "name": "generated/code",
+          "state": "PASS",
+          "seconds": 280,
+          "ignored": 0,
+          "needs": "",
+          "detail": "277 processor-s, 0.5 GB"
+        },
+        {
+          "name": "tests/c",
+          "state": "PASS",
+          "seconds": 304,
+          "ignored": 0,
+          "needs": "",
+          "detail": "279 processor-s, 0.1 GB"
+        },
+        {
+          "name": "tests/rust",
+          "state": "PASS",
+          "seconds": 13,
+          "ignored": 0,
+          "needs": "",
+          "detail": "11 processor-s, 0.3 GB"
+        },
+        {
+          "name": "records",
+          "state": "PASS",
+          "seconds": 2,
+          "ignored": 0,
+          "needs": "",
+          "detail": "2 processor-s, 0.1 GB"
+        },
+        {
+          "name": "recount/cores",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 10; counting the cores in the table gives 10"
+        },
+        {
+          "name": "recount/libraries",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 25; counting the libraries in the table gives 25"
+        },
+        {
+          "name": "recount/encoded",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 1.5; the median over 180 rows with encoded keys gives 1.5"
+        },
+        {
+          "name": "recount/precomputed-mlkem",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 2.4; the median over 60 rows with precomputed keys gives 2.4"
+        },
+        {
+          "name": "recount/precomputed-mldsa",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 2.3; the median over 60 rows with precomputed keys gives 2.3"
+        },
+        {
+          "name": "recount/slower",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says (8, 600); counting the rows of the two cold states in which another library is faster gives (8, 600)"
+        },
+        {
+          "name": "recount/stored-records",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "record.py says: check-full was made from other files"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000003/quick"
+    },
+    {
+      "profile": "crypto-notes/000004/quick",
+      "title": "Fast FrodoKEM",
+      "folder": "notes/000004-fast-frodokem",
+      "bundle": "bundles/000004-quick",
+      "run_id": "crypto-notes-000004-quick-20261224T214112Z",
+      "seal_sha256": "sha256:9588c4120b250bde98c3fc3ddbc0fa3272baa9b9629857dac0f57faeefbe64c0",
+      "sealed_at": "2026-12-24T21:42:49Z",
+      "verdict": "INCOMPLETE",
+      "audit": "PASS",
+      "seconds": 71,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "claim machine-code was not checked here: The proofs need Mathlib. They passed in the stored runs of the levels one and full, which were made from other files than these.",
+        "claim rust-proofs was not checked here: Verus, Aeneas and Mathlib are needed. Both passed in the stored full run, which was made from other files than these."
+      ],
+      "claims": [
+        {
+          "id": "time",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "recount:encapsulation, recount:liboqs, stage:generated/tables",
+          "quote": {
+            "file": "notes/000004-fast-frodokem/README.md",
+            "line": 12,
+            "text": "completes in 108 µs on a Zen 5 server core"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "answers",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "stage:tests",
+          "quote": {
+            "file": "notes/000004-fast-frodokem/README.md",
+            "line": 14,
+            "text": "It supports all twelve parameter sets of version 03"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "machine-code",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The proofs need Mathlib. They passed in the stored runs of the levels one and full, which were made from other files than these.",
+          "quote": {
+            "file": "notes/000004-fast-frodokem/README.md",
+            "line": 14,
+            "text": "The machine code of the routines is proved correct in Lean, on a model of both processors."
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "rust-proofs",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "Verus, Aeneas and Mathlib are needed. Both passed in the stored full run, which was made from other files than these.",
+          "quote": {
+            "file": "notes/000004-fast-frodokem/README.md",
+            "line": 14,
+            "text": "both assuming contracts for the routines, which Lean proves of the assembly"
+          },
+          "limit": null,
+          "support": "record"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "axiom",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "code/src/",
+          "detail": "external_body: contracts that Verus assumes of the assembly routines and of a few calls; the README says so",
+          "count": 35
+        },
+        {
+          "kind": "placeholder",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "code/src/",
+          "detail": "assume: assumptions of Kani harnesses, which bound a search and support no proof",
+          "count": 2
+        },
+        {
+          "kind": "skipped-test",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "code/",
+          "detail": "#[ignore]: 18 tests run in a child process of another test, and three need a special processor or a long time",
+          "count": 21
+        },
+        {
+          "kind": "stored-measurement",
+          "origin": "catalog",
+          "disclosed": true,
+          "where": "bench/raw/zen5.txt",
+          "detail": "the time is recomputed from the authors' records, and nothing was timed here",
+          "count": 1
+        },
+        {
+          "kind": "stale-record",
+          "origin": "catalog",
+          "disclosed": false,
+          "where": "results/check-full.txt, results/check-one.txt, results/check-quick.txt",
+          "detail": "the harness's own record.py finds that these stored runs were made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+          "count": 3
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "text",
+          "state": "PASS",
+          "seconds": 1,
+          "ignored": 0,
+          "needs": "",
+          "detail": "1 processor-s, 0.1 GB"
+        },
+        {
+          "name": "tests",
+          "state": "PASS",
+          "seconds": 37,
+          "ignored": 0,
+          "needs": "",
+          "detail": "24 processor-s, 0.4 GB"
+        },
+        {
+          "name": "generated/assembly",
+          "state": "PASS",
+          "seconds": 7,
+          "ignored": 0,
+          "needs": "",
+          "detail": "4 processor-s, 0.0 GB"
+        },
+        {
+          "name": "generated/schedules",
+          "state": "PASS",
+          "seconds": 3,
+          "ignored": 0,
+          "needs": "",
+          "detail": "2 processor-s, 0.0 GB"
+        },
+        {
+          "name": "generated/tables",
+          "state": "PASS",
+          "seconds": 2,
+          "ignored": 0,
+          "needs": "",
+          "detail": "1 processor-s, 0.0 GB"
+        },
+        {
+          "name": "taint/loaded-words",
+          "state": "PASS",
+          "seconds": 3,
+          "ignored": 0,
+          "needs": "",
+          "detail": "2 processor-s, 0.0 GB"
+        },
+        {
+          "name": "taint/shift-counts",
+          "state": "PASS",
+          "seconds": 1,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "records",
+          "state": "PASS",
+          "seconds": 2,
+          "ignored": 0,
+          "needs": "",
+          "detail": "1 processor-s, 0.0 GB"
+        },
+        {
+          "name": "records/proof-mutants",
+          "state": "PASS",
+          "seconds": 12,
+          "ignored": 0,
+          "needs": "",
+          "detail": "8 processor-s, 0.0 GB"
+        },
+        {
+          "name": "recount/encapsulation",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 108; the least stored time on Zen 5 in microseconds, 108.111, rounded, which gives 108"
+        },
+        {
+          "name": "recount/liboqs",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 445; the least stored time of liboqs, 445.303, rounded, which gives 445"
+        },
+        {
+          "name": "recount/stored-records",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "record.py says: check-full was made from other files; check-one was made from other files; check-quick was made from other files"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [
+        "The stored full record passed with 18 tests ignored."
+      ],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000004/quick"
+    },
+    {
+      "profile": "crypto-notes/000005/quick",
+      "title": "Sylvanite, a post-quantum VOPRF",
+      "folder": "notes/000005-pq-voprf",
+      "bundle": "bundles/000005-quick",
+      "run_id": "crypto-notes-000005-quick-20261224T220143Z",
+      "seal_sha256": "sha256:1b6534fae288ce75e5026df4d0008a886f733f2dc41f58ec931171be5554819f",
+      "sealed_at": "2026-12-24T22:21:23Z",
+      "verdict": "INCOMPLETE",
+      "audit": "PASS",
+      "seconds": 1158.5,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "claim lean was not checked here: The proofs need Mathlib, Charon and Aeneas. They passed in the stored runs of the levels one and full, which were made from other files than these."
+      ],
+      "claims": [
+        {
+          "id": "sizes",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "stage:generated/tables, stage:tests/rust",
+          "quote": {
+            "file": "notes/000005-pq-voprf/README.md",
+            "line": 5,
+            "text": "The verifiable variant has a 415 kB public key"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "soundness-error",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "stage:generated/params",
+          "quote": {
+            "file": "notes/000005-pq-voprf/README.md",
+            "line": 7,
+            "text": "with probability $2^{-39}$ on each attempt"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "lean",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The proofs need Mathlib, Charon and Aeneas. They passed in the stored runs of the levels one and full, which were made from other files than these.",
+          "quote": {
+            "file": "notes/000005-pq-voprf/README.md",
+            "line": 5,
+            "text": "Lean proofs that establish concrete security bounds for the source code"
+          },
+          "limit": null,
+          "support": "record"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "skipped-test",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "code/ct/",
+          "detail": "#[ignore]: tests that another program starts under a report",
+          "count": 4
+        },
+        {
+          "kind": "skipped-test",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "code/sylvanite/",
+          "detail": "#[ignore]: tests of 2^32 nonces or 24,000 requests: tests that their authors switched off by default; this run does not contain them",
+          "count": 2
+        },
+        {
+          "kind": "stale-record",
+          "origin": "catalog",
+          "disclosed": false,
+          "where": "results/check-full.txt, results/check-one.txt",
+          "detail": "the harness's own record.py finds that these stored runs were made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+          "count": 2
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "text",
+          "state": "PASS",
+          "seconds": 2,
+          "ignored": 0,
+          "needs": "",
+          "detail": "2 processor-s, 0.0 GB"
+        },
+        {
+          "name": "generated/files",
+          "state": "PASS",
+          "seconds": 8,
+          "ignored": 0,
+          "needs": "",
+          "detail": "7 processor-s, 0.0 GB"
+        },
+        {
+          "name": "generated/params",
+          "state": "PASS",
+          "seconds": 23,
+          "ignored": 0,
+          "needs": "",
+          "detail": "20 processor-s, 0.1 GB"
+        },
+        {
+          "name": "tests/rust",
+          "state": "PASS",
+          "seconds": 994,
+          "ignored": 0,
+          "needs": "",
+          "detail": "1034 processor-s, 0.5 GB"
+        },
+        {
+          "name": "tests/cases",
+          "state": "PASS",
+          "seconds": 14,
+          "ignored": 0,
+          "needs": "",
+          "detail": "25 processor-s, 0.3 GB"
+        },
+        {
+          "name": "tests/reference",
+          "state": "PASS",
+          "seconds": 80,
+          "ignored": 0,
+          "needs": "",
+          "detail": "152 processor-s, 0.6 GB"
+        },
+        {
+          "name": "generated/tables",
+          "state": "PASS",
+          "seconds": 24,
+          "ignored": 0,
+          "needs": "",
+          "detail": "24 processor-s, 0.1 GB"
+        },
+        {
+          "name": "records",
+          "state": "PASS",
+          "seconds": 11,
+          "ignored": 0,
+          "needs": "",
+          "detail": "13 processor-s, 0.1 GB"
+        },
+        {
+          "name": "recount/stored-records",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "record.py says: check-full was made from other files; check-one was made from other files"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [
+        "The stored full record passed with 1 test ignored."
+      ],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000005/quick"
+    },
+    {
+      "profile": "crypto-notes/000006/quick",
+      "title": "FAEST′ and threshold signing",
+      "folder": "notes/000006-faest",
+      "bundle": "bundles/000006-quick",
+      "run_id": "crypto-notes-000006-quick-20261224T213943Z",
+      "seal_sha256": "sha256:450297e67c4dae2b35da63ae1f9b5725036de4772449c79409bd5c79fe1e1779",
+      "sealed_at": "2026-12-24T21:42:28Z",
+      "verdict": "INCOMPLETE",
+      "audit": "PASS",
+      "seconds": 147.3,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "claim network-times was not checked here: A measurement on the authors' machine with an emulated network. No level of check.sh repeats it.",
+        "claim signing-time was not checked here: A measurement on the authors' machine. No level of check.sh repeats it.",
+        "claim lean was not checked here: The proofs need Mathlib. They passed in the stored full run, which was made from other files than these."
+      ],
+      "claims": [
+        {
+          "id": "network-times",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "A measurement on the authors' machine with an emulated network. No level of check.sh repeats it.",
+          "quote": {
+            "file": "notes/000006-faest/README.md",
+            "line": 9,
+            "text": "this takes 0.1 s, against 3.9 to 5.2 s for the unmodified FAEST signer run in MPC"
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "signing-time",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "A measurement on the authors' machine. No level of check.sh repeats it.",
+          "quote": {
+            "file": "notes/000006-faest/README.md",
+            "line": 7,
+            "text": "Its signing time in our code differs from FAEST's by less than 2%"
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "lean",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The proofs need Mathlib. They passed in the stored full run, which was made from other files than these.",
+          "quote": {
+            "file": "notes/000006-faest/README.md",
+            "line": 13,
+            "text": "Lean proves versions of the main theorems of the first two papers"
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "bounds",
+          "headline": false,
+          "status": "CHECKED",
+          "detail": "stage:tests/bounds",
+          "quote": {
+            "file": "notes/000006-faest/README.md",
+            "line": 10,
+            "text": "gives a security proof for FAEST v3"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "counts",
+          "headline": false,
+          "status": "CHECKED",
+          "detail": "stage:text/counts",
+          "quote": {
+            "file": "notes/000006-faest/README.md",
+            "line": 13,
+            "text": "Names such as `EufCma` below are those of Lean statements"
+          },
+          "limit": null,
+          "support": "check"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "stale-record",
+          "origin": "catalog",
+          "disclosed": false,
+          "where": "results/check-full.txt",
+          "detail": "the harness's own record.py finds that this stored run was made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+          "count": 1
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "text",
+          "state": "PASS",
+          "seconds": 1,
+          "ignored": 0,
+          "needs": "",
+          "detail": "1 processor-s, 0.0 GB"
+        },
+        {
+          "name": "text/counts",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "text/leaks",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "tests/bounds",
+          "state": "PASS",
+          "seconds": 37,
+          "ignored": 0,
+          "needs": "",
+          "detail": "33 processor-s, 0.0 GB"
+        },
+        {
+          "name": "tests/prototypes",
+          "state": "PASS",
+          "seconds": 102,
+          "ignored": 0,
+          "needs": "",
+          "detail": "75 processor-s, 0.3 GB"
+        },
+        {
+          "name": "generated",
+          "state": "PASS",
+          "seconds": 2,
+          "ignored": 0,
+          "needs": "",
+          "detail": "1 processor-s, 0.0 GB"
+        },
+        {
+          "name": "generated/sums",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "records",
+          "state": "PASS",
+          "seconds": 3,
+          "ignored": 0,
+          "needs": "",
+          "detail": "2 processor-s, 0.1 GB"
+        },
+        {
+          "name": "recount/stored-records",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "record.py says: check-full was made from other files"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [
+        "The stored full record passed with 5 tests ignored."
+      ],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000006/quick"
+    },
+    {
+      "profile": "crypto-notes/000007/quick",
+      "title": "ML-DSA with proofs about the binaries",
+      "folder": "notes/000007-verified-ml-dsa",
+      "bundle": "bundles/000007-quick",
+      "run_id": "crypto-notes-000007-quick-20261224T214249Z",
+      "seal_sha256": "sha256:cdca33d0c98a904d7e35c4d55f0c2eef64e53050caf7e1cc8add598a9fe64c42",
+      "sealed_at": "2026-12-24T21:45:15Z",
+      "verdict": "FAILED",
+      "audit": "FAIL",
+      "seconds": 116.6,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "check tests/code failed",
+        "claim lean was not checked here: The proofs need Mathlib. They passed in the stored runs of the levels one and full, which were made from other files than these."
+      ],
+      "claims": [
+        {
+          "id": "lean",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The proofs need Mathlib. They passed in the stored runs of the levels one and full, which were made from other files than these.",
+          "quote": {
+            "file": "notes/000007-verified-ml-dsa/README.md",
+            "line": 5,
+            "text": "give a security proof in Lean that is stated for the bytes of the x86-64 and AArch64 binaries"
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "vectors",
+          "headline": false,
+          "status": "CHECKED",
+          "detail": "stage:vectors/code",
+          "quote": {
+            "file": "notes/000007-verified-ml-dsa/README.md",
+            "line": 5,
+            "text": "ML-DSA-44, -65 and -87 (FIPS 204)"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "time",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "stage:generated/tables",
+          "quote": {
+            "file": "notes/000007-verified-ml-dsa/README.md",
+            "line": 16,
+            "text": "Signing with ML-DSA-65 takes about 0.5 ms"
+          },
+          "limit": null,
+          "support": "check"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "stored-measurement",
+          "origin": "catalog",
+          "disclosed": true,
+          "where": "bench/tables.txt",
+          "detail": "the time comes from the authors' records, and nothing was timed here",
+          "count": 1
+        },
+        {
+          "kind": "stale-record",
+          "origin": "catalog",
+          "disclosed": false,
+          "where": "results/check-full.txt, results/check-one.txt",
+          "detail": "the harness's own record.py finds that these stored runs were made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+          "count": 2
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "text",
+          "state": "PASS",
+          "seconds": 1,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "generated/terms",
+          "state": "PASS",
+          "seconds": 21,
+          "ignored": 0,
+          "needs": "",
+          "detail": "13 processor-s, 0.0 GB"
+        },
+        {
+          "name": "generated/sizes",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "tests/code",
+          "state": "FAIL",
+          "seconds": 59,
+          "ignored": 0,
+          "needs": "",
+          "detail": "34 processor-s, 0.0 GB"
+        },
+        {
+          "name": "vectors/code",
+          "state": "PASS",
+          "seconds": 7,
+          "ignored": 0,
+          "needs": "",
+          "detail": "4 processor-s, 0.0 GB"
+        },
+        {
+          "name": "generated/tables",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "generated/timing",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "records",
+          "state": "PASS",
+          "seconds": 25,
+          "ignored": 0,
+          "needs": "",
+          "detail": "16 processor-s, 0.1 GB"
+        },
+        {
+          "name": "recount/stored-records",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "record.py says: check-full was made from other files; check-one was made from other files"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [
+        "On processors that report an in-use state for the upper vector registers, tests/code can fail although no register or stack word differs. The profile crypto-notes/000007/xsave-header shows which word it is."
+      ],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000007/quick"
+    },
+    {
+      "profile": "crypto-notes/000007/xsave-header",
+      "title": "Why the register test of note 000007 fails on Zen 5",
+      "folder": "notes/000007-verified-ml-dsa",
+      "bundle": "bundles/000007-xsave-header",
+      "run_id": "crypto-notes-000007-xsave-header-20261224T213649Z",
+      "seal_sha256": "sha256:8929cae6bcb38cd6762c98d10f9015f936bea58713fe3e416d2b9e4c9c2363a8",
+      "sealed_at": "2026-12-24T21:37:44Z",
+      "verdict": "VERIFIED_WITH_EXEMPTIONS",
+      "audit": "PASS",
+      "seconds": 36.7,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "every headline claim was checked here, with the listed exemptions"
+      ],
+      "claims": [
+        {
+          "id": "cleared",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "stage:xsave/no-register-differs, stage:xsave/control-is-caught",
+          "quote": {
+            "file": "notes/000007-verified-ml-dsa/README.md",
+            "line": 12,
+            "text": "the clearing of the workspace, the stack and the registers that a call may leave changed"
+          },
+          "limit": null,
+          "support": "check"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "changed-test",
+          "origin": "catalog",
+          "disclosed": true,
+          "where": "code/tests/shell/state.c",
+          "detail": "the test was changed: it leaves out the 64-byte header of the XSAVE image, which holds no register; the test as written can fail on this processor",
+          "count": 1
+        },
+        {
+          "kind": "single-run",
+          "origin": "environment",
+          "disclosed": true,
+          "where": "all checks",
+          "detail": "they ran once here, so that this result does not show that they pass every time",
+          "count": 1
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "xsave/only-in-use-bitmap",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "as written the test failed in 12 of 18 runs; all 27 differing words are word 64, XSTATE_BV; bits that changed: 80"
+        },
+        {
+          "name": "xsave/no-register-differs",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "without the header no register and no stack word differs in 18 runs"
+        },
+        {
+          "name": "xsave/control-is-caught",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "a shell that clears nothing is caught in all 6 builds, also without the header"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [
+        "This is our own diagnostic, not a level of the note's check.sh. Its verdict concerns the test of the registers and the stack alone, on the processor that environment.json names."
+      ],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000007/xsave-header"
+    },
+    {
+      "profile": "crypto-notes/000008/quick",
+      "title": "Threshold MQOM and SDitH",
+      "folder": "notes/000008-threshold-mpc-in-the-head",
+      "bundle": "bundles/000008-quick",
+      "run_id": "crypto-notes-000008-quick-20261224T213744Z",
+      "seal_sha256": "sha256:44afde08a258c5a84d7087ef34b247a81d354d3121c8df53409c159725fd7c7a",
+      "sealed_at": "2026-12-24T21:39:43Z",
+      "verdict": "INCOMPLETE",
+      "audit": "PASS",
+      "seconds": 103.2,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "claim verifier was not checked here: The tests of the Rust code belong to the full level, which also needs the reference code.",
+        "claim lean was not checked here: The proofs need Mathlib. They passed in the stored full run, which was made from other files than these."
+      ],
+      "claims": [
+        {
+          "id": "cost",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "stage:generated/tables",
+          "quote": {
+            "file": "notes/000008-threshold-mpc-in-the-head/README.md",
+            "line": 9,
+            "text": "a presignature costs 137 message delays and 10.5 MB of traffic per party"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "verifier",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The tests of the Rust code belong to the full level, which also needs the reference code.",
+          "quote": {
+            "file": "notes/000008-threshold-mpc-in-the-head/README.md",
+            "line": 9,
+            "text": "a Rust implementation of threshold MQOM whose signatures the reference verifier accepts"
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "lean",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The proofs need Mathlib. They passed in the stored full run, which was made from other files than these.",
+          "quote": {
+            "file": "notes/000008-threshold-mpc-in-the-head/README.md",
+            "line": 10,
+            "text": "Lean proofs, in a model with an ideal MPC, of the theorem"
+          },
+          "limit": null,
+          "support": "record"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "skipped-test",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "rust/crates/",
+          "detail": "#[ignore]: slow tests: tests that their authors switched off by default; this run does not contain them",
+          "count": 3
+        },
+        {
+          "kind": "stale-record",
+          "origin": "catalog",
+          "disclosed": false,
+          "where": "results/check-full.txt",
+          "detail": "the harness's own record.py finds that this stored run was made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+          "count": 1
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "text",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "generated/tables",
+          "state": "PASS",
+          "seconds": 24,
+          "ignored": 0,
+          "needs": "",
+          "detail": "15 processor-s, 0.1 GB"
+        },
+        {
+          "name": "generated/sums",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "vectors/python",
+          "state": "PASS",
+          "seconds": 64,
+          "ignored": 0,
+          "needs": "",
+          "detail": "70 processor-s, 0.2 GB"
+        },
+        {
+          "name": "tests/python",
+          "state": "PASS",
+          "seconds": 13,
+          "ignored": 0,
+          "needs": "",
+          "detail": "12 processor-s, 0.1 GB"
+        },
+        {
+          "name": "records",
+          "state": "PASS",
+          "seconds": 1,
+          "ignored": 0,
+          "needs": "",
+          "detail": "1 processor-s, 0.1 GB"
+        },
+        {
+          "name": "recount/stored-records",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "record.py says: check-full was made from other files"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [
+        "The stored full record passed with 7 tests ignored."
+      ],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000008/quick"
+    },
+    {
+      "profile": "crypto-notes/000009/quick",
+      "title": "Password-protected secret sharing from hashes",
+      "folder": "notes/000009-hash-based-ppss",
+      "bundle": "bundles/000009-quick",
+      "run_id": "crypto-notes-000009-quick-20261224T214557Z",
+      "seal_sha256": "sha256:1e4377fd889fd07399913438d3aeb8d507a757f43c64d994687b8b8c63a6d6d6",
+      "sealed_at": "2026-12-24T21:51:17Z",
+      "verdict": "INCOMPLETE",
+      "audit": "PASS",
+      "seconds": 292.6,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "claim lean was not checked here: The proofs need Mathlib and about 6 GB. The stored full record reports them as passed."
+      ],
+      "claims": [
+        {
+          "id": "bytes",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "stage:tests/programs",
+          "quote": {
+            "file": "notes/000009-hash-based-ppss/README.md",
+            "line": 9,
+            "text": "its messages total 102 bytes per server"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "lean",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The proofs need Mathlib and about 6 GB. The stored full record reports them as passed.",
+          "quote": {
+            "file": "notes/000009-hash-based-ppss/README.md",
+            "line": 11,
+            "text": "also have [proofs in Lean](#proofs-in-lean-and-tests)"
+          },
+          "limit": null,
+          "support": "record"
+        }
+      ],
+      "exemptions": [],
+      "missing": [],
+      "checks": [
+        {
+          "name": "text",
+          "state": "PASS",
+          "seconds": 1,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "tests/programs",
+          "state": "PASS",
+          "seconds": 6,
+          "ignored": 0,
+          "needs": "",
+          "detail": "3 processor-s, 0.0 GB"
+        },
+        {
+          "name": "tests/protocols",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "tests/search",
+          "state": "PASS",
+          "seconds": 10,
+          "ignored": 0,
+          "needs": "",
+          "detail": "6 processor-s, 0.0 GB"
+        },
+        {
+          "name": "tests/replay",
+          "state": "PASS",
+          "seconds": 275,
+          "ignored": 0,
+          "needs": "",
+          "detail": "269 processor-s, 0.1 GB"
+        },
+        {
+          "name": "records",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "recount/stored-records",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "record.py says: check-full holds"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [
+        "The quick level replays the attacks on the protocol models and compares every printed figure with code/*.out."
+      ],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000009/quick"
+    },
+    {
+      "profile": "crypto-notes/000010/quick",
+      "title": "One security argument for many threshold protocols",
+      "folder": "notes/000010-single-framework",
+      "bundle": "bundles/000010-quick",
+      "run_id": "crypto-notes-000010-quick-20261224T213302Z",
+      "seal_sha256": "sha256:ce03c8dbc7d9a64b3c521a542eead228a002f7221a59351f67b66076447c5032",
+      "sealed_at": "2026-12-24T21:33:24Z",
+      "verdict": "INCOMPLETE",
+      "audit": "PASS",
+      "seconds": 2.6,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "claim lean was not checked here: The build took 5,384 processor-seconds and 8.2 GB in the stored full record, more than this host has."
+      ],
+      "claims": [
+        {
+          "id": "lean",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The build took 5,384 processor-seconds and 8.2 GB in the stored full record, more than this host has.",
+          "quote": {
+            "file": "notes/000010-single-framework/README.md",
+            "line": 12,
+            "text": "The theorems have Lean 4 proofs that import only the Lean distribution"
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "names",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "stage:tests/names",
+          "quote": {
+            "file": "notes/000010-single-framework/README.md",
+            "line": 12,
+            "text": "the numbers of theorems and sections below refer to it"
+          },
+          "limit": null,
+          "support": "check"
+        }
+      ],
+      "exemptions": [],
+      "missing": [],
+      "checks": [
+        {
+          "name": "text",
+          "state": "PASS",
+          "seconds": 1,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "tests/figures",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "tests/names",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "1 processor-s, 0.0 GB"
+        },
+        {
+          "name": "tests/recursion",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "generated",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "records",
+          "state": "PASS",
+          "seconds": 1,
+          "ignored": 0,
+          "needs": "",
+          "detail": "1 processor-s, 0.0 GB"
+        },
+        {
+          "name": "recount/stored-records",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "record.py says: check-full holds"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [
+        "The note says itself that shares, masks, pads and tags are ideal or come from a trusted dealer."
+      ],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000010/quick"
+    },
+    {
+      "profile": "crypto-notes/000011/quick",
+      "title": "Backup keys for Bitcoin",
+      "folder": "notes/000011-bitcoin-upgrade",
+      "bundle": "bundles/000011-quick",
+      "run_id": "crypto-notes-000011-quick-20261224T214228Z",
+      "seal_sha256": "sha256:60b5f83770a1ce6fee96fbad836abf6cf2b4b661e494533edd082ad397978090",
+      "sealed_at": "2026-12-24T21:45:57Z",
+      "verdict": "INCOMPLETE",
+      "audit": "PASS",
+      "seconds": 177.8,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "claim lean was not checked here: The proofs need Mathlib. They passed in the stored runs of the levels one and full, which were made from other files than these."
+      ],
+      "claims": [
+        {
+          "id": "size",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "recount:stateless, recount:stateful",
+          "quote": {
+            "file": "notes/000011-bitcoin-upgrade/README.md",
+            "line": 15,
+            "text": "A SHRINCS signature takes 5,777 bytes if the signer is *stateless*."
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "vectors",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "recount:vectors, stage:vectors/short",
+          "quote": {
+            "file": "notes/000011-bitcoin-upgrade/README.md",
+            "line": 63,
+            "text": "[156 test vectors](scripts/vectors/README.md) for SHRINCS 0.2.0 verifiers"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "lean",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The proofs need Mathlib. They passed in the stored runs of the levels one and full, which were made from other files than these.",
+          "quote": {
+            "file": "notes/000011-bitcoin-upgrade/README.md",
+            "line": 73,
+            "text": "are also [proved in Lean](lean/README.md)"
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "faest-reference",
+          "headline": false,
+          "status": "NOT_CHECKED",
+          "detail": "check.sh compares with the reference code only if FAEST_REF or SHRINCS_BIP names a copy, and otherwise leaves the stage out without a SKIP line. Neither this run nor the stored full record contains it. REQUIREMENTS.md names both variables.",
+          "quote": {
+            "file": "notes/000011-bitcoin-upgrade/README.md",
+            "line": 67,
+            "text": "those of the reference code, version 3.0.3, on FAEST's four sets at that level"
+          },
+          "limit": null,
+          "support": "record"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "silent-omission",
+          "origin": "catalog",
+          "disclosed": true,
+          "where": "check.sh:62",
+          "detail": "two stages, tests/shrincs-reference and tests/faest-reference, are left out without a SKIP line if their variables are unset; REQUIREMENTS.md names them",
+          "count": 2
+        },
+        {
+          "kind": "stale-record",
+          "origin": "catalog",
+          "disclosed": false,
+          "where": "results/check-full.txt, results/check-one.txt, results/check-quick.txt",
+          "detail": "the harness's own record.py finds that these stored runs were made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+          "count": 3
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "text",
+          "state": "PASS",
+          "seconds": 1,
+          "ignored": 0,
+          "needs": "",
+          "detail": "1 processor-s, 0.0 GB"
+        },
+        {
+          "name": "tests/short",
+          "state": "PASS",
+          "seconds": 158,
+          "ignored": 0,
+          "needs": "",
+          "detail": "108 processor-s, 0.3 GB"
+        },
+        {
+          "name": "generated/sighashes",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "generated/signatures",
+          "state": "PASS",
+          "seconds": 4,
+          "ignored": 0,
+          "needs": "",
+          "detail": "4 processor-s, 0.0 GB"
+        },
+        {
+          "name": "vectors/short",
+          "state": "PASS",
+          "seconds": 13,
+          "ignored": 0,
+          "needs": "",
+          "detail": "12 processor-s, 0.0 GB"
+        },
+        {
+          "name": "records",
+          "state": "PASS",
+          "seconds": 1,
+          "ignored": 0,
+          "needs": "",
+          "detail": "1 processor-s, 0.0 GB"
+        },
+        {
+          "name": "recount/vectors",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says (156, 10); counting the vectors in both files gives (156, 10)"
+        },
+        {
+          "name": "recount/stateless",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 5777; the longest of 66 valid signatures, in bytes, gives 5777"
+        },
+        {
+          "name": "recount/stateful",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says a tenth; the shortest valid signature, 548 bytes, gives a tenth"
+        },
+        {
+          "name": "recount/stored-records",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "record.py says: check-full was made from other files; check-one was made from other files; check-quick was made from other files"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000011/quick"
+    },
+    {
+      "profile": "crypto-notes/000012/quick",
+      "title": "Post-quantum parts for a protocol like Tachyon",
+      "folder": "notes/000012-pq-zcash",
+      "bundle": "bundles/000012-quick",
+      "run_id": "crypto-notes-000012-quick-20261225T130939Z",
+      "seal_sha256": "sha256:6721bd40bc6e606171f4fe2a90b65116fbba94823b9e47fc8227bf77c83321ab",
+      "sealed_at": "2026-12-25T13:15:09Z",
+      "verdict": "INCOMPLETE",
+      "audit": "PASS",
+      "seconds": 295.1,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "claim ledgers was not checked here: The prototypes run in the full level only. They passed in the stored full run, which was made from other files than these.",
+        "claim multipliers was not checked here: The proof needs Mathlib. It passed in the stored full run, which was made from other files than these."
+      ],
+      "claims": [
+        {
+          "id": "figures",
+          "headline": false,
+          "status": "CHECKED",
+          "detail": "stage:text",
+          "quote": {
+            "file": "notes/000012-pq-zcash/README.md",
+            "line": 9,
+            "text": "This note is not a proposal for Zcash."
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "lattice-key",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "stage:tests/figures",
+          "quote": {
+            "file": "notes/000012-pq-zcash/README.md",
+            "line": 21,
+            "text": "and its signature take 2.9 kB, or 3.4 kB with challenges too long"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "ledgers",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The prototypes run in the full level only. They passed in the stored full run, which was made from other files than these.",
+          "quote": {
+            "file": "notes/000012-pq-zcash/README.md",
+            "line": 9,
+            "text": "then assemble the parts into twelve experimental ledgers"
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "multipliers",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The proof needs Mathlib. It passed in the stored full run, which was made from other files than these.",
+          "quote": {
+            "file": "notes/000012-pq-zcash/README.md",
+            "line": 49,
+            "text": "The main theorem, on which our 81 kB proof relies, is proved in Lean."
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "circuits",
+          "headline": false,
+          "status": "NOT_CHECKED",
+          "detail": "For the most part these programs run as compiled code, which the README says in the next sentence.",
+          "quote": {
+            "file": "notes/000012-pq-zcash/README.md",
+            "line": 98,
+            "text": "Most theorems about a circuit assume that it is correct or that a checking program accepts it."
+          },
+          "limit": null,
+          "support": "record"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "compiler-trust",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "lean/systems/recursive-machine-checks/",
+          "detail": "implemented_by: a checking program that runs as compiled code; SOUNDNESS.md lists such checks",
+          "count": 1
+        },
+        {
+          "kind": "placeholder",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "code/",
+          "detail": "todo!: unreachable variants of prototypes",
+          "count": 2
+        },
+        {
+          "kind": "skipped-test",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "code/",
+          "detail": "#[ignore]: programs that print or count, marked as tests",
+          "count": 3
+        },
+        {
+          "kind": "stale-record",
+          "origin": "catalog",
+          "disclosed": false,
+          "where": "results/check-full.txt, results/check-timing.txt",
+          "detail": "the harness's own record.py finds that these stored runs were made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+          "count": 2
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "text",
+          "state": "PASS",
+          "seconds": 12,
+          "ignored": 0,
+          "needs": "",
+          "detail": "18 processor-s, 0.1 GB"
+        },
+        {
+          "name": "tests/figures",
+          "state": "PASS",
+          "seconds": 251,
+          "ignored": 0,
+          "needs": "",
+          "detail": "303 processor-s, 1.6 GB"
+        },
+        {
+          "name": "records",
+          "state": "PASS",
+          "seconds": 17,
+          "ignored": 0,
+          "needs": "",
+          "detail": "23 processor-s, 0.2 GB"
+        },
+        {
+          "name": "recount/stored-records",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "record.py says: check-full was made from other files; check-timing was made from other files"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [
+        "The authors' stored record of the timing level ends with INCOMPLETE: two stages needed AVX-512."
+      ],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000012/quick"
+    },
+    {
+      "profile": "crypto-notes/000013/quick",
+      "title": "Post-quantum VRFs",
+      "folder": "notes/000013-pq-vrf",
+      "bundle": "bundles/000013-quick",
+      "run_id": "crypto-notes-000013-quick-20261224T202554Z",
+      "seal_sha256": "sha256:2ce0fe6af17be73bbc535699ba1d8102480e05f2ebf221b63649d54579aabfd4",
+      "sealed_at": "2026-12-24T20:26:32Z",
+      "verdict": "ENVIRONMENT_MISSING",
+      "audit": "BLOCKED",
+      "seconds": 0,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": false,
+      "reasons": [
+        "claim sizes was not checked here: no passing run of generated/short",
+        "claim table was not checked here: no passing run of generated/short, tests/table-vrf",
+        "claim lattice was not checked here: no passing run of generated/short",
+        "claim lean was not checked here: The proofs need Mathlib. The repository holds no stored run of this check.sh.",
+        "check text was planned and not reported",
+        "check generated/short was planned and not reported",
+        "check tests/table-vrf was planned and not reported",
+        "check generated/lists was planned and not reported",
+        "check records was planned and not reported",
+        "the audit finalizer reports BLOCKED",
+        "missing: memory (the run needs 5120 MB and may use 1100 MB)"
+      ],
+      "claims": [
+        {
+          "id": "sizes",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "no passing run of generated/short",
+          "quote": {
+            "file": "notes/000013-pq-vrf/README.md",
+            "line": 9,
+            "text": "proofs of 4,962 B from AES or 3,464 B from Ascon"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "table",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "no passing run of generated/short, tests/table-vrf",
+          "quote": {
+            "file": "notes/000013-pq-vrf/README.md",
+            "line": 10,
+            "text": "at 656 B for 2^20 inputs"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "lattice",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "no passing run of generated/short",
+          "quote": {
+            "file": "notes/000013-pq-vrf/README.md",
+            "line": 11,
+            "text": "**a VRF from module-LWE with proofs of 886 bytes,** under a 323 kB public key"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "lean",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The proofs need Mathlib. The repository holds no stored run of this check.sh.",
+          "quote": {
+            "file": "notes/000013-pq-vrf/README.md",
+            "line": 15,
+            "text": "The designs' main reductions, which assume ideal hashes and in places ideal ciphers, are [proved in Lean]"
+          },
+          "limit": null,
+          "support": "record"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "skipped-test",
+          "origin": "scan",
+          "disclosed": true,
+          "where": "designs/",
+          "detail": "#[ignore]: tests that print tables, rewrite a file or take long: tests that their authors switched off by default; this run does not contain them",
+          "count": 8
+        }
+      ],
+      "missing": [
+        {
+          "what": "memory",
+          "detail": "the run needs 5120 MB and may use 1100 MB"
+        }
+      ],
+      "checks": [],
+      "theorems": 0,
+      "problem": "harness: it was not started: missing: memory",
+      "notes": [
+        "tests/table-vrf allocates 4,294,967,301 bytes to test lengths beyond 32 bits. It cannot pass with less memory."
+      ],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000013/quick"
+    },
+    {
+      "profile": "crypto-notes/000014/quick-fips202-205",
+      "title": "NIST and IETF standards in Lean: FIPS 202 to 205",
+      "folder": "notes/000014-standards",
+      "bundle": "bundles/000014-quick-fips202-205",
+      "run_id": "crypto-notes-000014-quick-fips202-205-20261225T133604Z",
+      "seal_sha256": "sha256:5a1f628fe1d0548b94ac7486d2793c6ef711d5b78b50cdddc24b992bb078665a",
+      "sealed_at": "2026-12-25T13:41:42Z",
+      "verdict": "INCOMPLETE",
+      "audit": "PASS",
+      "seconds": 319.7,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "claim facts was not checked here: The theorems need Mathlib. They passed in the stored full run, which was made from other files than these.",
+        "claim comparisons was not checked here: The comparisons need Mathlib and the other projects. They passed in the stored full run, which was made from other files than these."
+      ],
+      "claims": [
+        {
+          "id": "documents",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "recount:documents, recount:clause-tables",
+          "quote": {
+            "file": "notes/000014-standards/README.md",
+            "line": 9,
+            "text": "It covers 88 documents: 31 publications of NIST, 55 RFCs"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "clauses",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "stage:tests/clauses-Fips202, stage:tests/clauses-Fips203, stage:tests/clauses-Fips204, stage:tests/clauses-Fips205",
+          "quote": {
+            "file": "notes/000014-standards/README.md",
+            "line": 15,
+            "text": "in which every numbered clause gets a row saying where the Lean departs from the words"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "facts",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The theorems need Mathlib. They passed in the stored full run, which was made from other files than these.",
+          "quote": {
+            "file": "notes/000014-standards/README.md",
+            "line": 16,
+            "text": "**Proofs of facts that the documents assert or rely on**"
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "comparisons",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The comparisons need Mathlib and the other projects. They passed in the stored full run, which was made from other files than these.",
+          "quote": {
+            "file": "notes/000014-standards/README.md",
+            "line": 18,
+            "text": "**Proofs of equality with Lean specifications from other projects**"
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "vectors",
+          "headline": false,
+          "status": "CHECKED",
+          "detail": "stage:vectors/Fips202, stage:vectors/Fips203, stage:vectors/Fips204, stage:vectors/Fips205",
+          "quote": {
+            "file": "notes/000014-standards/README.md",
+            "line": 20,
+            "text": "together with published test vectors and comparisons with outside implementations"
+          },
+          "limit": null,
+          "support": "check"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "part-of-the-documents",
+          "origin": "catalog",
+          "disclosed": true,
+          "where": "check.sh quick",
+          "detail": "clauses and vectors were checked for 4 of the 88 documents, FIPS 202 to 205",
+          "count": 84
+        },
+        {
+          "kind": "stale-record",
+          "origin": "catalog",
+          "disclosed": false,
+          "where": "results/check-full.txt",
+          "detail": "the harness's own record.py finds that this stored run was made from other files than the published ones; the stage records passes all the same, since it judges a run of check.sh only if check.sh names it (tools/check/README.md)",
+          "count": 1
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "tests/needs",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "audit/words",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "build/definitions",
+          "state": "PASS",
+          "seconds": 119,
+          "ignored": 0,
+          "needs": "",
+          "detail": "152 processor-s, 1.6 GB"
+        },
+        {
+          "name": "audit/declarations",
+          "state": "PASS",
+          "seconds": 20,
+          "ignored": 0,
+          "needs": "",
+          "detail": "5 processor-s, 1.3 GB"
+        },
+        {
+          "name": "tests/clauses-Fips202",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "vectors/Fips202",
+          "state": "PASS",
+          "seconds": 37,
+          "ignored": 0,
+          "needs": "",
+          "detail": "36 processor-s, 0.6 GB"
+        },
+        {
+          "name": "tests/clauses-Fips203",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "vectors/Fips203",
+          "state": "PASS",
+          "seconds": 23,
+          "ignored": 0,
+          "needs": "",
+          "detail": "23 processor-s, 0.6 GB"
+        },
+        {
+          "name": "tests/clauses-Fips204",
+          "state": "PASS",
+          "seconds": 1,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "vectors/Fips204",
+          "state": "PASS",
+          "seconds": 76,
+          "ignored": 0,
+          "needs": "",
+          "detail": "77 processor-s, 0.7 GB"
+        },
+        {
+          "name": "tests/clauses-Fips205",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "vectors/Fips205",
+          "state": "PASS",
+          "seconds": 43,
+          "ignored": 0,
+          "needs": "",
+          "detail": "44 processor-s, 0.6 GB"
+        },
+        {
+          "name": "recount/documents",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says (88, 31, 55, 2); counting the table of documents gives (88, 31, 55, 2)"
+        },
+        {
+          "name": "recount/clause-tables",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 88; counting documents with definitions and a clause table gives 88"
+        },
+        {
+          "name": "recount/sentences",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says (13629, 6049, 5208, 1971, 401); adding up results/sentences.tsv gives (13629, 6049, 5208, 1971, 401)"
+        },
+        {
+          "name": "recount/stored-records",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "record.py says: check-full was made from other files"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [
+        "The note says that no proof can show that a definition means what its clause means. SOUNDNESS.md counts 401 sentences whose condition the definitions miss, and estimates 80 to 170 further gaps. With documents named, check.sh leaves out its stages text and generated."
+      ],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000014/quick-fips202-205"
+    },
+    {
+      "profile": "crypto-notes/000015/quick",
+      "title": "A model of x86-64 and AArch64 for proofs",
+      "folder": "notes/000015-processor-model",
+      "bundle": "bundles/000015-quick",
+      "run_id": "crypto-notes-000015-quick-20261225T143628Z",
+      "seal_sha256": "sha256:8384ecea61d575b83dab57c33dff38b53dd737fae44574491f54addc14dc8243",
+      "sealed_at": "2026-12-25T14:44:36Z",
+      "verdict": "INCOMPLETE",
+      "audit": "PASS",
+      "seconds": 472.5,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "claim sail was not checked here: The proofs against Sail's models take hours and a 64-core machine. results/sail-report-*.txt hold the authors' reports, and the repository holds no stored run of this check.sh."
+      ],
+      "claims": [
+        {
+          "id": "processors",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "recount:processors, recount:differences, recount:x86-forms, recount:arm-forms, recount:arm-lists, stage:tests/forms",
+          "quote": {
+            "file": "notes/000015-processor-model/README.md",
+            "line": 16,
+            "text": "About 41,800 x86-64 and 5,650 AArch64 instruction forms were compared"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "mutants",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "recount:mutants",
+          "quote": {
+            "file": "notes/000015-processor-model/README.md",
+            "line": 16,
+            "text": "The tests catch each of 360 wrong definitions"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "sail",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The proofs against Sail's models take hours and a 64-core machine. results/sail-report-*.txt hold the authors' reports, and the repository holds no stored run of this check.sh.",
+          "quote": {
+            "file": "notes/000015-processor-model/README.md",
+            "line": 15,
+            "text": "Our decoders read 417 patterns of x86-64 encodings and 322 of AArch64."
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "time",
+          "headline": true,
+          "status": "BEYOND_CHECKS",
+          "detail": "An assumption about processors, which no proof can remove.",
+          "quote": {
+            "file": "notes/000015-processor-model/README.md",
+            "line": 18,
+            "text": "Time depends only on the addresses of instructions, on their accesses to memory and on the words that the rules name."
+          },
+          "limit": {
+            "file": "notes/000015-processor-model/README.md",
+            "line": 18,
+            "text": "**Assumed.** Time depends only on"
+          },
+          "support": "unformalized"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "repeated-forms",
+          "origin": "catalog",
+          "disclosed": false,
+          "where": "test/run.sh",
+          "detail": "of the 5,662 AArch64 lines that were run, 4,826 are different, and the README calls one line of assembly a form; the others are in more than one list, many of them to run again at the vector length of SVE; this run counted 585 of the 836 repeats in the note's lists, and the others come from its generator; Deicyde/crypto-notes-audit found this first",
+          "count": 836
+        },
+        {
+          "kind": "unformalized-claim",
+          "origin": "catalog",
+          "disclosed": true,
+          "where": "notes/000015-processor-model/README.md:18",
+          "detail": "time: An assumption about processors, which no proof can remove.",
+          "count": 1
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "text",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "tests/forms",
+          "state": "PASS",
+          "seconds": 472,
+          "ignored": 0,
+          "needs": "",
+          "detail": "588 processor-s, 2.0 GB"
+        },
+        {
+          "name": "records",
+          "state": "PASS",
+          "seconds": 1,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "recount/processors",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says (8, 4); counting the records gives (8, 4)"
+        },
+        {
+          "name": "recount/differences",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 0; adding up the compared forms that differ gives 0"
+        },
+        {
+          "name": "recount/x86-forms",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 41800; the greatest number of forms with a meaning on one processor, 41759, rounded, which gives 41800"
+        },
+        {
+          "name": "recount/arm-forms",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 5650; the greatest number of forms with a meaning on one processor, 5653, rounded, which gives 5650"
+        },
+        {
+          "name": "recount/arm-lists",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says (1975, 796, 32); counting its lists, where 585 of 4276 lines repeat another one, gives (1975, 796, 32)"
+        },
+        {
+          "name": "recount/mutants",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says (360, 360); counting the wrong definitions and those that a test caught gives (360, 360)"
+        },
+        {
+          "name": "recount/arm-patterns",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 322; the stored report of the proof against Sail gives 322"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [
+        "For each declaration that it tests, the build starts a thread that sleeps for five seconds (lean/Isa/Kernelize.lean:141). More than 4,000 of them were alive at once here. Where the number of processes is limited, as it often is in containers, the stage tests/forms ends with “error: build failed” and gives no reason."
+      ],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000015/quick"
+    },
+    {
+      "profile": "crypto-notes/000016/quick",
+      "title": "Hashing to P-384 and P-521",
+      "folder": "notes/000016-fast-hash-to-group-p384-p521",
+      "bundle": "bundles/000016-quick",
+      "run_id": "crypto-notes-000016-quick-20261224T212138Z",
+      "seal_sha256": "sha256:9f368570751000f562f1467e556dde3830402edb2aaf4b455921cf354554a7bf",
+      "sealed_at": "2026-12-24T21:27:59Z",
+      "verdict": "INCOMPLETE",
+      "audit": "PASS",
+      "seconds": 360.2,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "claim lean was not checked here: The proofs need Mathlib. The repository holds no stored run of this check.sh."
+      ],
+      "claims": [
+        {
+          "id": "speed",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "recount:cores, recount:point, recount:abscissa, stage:generated",
+          "quote": {
+            "file": "notes/000016-fast-hash-to-group-p384-p521/README.md",
+            "line": 11,
+            "text": "On the same field code and fourteen kinds of core, the fastest form of DERIVE takes 50 to 92% of the time"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "lean",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The proofs need Mathlib. The repository holds no stored run of this check.sh.",
+          "quote": {
+            "file": "notes/000016-fast-hash-to-group-p384-p521/README.md",
+            "line": 11,
+            "text": "Lean proves the distances, the inverses and indifferentiability, Weil's bound included"
+          },
+          "limit": null,
+          "support": "record"
+        },
+        {
+          "id": "code",
+          "headline": false,
+          "status": "CHECKED",
+          "detail": "stage:tests/gcc, stage:tests/clang, stage:vectors",
+          "quote": {
+            "file": "notes/000016-fast-hash-to-group-p384-p521/README.md",
+            "line": 11,
+            "text": "[spec.md](writeup/spec.md) specifies both maps."
+          },
+          "limit": null,
+          "support": "check"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "stored-measurement",
+          "origin": "catalog",
+          "disclosed": true,
+          "where": "bench/results",
+          "detail": "the shares are recomputed from the authors' timings, and nothing was timed here",
+          "count": 1
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "text",
+          "state": "PASS",
+          "seconds": 1,
+          "ignored": 0,
+          "needs": "",
+          "detail": "0 processor-s, 0.0 GB"
+        },
+        {
+          "name": "text/names",
+          "state": "PASS",
+          "seconds": 8,
+          "ignored": 0,
+          "needs": "",
+          "detail": "8 processor-s, 0.1 GB"
+        },
+        {
+          "name": "tests/reference",
+          "state": "PASS",
+          "seconds": 14,
+          "ignored": 0,
+          "needs": "",
+          "detail": "13 processor-s, 0.0 GB"
+        },
+        {
+          "name": "tests/gcc",
+          "state": "PASS",
+          "seconds": 90,
+          "ignored": 0,
+          "needs": "",
+          "detail": "86 processor-s, 0.3 GB"
+        },
+        {
+          "name": "tests/clang",
+          "state": "PASS",
+          "seconds": 93,
+          "ignored": 0,
+          "needs": "",
+          "detail": "73 processor-s, 0.1 GB"
+        },
+        {
+          "name": "tests/listing",
+          "state": "PASS",
+          "seconds": 2,
+          "ignored": 0,
+          "needs": "",
+          "detail": "1 processor-s, 0.0 GB"
+        },
+        {
+          "name": "tests/lto",
+          "state": "PASS",
+          "seconds": 32,
+          "ignored": 0,
+          "needs": "",
+          "detail": "15 processor-s, 0.3 GB"
+        },
+        {
+          "name": "tests/symbol",
+          "state": "PASS",
+          "seconds": 70,
+          "ignored": 0,
+          "needs": "",
+          "detail": "51 processor-s, 0.1 GB"
+        },
+        {
+          "name": "tests/flattened",
+          "state": "PASS",
+          "seconds": 21,
+          "ignored": 0,
+          "needs": "",
+          "detail": "18 processor-s, 0.3 GB"
+        },
+        {
+          "name": "tests/bench",
+          "state": "PASS",
+          "seconds": 11,
+          "ignored": 0,
+          "needs": "",
+          "detail": "10 processor-s, 0.3 GB"
+        },
+        {
+          "name": "generated",
+          "state": "PASS",
+          "seconds": 10,
+          "ignored": 0,
+          "needs": "",
+          "detail": "9 processor-s, 0.1 GB"
+        },
+        {
+          "name": "vectors",
+          "state": "PASS",
+          "seconds": 7,
+          "ignored": 0,
+          "needs": "",
+          "detail": "7 processor-s, 0.0 GB"
+        },
+        {
+          "name": "records",
+          "state": "PASS",
+          "seconds": 1,
+          "ignored": 0,
+          "needs": "",
+          "detail": "1 processor-s, 0.0 GB"
+        },
+        {
+          "name": "recount/cores",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says 14; counting the cores in the tables gives 14"
+        },
+        {
+          "name": "recount/point",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says (50, 92); DERIVE over RFC 9380 in 136 cases gives (50, 92)"
+        },
+        {
+          "name": "recount/abscissa",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says (7, 55); the x-coordinate alone over RFC 9380 in 68 cases gives (7, 55)"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000016/quick"
+    },
+    {
+      "profile": "crypto-notes/000090/lean",
+      "title": "How often special public-key designs broke",
+      "folder": "notes/000090-broken-pke-designs",
+      "bundle": "bundles/000090-lean",
+      "run_id": "crypto-notes-000090-lean-20261225T143017Z",
+      "seal_sha256": "sha256:955cc899241d985e2da8bf803fb9e6767db3d6b3a07fd6cdfad7f0b16de4a770",
+      "sealed_at": "2026-12-25T14:35:44Z",
+      "verdict": "VERIFIED_WITH_EXEMPTIONS",
+      "audit": "PASS",
+      "seconds": 274,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "every headline claim was checked here, with the listed exemptions"
+      ],
+      "claims": [
+        {
+          "id": "competitions",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "theorem:BrokenDesigns.broken_submissions, recount:size, recount:competitions",
+          "quote": {
+            "file": "notes/000090-broken-pke-designs/README.md",
+            "line": 7,
+            "text": "57% of the designs like Rainbow were broken, versus 7% of the designs like MQDSS."
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "proposals",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "theorem:BrokenDesigns.broken_proposals, recount:proposals",
+          "quote": {
+            "file": "notes/000090-broken-pke-designs/README.md",
+            "line": 19,
+            "text": "we found breaks of 70 of the 292 special ones (24%) and 12 of the 186 generic ones (6%)"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "overruled",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "theorem:BrokenDesigns.overruling_the_graders, recount:overruled",
+          "quote": {
+            "file": "notes/000090-broken-pke-designs/README.md",
+            "line": 23,
+            "text": "the rates in the competitions become 45% and 10%"
+          },
+          "limit": null,
+          "support": "check"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "formal-statements",
+          "origin": "harness",
+          "disclosed": true,
+          "where": "statements-alone",
+          "detail": "Lean proves what these lines of definitions and statements say; that the quoted sentences say the same is our reading, which no program checks",
+          "count": 1185
+        },
+        {
+          "kind": "labels-by-language-models",
+          "origin": "catalog",
+          "disclosed": true,
+          "where": "README.md",
+          "detail": "two language models sorted the designs into special and generic, recognized most of them and often knew their fate; the note says so",
+          "count": 478
+        },
+        {
+          "kind": "unchecked-records",
+          "origin": "catalog",
+          "disclosed": true,
+          "where": "lean/README.md",
+          "detail": "Lean proves the counts from the records and does not check the records, that is, which attack counts as a break; the note says so",
+          "count": 1
+        },
+        {
+          "kind": "reduced-mathlib",
+          "origin": "environment",
+          "disclosed": true,
+          "where": "Mathlib.olean",
+          "detail": "this run replaced Mathlib's umbrella module by one that imports 11 of its modules, because all of Mathlib needs more memory than the run may use; sources, checker and the official modules are unchanged",
+          "count": 11
+        },
+        {
+          "kind": "single-run",
+          "origin": "environment",
+          "disclosed": true,
+          "where": "all checks",
+          "detail": "they ran once here, so that this result does not show that they pass every time",
+          "count": 1
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "build",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "built 13 of 13 modules"
+        },
+        {
+          "name": "statements-alone",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "built 4 of 4 modules"
+        },
+        {
+          "name": "group/main",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "AXIOMS propext Classical.choice Quot.sound"
+        },
+        {
+          "name": "control/1",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the wrong proof"
+        },
+        {
+          "name": "control/2",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the theorem restated as True"
+        },
+        {
+          "name": "control/3",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the ill-typed definition"
+        },
+        {
+          "name": "rest/BrokenDesigns.Transcribe",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "REST 2 modules from BrokenDesigns.Transcribe, 0 theorems, passed"
+        },
+        {
+          "name": "recount/size",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says (125, 478); counting rows gives (125, 478)"
+        },
+        {
+          "name": "recount/competitions",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says ('57%', '7%'); 37 of 65 special and 4 of 60 generic designs broken, which gives ('57%', '7%')"
+        },
+        {
+          "name": "recount/proposals",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says ('24%', '6%'); 70 of 292 special and 12 of 186 generic designs broken, which gives ('24%', '6%')"
+        },
+        {
+          "name": "recount/overruled",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the note says ('45%', '10%'); 37 of 83 and 4 of 42, which gives ('45%', '10%')"
+        }
+      ],
+      "theorems": 34,
+      "problem": "",
+      "notes": [],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000090/lean"
+    },
+    {
+      "profile": "crypto-notes/000166/lean",
+      "title": "A short proof of the Sakoda–Sipser conjecture",
+      "folder": "notes/000166-sakoda-sipser-one-way-liveness",
+      "bundle": "bundles/000166-lean",
+      "run_id": "crypto-notes-000166-lean-20261225T141002Z",
+      "seal_sha256": "sha256:c706a2aa73457318b27096c070a9376ad85d3182c03f560eedf2f350487e1428",
+      "sealed_at": "2026-12-25T14:14:59Z",
+      "verdict": "VERIFIED_WITH_EXEMPTIONS",
+      "audit": "PASS",
+      "seconds": 264.5,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "every headline claim was checked here, with the listed exemptions"
+      ],
+      "claims": [
+        {
+          "id": "conjecture",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "theorem:TwoWayAutomata.sakoda_sipser, theorem:TwoWayAutomata.sakoda_sipser_two_way",
+          "quote": {
+            "file": "notes/000166-sakoda-sipser-one-way-liveness/README.md",
+            "line": 1,
+            "text": "A short proof of the Sakoda–Sipser conjecture"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "bound",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "theorem:TwoWayAutomata.liveness_lower_bound, theorem:TwoWayAutomata.exponential_gap",
+          "quote": {
+            "file": "notes/000166-sakoda-sipser-one-way-liveness/README.md",
+            "line": 13,
+            "text": "**A two-way deterministic automaton for this task needs Ω(2\u003csup\u003e*h*/7\u003c/sup\u003e) states, even if the alphabet of possible layers is cut down to four letters.**"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "upper-bound",
+          "headline": false,
+          "status": "CHECKED",
+          "detail": "theorem:TwoWayAutomata.liveness_by_guessing",
+          "quote": {
+            "file": "notes/000166-sakoda-sipser-one-way-liveness/README.md",
+            "line": 9,
+            "text": "A nondeterministic finite automaton can guess the path and remember which lane it is in, so it needs only *h* states."
+          },
+          "limit": null,
+          "support": "check"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "formal-statements",
+          "origin": "harness",
+          "disclosed": true,
+          "where": "statements-alone",
+          "detail": "Lean proves what these lines of definitions and statements say; that the quoted sentences say the same is our reading, which no program checks",
+          "count": 246
+        },
+        {
+          "kind": "reduced-mathlib",
+          "origin": "environment",
+          "disclosed": true,
+          "where": "Mathlib.olean",
+          "detail": "this run replaced Mathlib's umbrella module by one that imports 60 of its modules, because all of Mathlib needs more memory than the run may use; sources, checker and the official modules are unchanged",
+          "count": 60
+        },
+        {
+          "kind": "single-run",
+          "origin": "environment",
+          "disclosed": true,
+          "where": "all checks",
+          "detail": "they ran once here, so that this result does not show that they pass every time",
+          "count": 1
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "build",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "built 28 of 28 modules"
+        },
+        {
+          "name": "statements-alone",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "built 2 of 2 modules"
+        },
+        {
+          "name": "group/main",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "AXIOMS propext Classical.choice Quot.sound"
+        },
+        {
+          "name": "control/1",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the wrong proof"
+        },
+        {
+          "name": "control/2",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the theorem restated as True"
+        },
+        {
+          "name": "control/3",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the ill-typed definition"
+        }
+      ],
+      "theorems": 15,
+      "problem": "",
+      "notes": [],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000166/lean"
+    },
+    {
+      "profile": "crypto-notes/000213/lean",
+      "title": "A proof of the additive basis conjecture",
+      "folder": "notes/000213-additive-basis-conjecture-proof",
+      "bundle": "bundles/000213-lean",
+      "run_id": "crypto-notes-000213-lean-20261225T142520Z",
+      "seal_sha256": "sha256:9f59de1221d7261794e94a9d96cbaf5dbe097ddbd579e0c4adb581d6211e3caa",
+      "sealed_at": "2026-12-25T14:30:17Z",
+      "verdict": "VERIFIED_WITH_EXEMPTIONS",
+      "audit": "PASS",
+      "seconds": 258.5,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "every headline claim was checked here, with the listed exemptions"
+      ],
+      "claims": [
+        {
+          "id": "theorem",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "theorem:AdditiveBases.union_of_bases",
+          "quote": {
+            "file": "notes/000213-additive-basis-conjecture-proof/README.md",
+            "line": 9,
+            "text": "In any dimension, every vector is a subset sum of any 2(p − 1) bases."
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "conjecture",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "theorem:AdditiveBases.additive_basis_conjecture",
+          "quote": {
+            "file": "notes/000213-additive-basis-conjecture-proof/README.md",
+            "line": 7,
+            "text": "this note proves the conjecture for every prime"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "prime-powers",
+          "headline": false,
+          "status": "CHECKED",
+          "detail": "theorem:AdditiveBases.union_of_bases",
+          "quote": {
+            "file": "notes/000213-additive-basis-conjecture-proof/README.md",
+            "line": 11,
+            "text": "The statement is also true for vectors of integers modulo a prime power q, with 2(q − 1) bases."
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "nothing-assumed",
+          "headline": false,
+          "status": "CHECKED",
+          "detail": "stage:group/all",
+          "quote": {
+            "file": "notes/000213-additive-basis-conjecture-proof/lean/README.md",
+            "line": 10,
+            "text": "The only axioms are `propext`, `Classical.choice` and `Quot.sound`."
+          },
+          "limit": null,
+          "support": "check"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "formal-statements",
+          "origin": "harness",
+          "disclosed": true,
+          "where": "statements-alone",
+          "detail": "Lean proves what these lines of definitions and statements say; that the quoted sentences say the same is our reading, which no program checks",
+          "count": 210
+        },
+        {
+          "kind": "reduced-mathlib",
+          "origin": "environment",
+          "disclosed": true,
+          "where": "Mathlib.olean",
+          "detail": "this run replaced Mathlib's umbrella module by one that imports 19 of its modules, because all of Mathlib needs more memory than the run may use; sources, checker and the official modules are unchanged",
+          "count": 19
+        },
+        {
+          "kind": "single-run",
+          "origin": "environment",
+          "disclosed": true,
+          "where": "all checks",
+          "detail": "they ran once here, so that this result does not show that they pass every time",
+          "count": 1
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "build",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "built 26 of 26 modules"
+        },
+        {
+          "name": "statements-alone",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "built 2 of 2 modules"
+        },
+        {
+          "name": "group/all",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "AXIOMS propext Classical.choice Quot.sound"
+        },
+        {
+          "name": "control/1",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the wrong proof"
+        },
+        {
+          "name": "control/2",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the theorem restated as True"
+        },
+        {
+          "name": "control/3",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the ill-typed definition"
+        }
+      ],
+      "theorems": 21,
+      "problem": "",
+      "notes": [],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000213/lean"
+    },
+    {
+      "profile": "crypto-notes/000219/lean",
+      "title": "Polyhedra have diameter n^O(√log d)",
+      "folder": "notes/000219-polyhedron-diameter-bound",
+      "bundle": "bundles/000219-lean",
+      "run_id": "crypto-notes-000219-lean-20261225T141544Z",
+      "seal_sha256": "sha256:143387b35658aed05fc539bd78f5a9e97e26c8c7ea5248b21334d615ca17ca7a",
+      "sealed_at": "2026-12-25T14:25:20Z",
+      "verdict": "VERIFIED_WITH_EXEMPTIONS",
+      "audit": "PASS",
+      "seconds": 538.5,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "every headline claim was checked here, with the listed exemptions"
+      ],
+      "claims": [
+        {
+          "id": "bound",
+          "headline": true,
+          "status": "CHECKED",
+          "detail": "theorem:PolyhedronDiameter.short_paths, theorem:PolyhedronDiameter.diameter_bound, theorem:PolyhedronDiameter.asymptotic_diameter_bound",
+          "quote": {
+            "file": "notes/000219-polyhedron-diameter-bound/README.md",
+            "line": 7,
+            "text": "**Our bound lowers the exponent to O(√log *d*).**"
+          },
+          "limit": null,
+          "support": "check"
+        },
+        {
+          "id": "nothing-assumed",
+          "headline": false,
+          "status": "CHECKED",
+          "detail": "stage:group/all",
+          "quote": {
+            "file": "notes/000219-polyhedron-diameter-bound/lean/README.md",
+            "line": 7,
+            "text": "Every theorem, proposition, lemma and corollary of the paper is proved, and nothing is assumed."
+          },
+          "limit": null,
+          "support": "check"
+        }
+      ],
+      "exemptions": [
+        {
+          "kind": "formal-statements",
+          "origin": "harness",
+          "disclosed": true,
+          "where": "statements-alone",
+          "detail": "Lean proves what these lines of definitions and statements say; that the quoted sentences say the same is our reading, which no program checks",
+          "count": 226
+        },
+        {
+          "kind": "reduced-mathlib",
+          "origin": "environment",
+          "disclosed": true,
+          "where": "Mathlib.olean",
+          "detail": "this run replaced Mathlib's umbrella module by one that imports 19 of its modules, because all of Mathlib needs more memory than the run may use; sources, checker and the official modules are unchanged",
+          "count": 19
+        },
+        {
+          "kind": "single-run",
+          "origin": "environment",
+          "disclosed": true,
+          "where": "all checks",
+          "detail": "they ran once here, so that this result does not show that they pass every time",
+          "count": 1
+        }
+      ],
+      "missing": [],
+      "checks": [
+        {
+          "name": "build",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "built 36 of 36 modules"
+        },
+        {
+          "name": "statements-alone",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "built 4 of 4 modules"
+        },
+        {
+          "name": "group/all",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "AXIOMS propext Classical.choice Quot.sound"
+        },
+        {
+          "name": "control/1",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the wrong proof"
+        },
+        {
+          "name": "control/2",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the theorem restated as True"
+        },
+        {
+          "name": "control/3",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "the ill-typed definition"
+        }
+      ],
+      "theorems": 14,
+      "problem": "",
+      "notes": [],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000219/lean"
+    },
+    {
+      "profile": "crypto-notes/000222/quick",
+      "title": "The notes' security games against VCVio",
+      "folder": "notes/000222-security-games-against-vcvio",
+      "bundle": "bundles/000222-quick",
+      "run_id": "crypto-notes-000222-quick-20261224T213324Z",
+      "seal_sha256": "sha256:441abeaaad43178cc895e270cad73f86ce75fc67e32437ca487860e0653dce0e",
+      "sealed_at": "2026-12-24T21:34:12Z",
+      "verdict": "INCOMPLETE",
+      "audit": "PASS",
+      "seconds": 5.3,
+      "processor": "AMD EPYC 9J45 128-Core Processor",
+      "receipt": true,
+      "reasons": [
+        "claim agreement was not checked here: The proofs need Mathlib and VCVio. The quick level compares only the stored records with the files."
+      ],
+      "claims": [
+        {
+          "id": "agreement",
+          "headline": true,
+          "status": "NOT_CHECKED",
+          "detail": "The proofs need Mathlib and VCVio. The quick level compares only the stored records with the files.",
+          "quote": {
+            "file": "notes/000222-security-games-against-vcvio/README.md",
+            "line": 5,
+            "text": "this note proves that these models agree with one another"
+          },
+          "limit": null,
+          "support": "record"
+        }
+      ],
+      "exemptions": [],
+      "missing": [],
+      "checks": [
+        {
+          "name": "records",
+          "state": "PASS",
+          "seconds": 3,
+          "ignored": 0,
+          "needs": "",
+          "detail": "4 processor-s, 0.1 GB"
+        },
+        {
+          "name": "recount/stored-records",
+          "state": "PASS",
+          "seconds": 0,
+          "ignored": 0,
+          "needs": "",
+          "detail": "record.py says: check-full holds"
+        }
+      ],
+      "theorems": 0,
+      "problem": "",
+      "notes": [],
+      "reproduce": "ledger/reproduce.sh crypto-notes/000222/quick"
+    }
+  ],
+  "limitations": "Each entry is one run on one machine. The seal binds the files of a bundle to its signer. It does not prove that the run took place: run it again to check. The claims were selected, quoted and mapped to checks with the help of Claude, a model of the same family that wrote the notes, so this is not an independent review, and a claim may be mapped wrongly. No entry judges the research itself."
+}

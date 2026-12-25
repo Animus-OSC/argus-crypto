@@ -1,0 +1,55 @@
+{
+  "version": "argus.audit-plan/v1",
+  "run_id": "crypto-notes-000166-lean-20261225T141002Z",
+  "project_id": "crypto-notes:000166:lean",
+  "source": {
+    "repository": "https://github.com/anthropics/crypto-notes",
+    "sha": "a9d52cd52f439085d5bcb306a8c318cd258878e9"
+  },
+  "stages": [
+    {
+      "id": "source-pin",
+      "kind": "static"
+    },
+    {
+      "id": "sandbox-controls",
+      "kind": "security"
+    },
+    {
+      "id": "proof-scan",
+      "kind": "static"
+    },
+    {
+      "id": "claim-map",
+      "kind": "static"
+    },
+    {
+      "id": "harness-inventory",
+      "kind": "static"
+    },
+    {
+      "id": "check:build",
+      "kind": "build"
+    },
+    {
+      "id": "check:statements-alone",
+      "kind": "build"
+    },
+    {
+      "id": "check:group:main",
+      "kind": "custom"
+    },
+    {
+      "id": "check:control:1",
+      "kind": "custom"
+    },
+    {
+      "id": "check:control:2",
+      "kind": "custom"
+    },
+    {
+      "id": "check:control:3",
+      "kind": "custom"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+PASS recount/documents 0
+    the note says (88, 31, 55, 2); counting the table of documents gives (88, 31, 55, 2)
+PASS recount/clause-tables 0
+    the note says 88; counting documents with definitions and a clause table gives 88
+PASS recount/sentences 0
+    the note says (13629, 6049, 5208, 1971, 401); adding up results/sentences.tsv gives (13629, 6049, 5208, 1971, 401)
+PASS recount/stored-records 0
+    record.py says: check-full was made from other files
+PASS

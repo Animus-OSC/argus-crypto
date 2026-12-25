@@ -1,0 +1,27 @@
+{
+  "receipt": {
+    "version": "argus.crypto-receipt/v1",
+    "task_id": "crypto-notes-000007-xsave-header-20261224T213649Z",
+    "tenant_id": "local",
+    "project_id": "crypto-notes-000007-xsave-header",
+    "source_sha": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+    "idempotency_key": "crypto-notes-000007-xsave-header-20261224T213649Z",
+    "event_sha256": "sha256:a62c3c0493f93702199105492287dfa1fc33fdb62d5b7506a863322c4c761ea8",
+    "policy_version": "argus-verify-policy/v1",
+    "model": {
+      "provider": "none",
+      "digest": "sha256:6488a867cd435ccb4c2562cc6daf19131f9157290d93e3e07e3d0283ad68487a"
+    },
+    "observation": {
+      "operation": "reviewed-script/v1",
+      "worker": "linux-bwrap-rootfs/v1",
+      "exit_code": 0,
+      "tests_run": 3,
+      "started_at": "2026-12-24T21:37:07.536508194Z",
+      "finished_at": "2026-12-24T21:37:44.283743655Z",
+      "output_sha256": "sha256:6d4f837bb321eebf682a17891a61917f38ee7edc522cb3e16e2f18a493a4dce2"
+    },
+    "state": "PASS"
+  },
+  "sha256": "sha256:147d27fa61cfcf92864854dee075d7cf57ddfb521c20986043c458dc99be0eb2"
+}

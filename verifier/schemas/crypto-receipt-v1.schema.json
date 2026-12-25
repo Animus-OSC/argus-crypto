@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://argus.invalid/schemas/crypto-receipt-v1.schema.json",
+  "title": "A receipt of one finished harness",
+  "description": "The fields, limits and digest rule of argus.receipt/v1. Only the version, the operation and three constants differ. The digest covers the compact JSON of the member receipt, in the order of its fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt",
+    "sha256"
+  ],
+  "properties": {
+    "sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "task_id",
+        "tenant_id",
+        "project_id",
+        "source_sha",
+        "idempotency_key",
+        "event_sha256",
+        "policy_version",
+        "model",
+        "observation",
+        "state"
+      ],
+      "properties": {
+        "version": {
+          "const": "argus.crypto-receipt/v1"
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "policy_version": {
+          "const": "argus-verify-policy/v1"
+        },
+        "model": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "provider",
+            "digest"
+          ],
+          "properties": {
+            "provider": {
+              "const": "none"
+            },
+            "digest": {
+              "$ref": "#/$defs/digest"
+            }
+          }
+        },
+        "observation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "operation",
+            "worker",
+            "exit_code",
+            "tests_run",
+            "started_at",
+            "finished_at",
+            "output_sha256"
+          ],
+          "properties": {
+            "operation": {
+              "enum": [
+                "harness-check/v1",
+                "lean-check/v1",
+                "reviewed-script/v1",
+                "forge-test/v1",
+                "cargo-test/v1",
+                "go-test/v1"
+              ]
+            },
+            "worker": {
+              "const": "linux-bwrap-rootfs/v1"
+            },
+            "exit_code": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "tests_run": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 99999
+            },
+            "started_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "finished_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "output_sha256": {
+              "$ref": "#/$defs/digest"
+            }
+          }
+        },
+        "state": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    }
+  }
+}
