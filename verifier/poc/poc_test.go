@@ -13,6 +13,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Animus-OSC/argus-open/verifier/sandbox"
+
 	"github.com/Animus-OSC/argus-open/verifier/gap"
 	"github.com/Animus-OSC/argus-open/verifier/runner"
 )
@@ -66,6 +68,12 @@ func golang(outcome string, more map[string]string) Request {
 }
 
 func TestVerdicts(t *testing.T) {
+	if err := sandbox.Works(t.Context(), "/"); err != nil {
+		if os.Getenv("ARGUS_REQUIRE_SANDBOX") == "1" {
+			t.Fatal(err)
+		}
+		t.Skip(err)
+	}
 	both := "TestTheft pass\nTestFix pass\n"
 	forge := Request{Version: Version, Title: "a test", Kind: "forge", Tests: []string{"a:T/testTheft()"}, Claims: []Claim{{"theft", "Money can be taken.", []string{"a:T/testTheft()"}}},
 		Files: map[string]string{"foundry.toml": "x", "test/A.t.sol": "contract T {}\n", "report.json": `{"a:T":{"test_results":{"testTheft()":{"status":"Success","reason":null}}}}`}}
@@ -137,6 +145,12 @@ func with(r Request, name, text string) Request {
 // A second run that ends otherwise leaves the claim open, whatever the first
 // one says.
 func TestSecondRunCounts(t *testing.T) {
+	if err := sandbox.Works(t.Context(), "/"); err != nil {
+		if os.Getenv("ARGUS_REQUIRE_SANDBOX") == "1" {
+			t.Fatal(err)
+		}
+		t.Skip(err)
+	}
 	c := place(t)
 	if _, err := Run(context.Background(), golang("TestTheft pass\nTestFix pass\n", nil), c); err != nil {
 		t.Fatal(err)
@@ -164,6 +178,12 @@ func TestSecondRunCounts(t *testing.T) {
 }
 
 func TestSameFilesGiveTheSameCommit(t *testing.T) {
+	if err := sandbox.Works(t.Context(), "/"); err != nil {
+		if os.Getenv("ARGUS_REQUIRE_SANDBOX") == "1" {
+			t.Fatal(err)
+		}
+		t.Skip(err)
+	}
 	ids := []string{}
 	for _, outcome := range []string{"TestTheft pass\nTestFix pass\n", "TestTheft pass\nTestFix pass\n", "TestTheft pass\nTestFix pass"} {
 		out, err := Run(context.Background(), golang(outcome, nil), place(t))

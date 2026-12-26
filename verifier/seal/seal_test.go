@@ -192,3 +192,24 @@ func TestKeysOnDisk(t *testing.T) {
 		t.Fatal("accepted a short key")
 	}
 }
+
+func TestStatementLimits(t *testing.T) {
+	s := statement()
+	s.Version = StatementVersion
+	s.SealedAt = "2026-12-25T00:00:00Z"
+	for _, name := range []string{"a", "b", "c", "d"} {
+		s.Artifacts = append(s.Artifacts, Artifact{Path: name, SHA256: Digest(nil), Bytes: maxArtifactBytes})
+	}
+	if err := check(s); err != nil {
+		t.Fatal("exact limit", err)
+	}
+	s.Artifacts = append(s.Artifacts, Artifact{Path: "e", SHA256: Digest(nil), Bytes: 1})
+	if err := check(s); err == nil {
+		t.Fatal("accepted oversized bundle")
+	}
+	s.Artifacts = s.Artifacts[:1]
+	s.Artifacts[0].Path = strings.Repeat("a", maxPathBytes+1)
+	if err := check(s); err == nil {
+		t.Fatal("accepted overlong path")
+	}
+}

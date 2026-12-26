@@ -77,7 +77,14 @@ const limitations = "Each entry is one run on one machine. The seal binds the fi
 // Build reads every bundle of a folder and refuses the whole ledger if one of
 // them does not verify under the trusted key.
 func Build(dir string, trusted ed25519.PublicKey) (Ledger, error) {
-	l := Ledger{Version: Version, Signer: seal.KeyID(trusted), Tool: runner.ToolName + "/" + runner.ToolVersion, Entries: []Entry{}, Limitations: limitations}
+	l := Ledger{Version: Version, Signer: seal.KeyID(trusted), Entries: []Entry{}, Limitations: limitations}
+	var ref archive
+	if err := json.Unmarshal(archiveJSON, &ref); err != nil {
+		return l, fmt.Errorf("invalid embedded ledger reference: %w", err)
+	}
+	if ref.Renderer != Version {
+		return l, fmt.Errorf("unsupported archived renderer %q", ref.Renderer)
+	}
 	list, err := os.ReadDir(dir)
 	if err != nil {
 		return l, errors.New("the folder of bundles is unreadable")
@@ -87,7 +94,7 @@ func Build(dir string, trusted ed25519.PublicKey) (Ledger, error) {
 		if !d.IsDir() {
 			return l, fmt.Errorf("%s is not a bundle", d.Name())
 		}
-		e, p, err := entry(filepath.Join(dir, d.Name()), trusted)
+		e, p, producer, err := ref.entry(filepath.Join(dir, d.Name()), trusted, l.Signer)
 		if err != nil {
 			return l, fmt.Errorf("%s: %w", d.Name(), err)
 		}
@@ -96,7 +103,10 @@ func Build(dir string, trusted ed25519.PublicKey) (Ledger, error) {
 		}
 		seen[p.ID] = d.Name()
 		if l.Commit == "" {
-			l.Repository, l.Commit = p.Repository, p.Commit
+			l.Repository, l.Commit, l.Tool = p.Repository, p.Commit, producer
+		}
+		if l.Tool != producer {
+			return l, fmt.Errorf("%s belongs to another producer %q", d.Name(), producer)
 		}
 		if l.Repository != p.Repository || l.Commit != p.Commit {
 			return l, fmt.Errorf("%s belongs to another commit", d.Name())
@@ -110,25 +120,34 @@ func Build(dir string, trusted ed25519.PublicKey) (Ledger, error) {
 	return l, nil
 }
 
-func entry(dir string, trusted ed25519.PublicKey) (Entry, catalog.Profile, error) {
+func (ref archive) entry(dir string, trusted ed25519.PublicKey, signer string) (Entry, catalog.Profile, string, error) {
 	a, known, err := runner.Verify(dir, trusted)
 	if err != nil {
-		return Entry{}, catalog.Profile{}, err
-	}
-	if !known {
-		return Entry{}, catalog.Profile{}, errors.New("its profile is not one of this build")
-	}
-	p, _, err := catalog.Get(a.Profile)
-	if err != nil {
-		return Entry{}, p, err
+		return Entry{}, catalog.Profile{}, "", err
 	}
 	raw, err := localio.Read(filepath.Join(dir, seal.FileName), 1<<20)
 	if err != nil {
-		return Entry{}, p, err
+		return Entry{}, catalog.Profile{}, "", err
 	}
 	envelope, err := seal.Decode(raw)
 	if err != nil {
-		return Entry{}, p, err
+		return Entry{}, catalog.Profile{}, "", err
+	}
+	producer := envelope.Statement.Tool
+	if !ref.compatible(producer) {
+		return Entry{}, catalog.Profile{}, "", fmt.Errorf("unsupported producer %q for %s", producer, Version)
+	}
+	var p catalog.Profile
+	if known {
+		p, _, err = catalog.Get(a.Profile)
+	} else {
+		p, err = ref.historicalProfile(dir, a.Profile, producer, signer, seal.Digest(raw))
+	}
+	if err != nil {
+		return Entry{}, p, "", err
+	}
+	if len(a.Claims) != len(p.Claims) {
+		return Entry{}, p, "", errors.New("claim inventory differs from the profile")
 	}
 	e := Entry{Profile: p.ID, Title: p.Title, Folder: p.Folder, Bundle: "bundles/" + filepath.Base(dir), RunID: a.RunID, SealSHA256: seal.Digest(raw), SealedAt: envelope.Statement.SealedAt, Verdict: a.Verdict, Audit: a.Audit,
 		Seconds: a.Seconds, Processor: a.Processor, Reasons: a.Reasons, Claims: []Claim{}, Exemptions: a.Exemptions, Missing: a.Missing, Checks: a.Checks, Theorems: len(a.Theorems), Problem: a.Problem, Notes: p.Notes,
@@ -139,10 +158,13 @@ func entry(dir string, trusted ed25519.PublicKey) (Entry, catalog.Profile, error
 	for i, c := range a.Claims {
 		e.Claims = append(e.Claims, Claim{ClaimResult: c, Quote: p.Claims[i].Quote, Limit: p.Claims[i].Limit, Source: p.Claims[i].Support})
 	}
-	return e, p, nil
+	return e, p, producer, nil
 }
 
 func (l Ledger) files() (map[string][]byte, error) {
+	if l.Version != Version {
+		return nil, fmt.Errorf("unsupported ledger renderer %q", l.Version)
+	}
 	raw, err := json.MarshalIndent(l, "", "  ")
 	if err != nil {
 		return nil, err
@@ -150,19 +172,46 @@ func (l Ledger) files() (map[string][]byte, error) {
 	return map[string][]byte{JSONFile: append(raw, '\n'), TextFile: l.Markdown()}, nil
 }
 
+// ErrDifference identifies a missing or different generated file. Unreadable
+// inputs and unsafe paths are errors of a different kind.
+var ErrDifference = errors.New("ledger differs")
+
 // Check compares the published files with what the bundles give now.
 func (l Ledger) Check(dir string) error {
 	files, err := l.files()
 	if err != nil {
 		return err
 	}
-	for name, want := range files {
-		have, err := localio.Read(filepath.Join(dir, name), 32<<20)
-		if err != nil {
+	if !localio.PlainDir(dir) {
+		// A new destination can be missing at several levels. Distinguish
+		// that case from a non-directory, unreadable or linked ancestor.
+		if dir != "" && filepath.Clean(dir) == dir {
+			parent := dir
+			for {
+				if _, err := os.Lstat(parent); !errors.Is(err, os.ErrNotExist) {
+					break
+				}
+				parent = filepath.Dir(parent)
+			}
+			if parent != dir && localio.PlainDir(parent) {
+				return fmt.Errorf("%s is missing: %w", filepath.Join(dir, JSONFile), ErrDifference)
+			}
+		}
+		return fmt.Errorf("expected a plain output directory %q", dir)
+	}
+	for _, name := range []string{JSONFile, TextFile} {
+		want := files[name]
+		if _, err := os.Lstat(filepath.Join(dir, name)); errors.Is(err, os.ErrNotExist) {
+			return fmt.Errorf("%s is missing: %w", name, ErrDifference)
+		} else if err != nil {
 			return err
 		}
+		have, err := localio.Read(filepath.Join(dir, name), 32<<20)
+		if err != nil {
+			return fmt.Errorf("%s: %w", name, err)
+		}
 		if !bytes.Equal(have, want) {
-			return fmt.Errorf("%s does not follow from the bundles", name)
+			return fmt.Errorf("%s does not follow from the bundles: %w", name, ErrDifference)
 		}
 	}
 	return nil
@@ -174,8 +223,34 @@ func (l Ledger) Write(dir string) error {
 	if err != nil {
 		return err
 	}
-	for name, raw := range files {
-		if err := os.WriteFile(filepath.Join(dir, name), raw, 0600); err != nil {
+	if !localio.PlainDir(dir) {
+		return fmt.Errorf("expected an existing plain output directory %q", dir)
+	}
+	// Stage both files before replacing either. This local export assumes
+	// exclusive access. Publish a verified directory for concurrent readers.
+	stage, err := os.MkdirTemp(dir, ".ledger-*")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(stage)
+	names := []string{JSONFile, TextFile}
+	for _, name := range names {
+		if info, err := os.Lstat(filepath.Join(dir, name)); err == nil {
+			if !info.Mode().IsRegular() {
+				return fmt.Errorf("%s is not a regular file", name)
+			}
+		} else if !errors.Is(err, os.ErrNotExist) {
+			return err
+		}
+		if err := localio.Publish(filepath.Join(stage, name), files[name]); err != nil {
+			return err
+		}
+	}
+	if err := l.Check(stage); err != nil {
+		return err
+	}
+	for _, name := range names {
+		if err := os.Rename(filepath.Join(stage, name), filepath.Join(dir, name)); err != nil {
 			return err
 		}
 	}

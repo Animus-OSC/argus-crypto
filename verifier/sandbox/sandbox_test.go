@@ -15,14 +15,15 @@ import (
 	"syscall"
 	"testing"
 	"time"
-
-	"github.com/Animus-OSC/argus-open/internal/isolate"
 )
 
 func need(t *testing.T) {
 	t.Helper()
-	if os.Geteuid() == 0 || isolate.Command(t.Context(), "--version").Run() != nil {
-		t.Skip("needs Bubblewrap and a user other than root")
+	if err := Works(t.Context(), "/"); err != nil {
+		if os.Getenv("ARGUS_REQUIRE_SANDBOX") == "1" {
+			t.Fatal(err)
+		}
+		t.Skip(err)
 	}
 }
 
@@ -215,6 +216,9 @@ func TestRefusedTasks(t *testing.T) {
 	need(t)
 	limit := Measure().Tasks
 	if limit < 1 || limit > 1000 {
+		if os.Getenv("ARGUS_REQUIRE_SANDBOX") == "1" {
+			t.Fatal("needs a control group with a limit of up to 1,000 processes")
+		}
 		t.Skip("needs a control group with a limit of up to 1,000 processes")
 	}
 	before := RefusedTasks()
@@ -262,5 +266,39 @@ func TestLimitsAndMachine(t *testing.T) {
 	}
 	if OutOfMemoryKills() < 0 {
 		t.Fatal("negative count")
+	}
+}
+
+func TestReadinessRequiresAcknowledgement(t *testing.T) {
+	x := Execution{Started: true, Stdout: []byte("ARGUS_ISOLATED_V1\n")}
+	if err := probeResult(x); err != nil {
+		t.Fatal(err)
+	}
+	for _, change := range []func(*Execution){
+		func(e *Execution) { e.Started = false },
+		func(e *Execution) { e.Stdout = nil },
+		func(e *Execution) { e.TimedOut = true },
+		func(e *Execution) { e.Cancelled = true },
+		func(e *Execution) { e.Truncated = true },
+		func(e *Execution) { e.Uncertain = true },
+		func(e *Execution) { e.ExitCode = 1; e.Stderr = []byte("no namespace") },
+	} {
+		invalid := x
+		change(&invalid)
+		if err := probeResult(invalid); err == nil {
+			t.Fatal("accepted an incomplete probe")
+		}
+	}
+}
+
+func TestDelegatedCgroupRoot(t *testing.T) {
+	for name, want := range map[string][]string{
+		"0::/\n":         {"/sys/fs/cgroup"},
+		"0::/team/job\n": {"/sys/fs/cgroup/team/job", "/sys/fs/cgroup/team", "/sys/fs/cgroup"},
+		"0::/../../x":    nil, "0:://tmp": nil, "1:cpu:/": nil, "0::/a/../b": nil, "0::/a\n0::/b": nil,
+	} {
+		if got := groupDirs(name); !slices.Equal(got, want) {
+			t.Errorf("%q returned %v, want %v", name, got, want)
+		}
 	}
 }

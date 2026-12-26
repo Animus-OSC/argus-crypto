@@ -32,7 +32,7 @@ import (
 const (
 	payee   = "0x1111111111111111111111111111111111111111"
 	payer   = "0x2222222222222222222222222222222222222222"
-	profile = "crypto-notes/000010/quick"
+	profile = "crypto-notes/000007/xsave-header"
 	claimed = `{"profile":"` + profile + `"}`
 )
 
@@ -140,8 +140,8 @@ func settings(t *testing.T, mode, facilitator string) Config {
 	if _, err := seal.GenerateKey(filepath.Join(base, "key"), filepath.Join(base, "key.pub")); err != nil {
 		t.Fatal(err)
 	}
-	return Config{Listen: "127.0.0.1:0", PublicURL: "https://verify.example", Name: "Argus test", Description: "A test", Mode: mode, PayTo: payee, Facilitator: facilitator,
-		Prices: map[string]string{RepoClaim: "50000", PoC: "250000"}, Key: filepath.Join(base, "key"), Repository: base, Root: "/", Scratch: base, Live: []string{profile}, AcceptPoC: true, MaxSeconds: 60, PerMinute: 1000}
+	return Config{Listen: "127.0.0.1:0", PublicURL: "https://127.0.0.1", Name: "Argus test", Description: "A test", Mode: mode, AllowSettlement: mode == Mainnet || mode == Testnet, PayTo: payee, Facilitator: facilitator,
+		Prices: map[string]string{RepoClaim: "50000", PoC: "250000"}, Key: filepath.Join(base, "key"), Repository: base, Root: "/", Scratch: base, Live: []string{profile}, AcceptPoC: true, MaxSeconds: 600, PerMinute: 1000}
 }
 
 // open makes a gateway whose runs end at once with the given verdict.
@@ -226,7 +226,7 @@ func TestChallenge(t *testing.T) {
 			}
 			got := decode64[Required](t, header)
 			terms := got.Accepts[0]
-			if got.X402Version != 2 || got.Resource.URL != "https://verify.example/v1/verify/"+operation || len(got.Accepts) != 1 || terms.Scheme != "exact" || terms.PayTo != payee || terms.Network != want.Network || terms.Asset != want.Asset || !maps.Equal(terms.Extra, want.Extra) || terms.Amount != d.config.Prices[operation] || terms.MaxTimeoutSeconds != 180 {
+			if got.X402Version != 2 || got.Resource.URL != "https://127.0.0.1/v1/verify/"+operation || len(got.Accepts) != 1 || terms.Scheme != "exact" || terms.PayTo != payee || terms.Network != want.Network || terms.Asset != want.Asset || !maps.Equal(terms.Extra, want.Extra) || terms.Amount != d.config.Prices[operation] || terms.MaxTimeoutSeconds != 720 {
 				t.Errorf("%+v", got)
 			}
 			var same Required
@@ -476,11 +476,9 @@ func TestRequests(t *testing.T) {
 
 func TestPublicPages(t *testing.T) {
 	d := open(t, Testnet, gap.Verified, func(c *Config) {
-		c.Ledger, c.AgentID, c.AgentRegistry = c.Scratch, 7, "eip155:84532:0x8004A818BFB912233c491871b3d84c89A494BD9e"
+		useReference(t, c)
+		c.AgentID, c.AgentRegistry = 7, "eip155:84532:0x8004A818BFB912233c491871b3d84c89A494BD9e"
 	})
-	if err := os.WriteFile(filepath.Join(d.config.Ledger, "ledger.json"), []byte(`{"commit":"c","signer":"s","entries":[{"profile":"a/b","verdict":"FAILED","sealed_at":"t"}]}`), 0600); err != nil {
-		t.Fatal(err)
-	}
 	for path, want := range map[string]string{
 		"/": `"key_id":"` + seal.KeyID(d.key.Public().(ed25519.PublicKey)), "/healthz": "ok", "/v1/catalog": `"live":true`, "/v1/ledger": `"FAILED"`,
 		"/.well-known/agent-registration.json": `"agentRegistry":"eip155:84532:0x8004A818BFB912233c491871b3d84c89A494BD9e"`,

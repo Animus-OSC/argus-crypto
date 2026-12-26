@@ -1,0 +1,16 @@
+{
+  "module": "github.com/Animus-OSC/argus-connection",
+  "version": "v0.1.0-rc.1.0.20261221212447-76c39dc932dd",
+  "sha256": {
+    "core/audit-plan-v1.schema.json": "57e3f0a0dafe552ac5086bc0d61814db040531e2051054b088397070526323cc",
+    "core/audit-results-v1.schema.json": "df1d3b595805703f132ab8bc5919a69279f4f4401672a1bce65e968cde6d9e76",
+    "core/receipt-v1.schema.json": "6955a098441e12b485b8470d055504e1a81b8e390a299b50f391847b4bdf3b1e",
+    "core/schema-requirements.txt": "6d8eb954a04b7a68f8cd1f9a048b89c4d0aa4604eebc01f9e30c48fed3606d2b",
+    "crypto-assessment-v1.schema.json": "29143781866519d06088712ab50d8a40b1b2c90aa25750a87670c253ea9dc440",
+    "crypto-ledger-v1.schema.json": "ad602cde514505c5e5b79723b12028286bb4ca0dae28454314a0a21ea4965fc4",
+    "crypto-profile-v1.schema.json": "c93dbb7b554d41cc5ea1fc7ad732517dbbc376f00b0febf265f8a6f84f95e225",
+    "crypto-receipt-v1.schema.json": "354fbb6c2e849b8b4b83fc416c2071da75c77ea989dbb9285ae8a9359e2a8b7f",
+    "poc-request-v1.schema.json": "61839e363ce06ead5c6cc44cfaf943cbd7aae20f97aafdd015fbde8e52f124c9",
+    "seal-v1.schema.json": "2522d3a79c5c1f5d8c636d8d0dc197ad765f421bd26e6ab66d52ed2a2fac37a1"
+  }
+}

@@ -38,9 +38,6 @@ print("ARGUS_DONE_V1:" + str(result.testsRun), flush=True)
 sys.exit(0 if result.wasSuccessful() else 1)
 `
 
-const isolationProbe = `[ "$(readlink /proc/self/ns/net)" != "$1" ] && grep -q '^CapEff:.*0000000000000000$' /proc/self/status &&
-grep -q '^NoNewPrivs:.*1$' /proc/self/status && ! touch /usr/probe 2> /dev/null && ! (exec 3<> /dev/tcp/192.0.2.1/80) 2> /dev/null && [ ! -e /home ] && [ ! -e /root ]`
-
 var unitDone = regexp.MustCompile(`(?m)^ARGUS_DONE_V1:([0-9]{1,5})$`)
 
 func (r run) controls(ctx context.Context, w *writer, plan string) ([]control, bool) {
@@ -54,28 +51,13 @@ func (r run) controls(ctx context.Context, w *writer, plan string) ([]control, b
 	}
 	add(controlNames[0], r.fixture(ctx, w, plan, controlPass, v1.Pass))
 	add(controlNames[1], r.fixture(ctx, w, plan, controlFail, v1.Fail))
-	add(controlNames[2], r.isolation(ctx))
+	add(controlNames[2], sandbox.Works(ctx, r.Root))
 	for _, c := range list {
 		if !c.Passed {
 			return list, false
 		}
 	}
 	return list, true
-}
-
-func (r run) isolation(ctx context.Context) error {
-	host, err := os.Readlink("/proc/self/ns/net")
-	if err != nil {
-		return err
-	}
-	x, err := sandbox.Run(ctx, sandbox.Spec{Root: r.Root, Dir: "/", Argv: []string{"/usr/bin/bash", "-c", isolationProbe, "probe", host}, Env: []string{"PATH=/usr/bin:/bin"}, Wall: 20 * time.Second, MaxOutput: 4096})
-	if err != nil {
-		return err
-	}
-	if x.Uncertain || x.ExitCode != 0 {
-		return fmt.Errorf("the isolation probe failed: %s", clip(string(x.Stderr)))
-	}
-	return nil
 }
 
 // fixture runs one of Argus's two synthetic projects and records it under the

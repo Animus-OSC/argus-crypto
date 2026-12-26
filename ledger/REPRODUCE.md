@@ -8,11 +8,11 @@ cd argus-crypto
 ledger/reproduce.sh crypto-notes/000010/quick
 ```
 
-It checks all published bundles, builds the program, downloads the part of `anthropics/crypto-notes` that the profile reads and the toolchains that it needs, runs the profile in the sandbox without a network, and compares your result with the published one. At the end it prints `The runs agree.` or each difference.
+It checks all published bundles, builds the program, downloads the part of `anthropics/crypto-notes` that the profile reads and the toolchains that it needs, runs the profile in the sandbox without a network, and compares your result with the published one. It reports `AGREE`, `DIFFERENT`, `NOT_COMPARABLE` or `INVALID`. A signed result produced with a disposable key is labeled `integrity-only`. No independent identity is inferred.
 
 ## What you need
 
-- x86-64 Linux and a user without root rights
+- x86-64 Linux, a user without root rights and a working `systemd-run --user --scope` resource controller. A failed controller probe blocks preparation before downloads.
 - Go 1.26, Git, Python 3.12 or later, and Bubblewrap
 - For notes with programs: Ubuntu 24.04 with `build-essential clang file libgmp-dev libssl-dev pkg-config zstd`. The Python packages are pinned for its Python 3.12.
 - The memory that `argus-verify list` shows for the profile, and about 1 GB more
@@ -68,5 +68,5 @@ python3 scripts/fetch_source.py --profile $id --repository ~/crypto-notes
 python3 scripts/toolchains.py --profile $id --repository ~/crypto-notes --tools ~/argus-tools
 systemd-run --user --scope -p MemoryMax=1800M -p MemorySwapMax=0 -p OOMPolicy=continue \
     ./argus-verify run --profile $id --repository ~/crypto-notes --tools ~/argus-tools --output ~/my-bundle
-python3 scripts/compare_runs.py ../ledger/bundles/000010-quick ~/my-bundle
+python3 -B scripts/compare_runs.py --left-trust ../ledger/ledger.pub --verifier ./argus-verify ../ledger/bundles/000010-quick ~/my-bundle
 ```

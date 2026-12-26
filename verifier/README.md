@@ -4,9 +4,10 @@ A research repository says "proved in Lean" and "all checks pass". `argus-verify
 
 - [The ledger](../ledger/LEDGER.md): sealed results for [anthropics/crypto-notes](https://github.com/anthropics/crypto-notes)
 - [Specification](../docs/CRYPTO-VERIFIER-SPEC.md): profiles, sandbox, verdicts, seal, gateway
-- [Deployment](deploy/README.md): the gateway with payments by x402
+- [Read-only deployment](deploy/READ-ONLY.md) for HTTP and MCP archive access
+- [Command contracts](cmd/argus-verify/README.md) for offline inventory, verification and machine output
 
-It is built on [Argus](https://github.com/Animus-OSC/argus-connection), its only dependency, which `go.mod` pins to a commit and `go.sum` to a hash. Go fetches it at the first build. The program needs x86-64 Linux, Go 1.26 and Bubblewrap.
+It is built on [Argus](https://github.com/Animus-OSC/argus-connection), its only dependency, which `go.mod` pins to a commit and `go.sum` to a hash. Go fetches it at the first build. The native build targets x86-64 Linux with Go 1.26.12. Only isolated execution requires working Bubblewrap and resource controls.
 
 ## Start
 
@@ -64,7 +65,7 @@ The sandbox limits accidents. It is not a boundary against hostile code, so read
 | `scripts/` | A second verifier in Python, download of source and toolchains, a client of the gateway |
 
 ```sh
-go vet ./... && go test ./...          # no network needed; without Bubblewrap the sandbox tests are skipped
+go vet ./... && go test ./...          # no network needed; tests with unavailable worker prerequisites report the reason
 ARGUS_REQUIRE_SANDBOX=1 go test ./...  # the same, but a missing sandbox is a failure
 ```
 

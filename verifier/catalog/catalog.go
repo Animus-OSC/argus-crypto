@@ -287,13 +287,8 @@ func Script(name string) ([]byte, error) {
 	return raw, nil
 }
 
-type entry struct {
-	profile Profile
-	raw     []byte
-}
-
-var load = sync.OnceValues(func() (map[string]entry, error) {
-	all := map[string]entry{}
+var load = sync.OnceValues(func() (map[string][]byte, error) {
+	all := map[string][]byte{}
 	err := fs.WalkDir(files, "profiles", func(name string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() || path.Ext(name) != ".json" {
 			return err
@@ -315,7 +310,7 @@ var load = sync.OnceValues(func() (map[string]entry, error) {
 				return fmt.Errorf("%s: its script is not the reviewed one", name)
 			}
 		}
-		all[p.ID] = entry{p, raw}
+		all[p.ID] = raw
 		return nil
 	})
 	return all, err
@@ -327,11 +322,14 @@ func Get(id string) (Profile, []byte, error) {
 	if err != nil {
 		return Profile{}, nil, err
 	}
-	e, ok := all[id]
+	raw, ok := all[id]
 	if !ok {
 		return Profile{}, nil, fmt.Errorf("no profile %q", id)
 	}
-	return e.profile, bytes.Clone(e.raw), nil
+	// Maps and slices inside Profile are mutable. Never share their storage
+	// between callers or with the embedded inventory.
+	p, err := Decode(raw)
+	return p, bytes.Clone(raw), err
 }
 
 // IDs lists the profiles in order.
@@ -350,6 +348,7 @@ func IDs() ([]string, error) {
 
 // Known reports whether raw is, byte for byte, a profile of this build.
 func Known(id string, raw []byte) bool {
-	_, have, err := Get(id)
-	return err == nil && seal.Digest(have) == seal.Digest(raw)
+	all, err := load()
+	have, ok := all[id]
+	return err == nil && ok && bytes.Equal(have, raw)
 }

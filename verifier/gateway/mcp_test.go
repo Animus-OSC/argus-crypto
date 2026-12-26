@@ -155,7 +155,7 @@ func TestPaidTool(t *testing.T) {
 	arguments := object{"profile": profile}
 	r := d.tool(t, "verify_repo_claim", arguments, nil)
 	var demand Required
-	if json.Unmarshal(r.Structured, &demand) != nil || !r.IsError || demand.X402Version != 2 || demand.Resource.URL != "https://verify.example/mcp" || demand.Accepts[0].Amount != "50000" || r.Content[0].Text != string(r.Structured) {
+	if json.Unmarshal(r.Structured, &demand) != nil || !r.IsError || demand.X402Version != 2 || demand.Resource.URL != "https://127.0.0.1/mcp" || demand.Accepts[0].Amount != "50000" || r.Content[0].Text != string(r.Structured) {
 		t.Fatalf("%+v", r)
 	}
 	if d.runs.Load() != 0 {
@@ -179,22 +179,16 @@ func TestPaidTool(t *testing.T) {
 }
 
 func TestFreeTools(t *testing.T) {
-	d := open(t, Testnet, gap.Verified, func(c *Config) { c.Ledger = c.Scratch })
+	d := open(t, Testnet, gap.Verified, func(c *Config) { useReference(t, c) })
 	if r := d.tool(t, "list_profiles", object{}, nil); r.IsError || !strings.Contains(string(r.Structured), profile) {
 		t.Errorf("%s", r.Structured)
-	}
-	if r := d.tool(t, "read_ledger", object{}, nil); !r.IsError {
-		t.Error("a ledger that does not exist")
-	}
-	if err := os.WriteFile(filepath.Join(d.config.Ledger, "ledger.json"), []byte(`{"commit":"c","signer":"s","entries":[{"profile":"a/b","verdict":"FAILED","sealed_at":"t","reasons":["r"]}]}`), 0600); err != nil {
-		t.Fatal(err)
 	}
 	for name, x := range map[string]struct {
 		profile, want string
 		bad           bool
-	}{"all": {"", `"entries":[{"profile":"a/b","verdict":"FAILED","sealed_at":"t"}]`, false}, "one": {"a/b", `"reasons":["r"]`, false}, "none": {"c/d", "no such entry", true}} {
+	}{"all": {"", `"entries":[{"profile":"crypto-notes/000001/quick","verdict":"INCOMPLETE"`, false}, "one": {profile, `"reasons":[`, false}, "none": {"c/d", "no such entry", true}} {
 		if r := d.tool(t, "read_ledger", object{"profile": x.profile}, nil); r.IsError != x.bad || !strings.Contains(string(r.Structured), x.want) {
-			t.Errorf("%s: %s", name, r.Structured)
+			t.Errorf("%s: %.256s", name, r.Structured)
 		}
 	}
 }
@@ -234,12 +228,7 @@ func TestServe(t *testing.T) {
 	if err := broken.Serve(t.Context()); err == nil || strings.Contains(broken.log.String(), "listening") {
 		t.Errorf("it serves without a sandbox: %v", err)
 	}
-	if err := sandbox.Works(t.Context(), "/"); err != nil {
-		if os.Getenv("ARGUS_REQUIRE_SANDBOX") == "1" {
-			t.Fatal(err)
-		}
-		t.Skip(err)
-	}
+	requireGatewaySandbox(t)
 	d, wire := open(t, Free, gap.Verified, nil), newPipes(t)
 	fast, begun, release := d.run, make(chan struct{}), make(chan struct{})
 	d.run = func(ctx context.Context, j job, c runner.Config) (runner.Outcome, error) {
@@ -280,7 +269,18 @@ func TestServe(t *testing.T) {
 	}
 }
 
+func requireGatewaySandbox(t *testing.T) {
+	t.Helper()
+	if err := sandbox.Works(t.Context(), "/"); err != nil {
+		if os.Getenv("ARGUS_REQUIRE_SANDBOX") == "1" {
+			t.Fatal(err)
+		}
+		t.Skip(err)
+	}
+}
+
 func TestFromChallengeToVerifiedBundle(t *testing.T) {
+	requireGatewaySandbox(t)
 	d := open(t, Testnet, gap.Verified, func(c *Config) {
 		c.Tools = filepath.Join(c.Scratch, "tools")
 		if err := os.MkdirAll(filepath.Join(c.Tools, "go-1.26.12/bin"), 0700); err != nil {

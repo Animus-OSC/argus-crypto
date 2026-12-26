@@ -15,6 +15,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -53,15 +54,17 @@ type Result struct {
 
 // failure is a request that got no result.
 type failure struct {
-	status int
-	Code   string `json:"error"`
-	Text   string `json:"message"`
+	status    int
+	Code      string `json:"error"`
+	Text      string `json:"message"`
+	RequestID string `json:"request_id"`
+	Retryable bool   `json:"retryable"`
 }
 
 func (f *failure) Error() string { return f.Text }
 
 func refuse(status int, code, format string, args ...any) *failure {
-	return &failure{status, code, fmt.Sprintf(format, args...)}
+	return &failure{status: status, Code: code, Text: fmt.Sprintf(format, args...), Retryable: status == http.StatusTooManyRequests || status == http.StatusServiceUnavailable}
 }
 
 // job is a request that was read and may run.
@@ -73,6 +76,7 @@ type job struct {
 
 type Service struct {
 	config  Config
+	archive *snapshot
 	key     ed25519.PrivateKey
 	pay     Facilitator // nil in a free gateway
 	nonces  nonces
@@ -88,17 +92,38 @@ func New(c Config, log io.Writer) (*Service, error) {
 	if err := c.check(); err != nil {
 		return nil, err
 	}
+	if _, err := catalog.IDs(); err != nil {
+		return nil, err
+	}
 	for name, dir := range map[string]string{"root": c.Root, "scratch": c.Scratch, "repository": c.Repository, "tools": c.Tools, "ledger": c.Ledger} {
 		if dir != "" && (!filepath.IsAbs(dir) || !localio.PlainDir(dir)) {
 			return nil, fmt.Errorf("%s: %q is not the absolute path of a folder, without links and dots", name, dir)
 		}
 	}
+	c.Live = slices.Clone(c.Live)
+	c.Origins = slices.Clone(c.Origins)
+	c.Prices = maps.Clone(c.Prices)
+	s := &Service{config: c, limiter: limiter{perMinute: c.PerMinute, clients: map[string]*bucket{}},
+		now: time.Now, log: slog.New(slog.NewJSONHandler(log, nil))}
+	if c.Ledger != "" {
+		archive, err := loadSnapshot(c)
+		if err != nil {
+			return nil, fmt.Errorf("cannot verify published snapshot: %w", err)
+		}
+		s.archive = archive
+	}
+	// This branch never constructs an executor, nonce store or settlement client.
+	if c.Mode == ReadOnly {
+		return s, nil
+	}
 	key, err := seal.LoadKey(c.Key)
 	if err != nil {
 		return nil, err
 	}
-	s := &Service{config: c, key: key, nonces: nonces{until: map[string]time.Time{}}, limiter: limiter{perMinute: c.PerMinute, clients: map[string]*bucket{}},
-		slot: make(chan struct{}, 1), now: time.Now, log: slog.New(slog.NewJSONHandler(log, nil)), run: execute}
+	s.key = key
+	s.nonces = nonces{until: map[string]time.Time{}}
+	s.slot = make(chan struct{}, 1)
+	s.run = execute
 	switch c.Mode {
 	case Free:
 	case DryRun:
@@ -121,6 +146,9 @@ func execute(ctx context.Context, j job, c runner.Config) (runner.Outcome, error
 // parse reads a request. Nothing in it is a command, a path or an address.
 func (s *Service) parse(operation string, body []byte) (job, *failure) {
 	j := job{operation: operation}
+	if s.config.Mode == ReadOnly && (operation == RepoClaim || operation == PoC) {
+		return j, refuse(http.StatusForbidden, "read_only", "this gateway serves archived data only")
+	}
 	switch operation {
 	case RepoClaim:
 		var r struct {
@@ -173,6 +201,9 @@ func (s *Service) price(operation, url, reason string, extensions map[string]any
 // sell verifies the payment, runs the job and settles. It returns the result, or
 // a failure, or what has to be paid; and the settlement if there was one.
 func (s *Service) sell(ctx context.Context, j job, paid []byte, required *Required) (*Result, *Settlement, *Required, *failure) {
+	if s.config.Mode == ReadOnly {
+		return nil, nil, nil, refuse(http.StatusForbidden, "read_only", "this gateway serves archived data only")
+	}
 	demand := func(reason string) (*Result, *Settlement, *Required, *failure) {
 		required.Error = reason
 		return nil, nil, required, nil
@@ -206,7 +237,7 @@ func (s *Service) sell(ctx context.Context, j job, paid []byte, required *Requir
 		if err != nil || !v.IsValid {
 			s.nonces.release(p)
 			if err != nil {
-				return nil, nil, nil, refuse(http.StatusBadGateway, "facilitator", "%v. Nothing was charged", err)
+				return nil, nil, nil, refuse(http.StatusBadGateway, "facilitator", "authorization service unavailable. Nothing was charged")
 			}
 			if v.InvalidReason == "" {
 				v.InvalidReason = "unexpected_verify_error"
@@ -303,7 +334,7 @@ func pack(names []string, files map[string][]byte) ([]byte, error) {
 	z := gzip.NewWriter(&b)
 	t := tar.NewWriter(z)
 	for _, name := range names {
-		if err := t.WriteHeader(&tar.Header{Name: name, Mode: 0600, Size: int64(len(files[name])), Typeflag: tar.TypeReg, Format: tar.FormatUSTAR}); err != nil {
+		if err := t.WriteHeader(&tar.Header{Name: name, Mode: 0600, Size: int64(len(files[name])), Typeflag: tar.TypeReg, Format: tar.FormatPAX}); err != nil {
 			return nil, err
 		}
 		if _, err := t.Write(files[name]); err != nil {

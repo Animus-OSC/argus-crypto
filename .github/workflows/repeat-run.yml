@@ -1,14 +1,5 @@
-# A workflow for the public ledger repository: it repeats one run on a free
-# GitHub runner.
-#
-# It was NOT_RUN before publication. The runner is thrown away after the job, so
-# the step that relaxes AppArmor is harmless there. Do not do that on a computer
-# of yours: verifier/deploy/README.md has the better way.
-#
-# It uses the two actions that this project has pinned already. To keep the
-# bundle as a file, add actions/upload-artifact at a commit that you reviewed.
-#
-# It does not fetch Mathlib, 7 GB, which the profiles that end in /lean need.
+# Manual, budgeted repeat on an approved disposable host. The ordinary
+# pull-request workflow only reads archives and exercises controlled fixtures.
 name: Repeat a run
 on:
   workflow_dispatch:
@@ -23,7 +14,8 @@ concurrency:
   group: repeat-${{ inputs.profile }}
 jobs:
   repeat:
-    runs-on: ubuntu-24.04 # 4 processors, 16 GB of memory, 14 GB of disk
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64, argus-isolated]
     timeout-minutes: 340
     env:
       PROFILE: ${{ inputs.profile }}
@@ -32,22 +24,34 @@ jobs:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
           persist-credentials: false
-      - uses: actions/setup-go@0aaccfd150d50ccaeb58ebd88d36e91967a5f35b
-        with:
-          go-version: '1.26.12'
-          cache: false
-      - name: Install the compilers and Bubblewrap
+      - name: Check worker policy
         run: |
           set -euo pipefail
-          sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends bubblewrap build-essential clang file libgmp-dev libssl-dev pkg-config zstd
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Repeat the run and compare it
-        run: ARGUS_WORK="$RUNNER_TEMP/argus-work" ledger/reproduce.sh "$PROFILE"
-      - name: Print the bundle
+          test "$(id -u)" -ne 0
+          test "$(go env GOVERSION)" = go1.26.12
+          cd verifier
+          go mod verify
+          ARGUS_REQUIRE_SANDBOX=1 go test -count=1 -run '^TestWorks$' ./sandbox
+      - name: Compare the reviewed input
+        env:
+          ARGUS_WORK: ${{ runner.temp }}/argus-work
+        run: ledger/reproduce.sh "$PROFILE"
+      - name: Preserve the existing result as data
         if: always()
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/argus-work/runs"
-          echo "Copy the lines below into a file and unpack it with: base64 -d FILE | tar -xJ"
-          tar -cJ ./* | base64 -w 120
+          test -f ./*/bundle/seal.json
+          tar -czf "$RUNNER_TEMP/repetition.tar.gz" ./*/bundle
+          cd "$RUNNER_TEMP"
+          sha256sum repetition.tar.gz > repetition.sha256
+      - name: Retain evidence for review
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: reviewed-repetition
+          path: |
+            ${{ runner.temp }}/repetition.tar.gz
+            ${{ runner.temp }}/repetition.sha256
+          if-no-files-found: error
+          retention-days: 14

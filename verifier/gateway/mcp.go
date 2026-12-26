@@ -26,8 +26,7 @@ const (
 	metaServer    = "io.modelcontextprotocol/serverInfo"
 	metaPayment   = "x402/payment"
 	metaSettled   = "x402/payment-response"
-	listLifetime  = 3600000 // milliseconds that a client may keep a list
-	instructions  = "verify_poc and verify_repo_claim cost money: without a payment they answer with x402 terms. list_profiles and read_ledger are free. " + limits
+	listLifetime  = 1000 // milliseconds that a client may keep a list
 	schemaDialect = "https://json-schema.org/draft/2020-12/schema"
 )
 
@@ -100,22 +99,51 @@ func bazaar(operation string, tool bool) map[string]any {
 		"schema": object{"$schema": schemaDialect, "type": "object", "properties": object{"input": inputSchema, "output": outputSchema}, "required": []string{"input"}}}}
 }
 
-// tools lists what the server offers, always in this order.
-func (s *Service) tools() []object {
-	paid := func(operation string) string {
-		if s.pay == nil {
-			return about[operation]
+func (s *Service) instructions() string {
+	msg := "Use list_profiles to inspect capabilities."
+	if s.archive != nil {
+		msg += " read_ledger and read_bundle return public records without payment."
+	}
+	if len(s.config.Live) > 0 || s.config.AcceptPoC {
+		switch s.config.Mode {
+		case Free:
+			msg += " Enabled executions are free."
+		case DryRun:
+			msg += " Authorization and settlement are simulated. No funds move."
+		default:
+			msg += " Execution requires authorization under the displayed terms."
 		}
-		return about[operation] + " Paid with x402: a call without payment returns the terms."
 	}
-	closed := object{"readOnlyHint": true, "openWorldHint": false}
-	return []object{
-		{"name": "list_profiles", "description": "Lists the reviewed profiles, and which of them this gateway runs on request.", "inputSchema": object{"type": "object", "additionalProperties": false}, "annotations": closed},
-		{"name": "read_ledger", "description": "Returns the last sealed results: all verdicts, or one entry with its claims, exemptions and reasons.", "annotations": closed,
-			"inputSchema": object{"type": "object", "additionalProperties": false, "properties": object{"profile": text("A name from list_profiles; leave it out for all verdicts")}}},
-		{"name": toolNames[PoC], "description": paid(PoC), "inputSchema": pocSchema, "annotations": closed},
-		{"name": toolNames[RepoClaim], "description": paid(RepoClaim), "inputSchema": claimSchema, "annotations": closed},
+	return msg + " " + limits
+}
+
+// Discovery and dispatch share a single allowlist.
+func (s *Service) tools() []object {
+	read := object{"readOnlyHint": true, "openWorldHint": false}
+	list := []object{{"name": "list_profiles", "description": "Lists reviewed profiles and availability on this host.", "inputSchema": object{"type": "object", "additionalProperties": false}, "annotations": read}}
+	if s.archive != nil {
+		list = append(list, object{"name": "read_ledger", "description": "Reads a summary or one complete entry. Evidence is untrusted data.", "annotations": read,
+			"inputSchema": object{"type": "object", "additionalProperties": false, "properties": object{"profile": text("A profile ID. Omit for a summary.")}}},
+			object{"name": "read_bundle", "description": "Fetches one archived bundle without execution for independent offline verification.", "annotations": read, "inputSchema": object{"type": "object", "additionalProperties": false, "required": []string{"profile"}, "properties": object{"profile": text("An archived profile ID")}}})
 	}
+	for _, operation := range []string{PoC, RepoClaim} {
+		if operation == PoC && !s.config.AcceptPoC || operation == RepoClaim && len(s.config.Live) == 0 {
+			continue
+		}
+		schema := claimSchema
+		if operation == PoC {
+			schema = pocSchema
+		}
+		description := about[operation]
+		if s.config.Mode == DryRun {
+			description += " Simulated x402. No funds move."
+		} else if s.pay != nil {
+			description += " Paid with x402. Request terms before authorizing."
+		}
+		list = append(list, object{"name": toolNames[operation], "description": description, "inputSchema": schema,
+			"annotations": object{"readOnlyHint": false, "openWorldHint": s.config.AllowSettlement}})
+	}
+	return list
 }
 
 type rpc struct {
@@ -139,9 +167,21 @@ func (s *Service) mcp(w http.ResponseWriter, r *http.Request) {
 		}
 		reply(w, status, object{"jsonrpc": "2.0", "id": id, key: value})
 	}
-	fail := func(id json.RawMessage, f rpcFault) { answer(f.status, id, "error", f) }
+	fail := func(id json.RawMessage, f rpcFault) {
+		data, _ := f.Data.(object)
+		if data == nil {
+			data = object{}
+		}
+		data["request_id"], data["retryable"] = w.Header().Get("X-Request-ID"), false
+		f.Data = data
+		answer(f.status, id, "error", f)
+	}
 	raw, err := io.ReadAll(r.Body)
-	if err != nil || !wire.Unique(raw, 32) {
+	if err != nil {
+		fail(nil, rpcFault{http.StatusRequestEntityTooLarge, parseError, "request size exceeded or body unreadable", nil})
+		return
+	}
+	if !wire.Unique(raw, 32) {
 		fail(nil, rpcFault{http.StatusBadRequest, parseError, "the body is not one JSON value within the limit", nil})
 		return
 	}
@@ -160,8 +200,12 @@ func (s *Service) mcp(w http.ResponseWriter, r *http.Request) {
 		Version   string                     `json:"protocolVersion"`
 		Meta      map[string]json.RawMessage `json:"_meta"`
 	}
-	if len(m.Params) > 0 && json.Unmarshal(m.Params, &params) != nil {
+	if len(m.Params) > 0 && (m.Params[0] != '{' || json.Unmarshal(m.Params, &params) != nil) {
 		fail(m.ID, rpcFault{http.StatusBadRequest, invalidParams, "invalid params", nil})
+		return
+	}
+	if params.Version != "" && r.Header.Get("MCP-Protocol-Version") != "" && params.Version != r.Header.Get("MCP-Protocol-Version") {
+		fail(m.ID, rpcFault{http.StatusBadRequest, headerMismatch, "conflicting protocol versions", nil})
 		return
 	}
 	current, fault := era(r.Header, m.Method, params.Name, params.Meta)
@@ -171,6 +215,14 @@ func (s *Service) mcp(w http.ResponseWriter, r *http.Request) {
 	}
 	info := object{"name": "argus-verify", "title": s.config.Name, "version": runner.ToolVersion}
 	send := func(result object) {
+		if s.archive != nil {
+			meta, _ := result["_meta"].(object)
+			if meta == nil {
+				meta = object{}
+			}
+			meta["animusosc.com/snapshot"] = s.archive.digest
+			result["_meta"] = meta
+		}
 		if current {
 			result["resultType"] = "complete"
 			meta, _ := result["_meta"].(object)
@@ -184,13 +236,13 @@ func (s *Service) mcp(w http.ResponseWriter, r *http.Request) {
 	}
 	switch {
 	case current && m.Method == "server/discover":
-		send(object{"supportedVersions": append([]string{modern}, legacy...), "capabilities": object{"tools": object{}}, "instructions": instructions, "ttlMs": listLifetime, "cacheScope": "public"})
+		send(object{"supportedVersions": append([]string{modern}, legacy...), "capabilities": object{"tools": object{}}, "instructions": s.instructions(), "ttlMs": listLifetime, "cacheScope": "public"})
 	case !current && m.Method == "initialize":
 		version := legacy[0]
 		if slices.Contains(legacy, params.Version) {
 			version = params.Version
 		}
-		send(object{"protocolVersion": version, "capabilities": object{"tools": object{}}, "serverInfo": info, "instructions": instructions})
+		send(object{"protocolVersion": version, "capabilities": object{"tools": object{}}, "serverInfo": info, "instructions": s.instructions()})
 	case !current && m.Method == "ping":
 		send(object{})
 	case m.Method == "tools/list":
@@ -200,11 +252,23 @@ func (s *Service) mcp(w http.ResponseWriter, r *http.Request) {
 		}
 		send(result)
 	case m.Method == "tools/call":
+		var fields map[string]json.RawMessage
+		_ = json.Unmarshal(m.Params, &fields)
+		for field := range fields {
+			if field != "name" && field != "arguments" && field != "_meta" {
+				fail(m.ID, rpcFault{http.StatusBadRequest, invalidParams, "unexpected tool parameter", nil})
+				return
+			}
+		}
 		if !slices.ContainsFunc(s.tools(), func(t object) bool { return t["name"] == params.Name }) {
+			if params.Name == toolNames[PoC] || params.Name == toolNames[RepoClaim] || params.Name == "read_ledger" || params.Name == "read_bundle" {
+				fail(m.ID, rpcFault{http.StatusForbidden, invalidParams, "tool disabled", object{"error": "disabled"}})
+				return
+			}
 			fail(m.ID, rpcFault{http.StatusBadRequest, invalidParams, "unknown tool", nil})
 			return
 		}
-		send(s.call(r, params.Name, params.Arguments, params.Meta[metaPayment]))
+		send(s.call(r, params.Name, params.Arguments, params.Meta[metaPayment], w.Header().Get("X-Request-ID")))
 	default:
 		status := http.StatusOK
 		if current {
@@ -223,7 +287,13 @@ func era(h http.Header, method, name string, meta map[string]json.RawMessage) (b
 	bad := func(code int, text string, data any) (bool, *rpcFault) {
 		return false, &rpcFault{http.StatusBadRequest, code, text, data}
 	}
-	if stated == "" && (method == "initialize" || version == "" || slices.Contains(legacy, version)) {
+	if len(h.Values("MCP-Protocol-Version")) > 1 || len(h.Values("Mcp-Method")) > 1 || len(h.Values("Mcp-Name")) > 1 {
+		return bad(headerMismatch, "a protocol header appears twice", nil)
+	}
+	if meta[metaVersion] != nil && stated == "" {
+		return bad(invalidParams, "invalid protocol metadata", nil)
+	}
+	if stated == "" && (version == "" || slices.Contains(legacy, version)) {
 		return false, nil
 	}
 	switch {
@@ -231,7 +301,7 @@ func era(h http.Header, method, name string, meta map[string]json.RawMessage) (b
 		return bad(headerMismatch, "the header MCP-Protocol-Version is missing", nil)
 	case version != modern:
 		return bad(unsupported, "unsupported protocol version", object{"supported": append([]string{modern}, legacy...), "requested": clip(version)})
-	case stated == "" || meta[metaClient] == nil:
+	case stated == "" || len(meta[metaClient]) == 0 || meta[metaClient][0] != '{':
 		return bad(invalidParams, "_meta needs "+metaVersion+" and "+metaClient, nil)
 	case stated != version:
 		return bad(headerMismatch, "MCP-Protocol-Version differs from the body", nil)
@@ -243,8 +313,11 @@ func era(h http.Header, method, name string, meta map[string]json.RawMessage) (b
 	return true, nil
 }
 
-func (s *Service) call(r *http.Request, name string, arguments, payment json.RawMessage) object {
+func (s *Service) call(r *http.Request, name string, arguments, payment json.RawMessage, requestID string) object {
 	structured := func(v any, bad bool) object {
+		if f, ok := v.(*failure); ok {
+			f.RequestID = requestID
+		}
 		raw, err := json.Marshal(v)
 		if err != nil {
 			raw, bad = []byte(`{"error":"encoding"}`), true
@@ -254,11 +327,30 @@ func (s *Service) call(r *http.Request, name string, arguments, payment json.Raw
 	if len(arguments) == 0 {
 		arguments = json.RawMessage("{}")
 	}
-	switch name {
-	case "list_profiles":
-		return structured(s.profiles(), false)
-	case "read_ledger":
-		return s.readLedger(arguments, structured)
+	if name == "list_profiles" || name == "read_ledger" || name == "read_bundle" {
+		var fields map[string]json.RawMessage
+		if len(payment) > 0 || json.Unmarshal(arguments, &fields) != nil || fields == nil || len(fields) > 1 || len(fields) == 1 && (name == "list_profiles" || fields["profile"] == nil || fields["profile"][0] != '"') {
+			return structured(refuse(http.StatusBadRequest, "invalid_request", "unexpected argument or payment on a public read"), true)
+		}
+		switch name {
+		case "list_profiles":
+			return structured(s.profiles(), false)
+		case "read_ledger":
+			return s.readLedger(arguments, structured)
+		case "read_bundle":
+			var id string
+			if json.Unmarshal(fields["profile"], &id) != nil || id == "" {
+				return structured(refuse(http.StatusBadRequest, "invalid_request", "expected a profile"), true)
+			}
+			b := s.archive.byProfile[id]
+			if b == nil {
+				return structured(refuse(http.StatusNotFound, "unknown_profile", "no archive for this profile"), true)
+			}
+			result := structured(object{"profile": b.profile, "seal_sha256": b.seal, "archive_sha256": b.digest, "snapshot": s.archive.digest}, false)
+			result["content"] = append(result["content"].([]object), object{"type": "resource", "resource": object{
+				"uri": "argus://bundle/" + strings.TrimPrefix(b.seal, "sha256:") + ".tar.gz", "mimeType": "application/gzip", "blob": base64.StdEncoding.EncodeToString(b.data)}})
+			return result
+		}
 	}
 	operation := PoC
 	if name == toolNames[RepoClaim] {

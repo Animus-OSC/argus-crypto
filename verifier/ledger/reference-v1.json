@@ -1,0 +1,125 @@
+{
+  "snapshot": "735a9f869e0b773137da7f6d38fdeea232d5dc0e",
+  "repository": "https://github.com/anthropics/crypto-notes",
+  "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+  "producer": "argus-verify/0.1.0",
+  "renderer": "argus.crypto-ledger/v1",
+  "signer": "sha256:4b18ffcc51e3a10034715138f53ef184d2ba233d14031cf38fb48fad638dd771",
+  "files": {
+    "ledger.pub": "sha256:bfd27d5b9a257f08fdaf4d926fb7aa6fbe9f8691d8417667ac9b1a143eb1154f",
+    "ledger.json": "sha256:02255dace0f078d6f9f02d4cb5c695007590fba231c4cebc64177a4c3b5d5236",
+    "LEDGER.md": "sha256:950e165ffab3128ae8dcc9274ea1cc246f878802aee98f6604bfa4498e89bf3b"
+  },
+  "profiles": {
+    "crypto-notes/000001/quick": {
+      "bundle": "000001-quick",
+      "profile_sha256": "sha256:87825025a5e35cb486f19a41a62627b01e325e7392528595372403f6613f3766",
+      "seal_sha256": "sha256:010a77247f7c2e21f7ec0c3f4ce7e9d1b645cbf31d79e2c7be03ef029afe2cf7"
+    },
+    "crypto-notes/000002/quick": {
+      "bundle": "000002-quick",
+      "profile_sha256": "sha256:4f90aa6c4e9e4121d458fe67bf8ee37e1f0ef28666a216d74c68790946780d0b",
+      "seal_sha256": "sha256:f25ce30f202bbfa7598e606f67090c8584bd160fb69ddcc6ab1617a880974bee"
+    },
+    "crypto-notes/000003/quick": {
+      "bundle": "000003-quick",
+      "profile_sha256": "sha256:72669aa778cea98971e93521bd83f09af41a02a3d5a5f23642dadcf16c68c130",
+      "seal_sha256": "sha256:a50e175547b8719ec2738c70fbb500b134cd6573b7caa28631a298ceb107b6f2"
+    },
+    "crypto-notes/000004/quick": {
+      "bundle": "000004-quick",
+      "profile_sha256": "sha256:6144f0293ed10b95024316ddfdea75b15f82cfea2cd3e57ea1d1acc7593586f4",
+      "seal_sha256": "sha256:9588c4120b250bde98c3fc3ddbc0fa3272baa9b9629857dac0f57faeefbe64c0"
+    },
+    "crypto-notes/000005/quick": {
+      "bundle": "000005-quick",
+      "profile_sha256": "sha256:5fca4821e5e2ea1f5e95a3a00858f3be14b3090b5ac1eb400816a5cf8252bacf",
+      "seal_sha256": "sha256:1b6534fae288ce75e5026df4d0008a886f733f2dc41f58ec931171be5554819f"
+    },
+    "crypto-notes/000006/quick": {
+      "bundle": "000006-quick",
+      "profile_sha256": "sha256:606b320a9dafbfe4e6b5aee63eb3d424ac105af9c13ed309929255a6fb2c82db",
+      "seal_sha256": "sha256:450297e67c4dae2b35da63ae1f9b5725036de4772449c79409bd5c79fe1e1779"
+    },
+    "crypto-notes/000007/quick": {
+      "bundle": "000007-quick",
+      "profile_sha256": "sha256:b8c01fa7767f634c8e692d31bc4a925842541c130f818134486a68937d45a3ac",
+      "seal_sha256": "sha256:cdca33d0c98a904d7e35c4d55f0c2eef64e53050caf7e1cc8add598a9fe64c42"
+    },
+    "crypto-notes/000007/xsave-header": {
+      "bundle": "000007-xsave-header",
+      "profile_sha256": "sha256:6488a867cd435ccb4c2562cc6daf19131f9157290d93e3e07e3d0283ad68487a",
+      "seal_sha256": "sha256:8929cae6bcb38cd6762c98d10f9015f936bea58713fe3e416d2b9e4c9c2363a8"
+    },
+    "crypto-notes/000008/quick": {
+      "bundle": "000008-quick",
+      "profile_sha256": "sha256:b41f372b7d07cceaf55df49822ef0292ff59b7301b3b6dc88646282ba47bc461",
+      "seal_sha256": "sha256:44afde08a258c5a84d7087ef34b247a81d354d3121c8df53409c159725fd7c7a"
+    },
+    "crypto-notes/000009/quick": {
+      "bundle": "000009-quick",
+      "profile_sha256": "sha256:e621c27ce2db0d74dd4962939b05cb696e637606dc8e1275ba6676b1cb965b2b",
+      "seal_sha256": "sha256:1e4377fd889fd07399913438d3aeb8d507a757f43c64d994687b8b8c63a6d6d6"
+    },
+    "crypto-notes/000010/quick": {
+      "bundle": "000010-quick",
+      "profile_sha256": "sha256:e04ea7a815fea0873e5fd83ab23205869529dfd9ee1c4c010af528431a5de0d1",
+      "seal_sha256": "sha256:ce03c8dbc7d9a64b3c521a542eead228a002f7221a59351f67b66076447c5032"
+    },
+    "crypto-notes/000011/quick": {
+      "bundle": "000011-quick",
+      "profile_sha256": "sha256:3d16774d30f872021e8c7fa04b935e279b86d806a773be13ad30c5526e693bd2",
+      "seal_sha256": "sha256:60b5f83770a1ce6fee96fbad836abf6cf2b4b661e494533edd082ad397978090"
+    },
+    "crypto-notes/000012/quick": {
+      "bundle": "000012-quick",
+      "profile_sha256": "sha256:f3e1d281792bb0dbb653703e293d17ccd1596340d1552a1c8056c900ce27b518",
+      "seal_sha256": "sha256:6721bd40bc6e606171f4fe2a90b65116fbba94823b9e47fc8227bf77c83321ab"
+    },
+    "crypto-notes/000013/quick": {
+      "bundle": "000013-quick",
+      "profile_sha256": "sha256:4be2ba72b0af2eae149ddf4e7fbf92df4276786d91724d8ab367e7eeda5e297f",
+      "seal_sha256": "sha256:2ce0fe6af17be73bbc535699ba1d8102480e05f2ebf221b63649d54579aabfd4"
+    },
+    "crypto-notes/000014/quick-fips202-205": {
+      "bundle": "000014-quick-fips202-205",
+      "profile_sha256": "sha256:7efe3ec0d9b45ffa6f07f390c27420e886dcf0d8b86401eb521077ae76ab8195",
+      "seal_sha256": "sha256:5a1f628fe1d0548b94ac7486d2793c6ef711d5b78b50cdddc24b992bb078665a"
+    },
+    "crypto-notes/000015/quick": {
+      "bundle": "000015-quick",
+      "profile_sha256": "sha256:f99d871c746652c39eece71d6a1794195f2c8b0a821830911c01b7093666d7d2",
+      "seal_sha256": "sha256:8384ecea61d575b83dab57c33dff38b53dd737fae44574491f54addc14dc8243"
+    },
+    "crypto-notes/000016/quick": {
+      "bundle": "000016-quick",
+      "profile_sha256": "sha256:d7ef5ed2b625a70e9a66af98414e43a8b7504172480e48d968e82fe757689e2e",
+      "seal_sha256": "sha256:9f368570751000f562f1467e556dde3830402edb2aaf4b455921cf354554a7bf"
+    },
+    "crypto-notes/000090/lean": {
+      "bundle": "000090-lean",
+      "profile_sha256": "sha256:c4d1159047a30d2125d8ec25e354c8ab7f51ecccbb0ab830d7ec30c086c7a289",
+      "seal_sha256": "sha256:955cc899241d985e2da8bf803fb9e6767db3d6b3a07fd6cdfad7f0b16de4a770"
+    },
+    "crypto-notes/000166/lean": {
+      "bundle": "000166-lean",
+      "profile_sha256": "sha256:711f3b26041e462da420239f9711b2fd52dd478de7903090a5c7ca3a9aca4376",
+      "seal_sha256": "sha256:c706a2aa73457318b27096c070a9376ad85d3182c03f560eedf2f350487e1428"
+    },
+    "crypto-notes/000213/lean": {
+      "bundle": "000213-lean",
+      "profile_sha256": "sha256:42d3e0a9824de3df970258b094af8625b3cdb856e7c546ce7be66fce4656dc6a",
+      "seal_sha256": "sha256:9f59de1221d7261794e94a9d96cbaf5dbe097ddbd579e0c4adb581d6211e3caa"
+    },
+    "crypto-notes/000219/lean": {
+      "bundle": "000219-lean",
+      "profile_sha256": "sha256:e53da0b7fda32a1e9d8498065457eb3897944560c4c47987bf16dcc37af80a1e",
+      "seal_sha256": "sha256:143387b35658aed05fc539bd78f5a9e97e26c8c7ea5248b21334d615ca17ca7a"
+    },
+    "crypto-notes/000222/quick": {
+      "bundle": "000222-quick",
+      "profile_sha256": "sha256:839e0cc83f8537b0fb0ae20ba0a205c417484231935a32a3a67bee4614877e26",
+      "seal_sha256": "sha256:441abeaaad43178cc895e270cad73f86ce75fc67e32437ca487860e0653dce0e"
+    }
+  }
+}

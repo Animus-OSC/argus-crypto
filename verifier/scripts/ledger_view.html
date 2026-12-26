@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Argus Crypto · Archived evidence</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--fg:#ebf0f3;--soft:#a8bbca;--edge:#2c4050;--mint:#79e2cc;--surface:#101c27;
+font:16px/1.58 system-ui,sans-serif;background:#09121c;color:var(--fg)}
+body{width:min(1180px,92vw);margin:0 auto 5rem;overflow-wrap:anywhere}
+a{color:#a6ceff;text-underline-offset:.18em}
+a:hover{color:#fff}
+:focus-visible,:target:not(details){outline:3px solid var(--mint);outline-offset:4px}
+.skip{position:absolute;left:-10000px}
+.skip:focus{position:static}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap;
+padding:1.35rem 0;border-bottom:1px solid var(--edge)}
+header strong{font-size:1.16rem;letter-spacing:-.04em}
+header span,.mono,.identity,.state{font: .81rem/1.6 ui-monospace,monospace;color:var(--mint)}
+h1{font-size:clamp(1.95rem,5vw,3.2rem);letter-spacing:-.05em;line-height:1.13;margin:2rem 0 .7rem}
+h2{font-size:1.3rem;margin:1.25rem 0 .9rem}
+h3{margin:1.4rem 0 .35rem}p{margin:.55rem 0}p,li{color:#cad8e4}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin:1.65rem 0}
+.metrics div,article{background:var(--surface);border:1px solid var(--edge);border-radius:12px}
+.metrics div{padding:1.1rem 1.25rem;color:var(--soft);font-size:.9rem}
+.metrics b{display:block;font-size:1.65rem;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--fg)}
+#filters{display:flex;gap:.7rem;align-items:end;flex-wrap:wrap;scroll-margin-top:1.8rem;margin:1.9rem 0 .5rem}
+#filters[hidden],article[hidden]{display:none}
+label{display:grid;gap:.3rem;color:var(--soft);font-size:.87rem;min-width:0;flex:1}
+label:first-child{flex:2}label:nth-child(2){flex:1.45}
+input,select,button{border:1px solid #45586a;border-radius:8px;font:inherit;line-height:1.25;background:#102231;
+color:var(--fg);width:100%;height:2.75rem;padding:.55rem .6rem;min-width:0}
+select,button,summary{cursor:pointer}button{width:auto;font-size:.91rem;padding:0 1.25rem;background:var(--mint);
+color:#072520;border-color:transparent;font-weight:600}button:hover{background:#b1f9e7}
+#status{color:var(--soft);margin:1rem 0}
+article{margin:.65rem 0}
+details>summary{padding:.8rem 0;color:var(--mint)}
+article>details>summary{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.1fr) minmax(0,.86fr) 1em;
+align-items:center;gap:.9rem;padding:1rem 1.25rem;border-radius:12px;color:var(--fg)}
+article>details>summary::-webkit-details-marker{display:none}
+article>details>summary:after{content:"+";font-size:1.4rem;color:var(--soft);text-align:center}
+article>details[open]>summary:after{content:"−"}
+article>details>summary:hover{background:#183044}
+summary b,small{display:block}small{color:var(--soft);font-size:.82rem;margin-top:.22rem}
+.score{font-size:.92rem;font-variant-numeric:tabular-nums}
+.state{justify-self:end;font-size:.8rem;letter-spacing:-.02em;color:#f3cd8b}
+[data-verdict="FAILED"] .state{color:#ffaba5}
+[data-verdict="VERIFIED_WITH_EXEMPTIONS"] .state{color:var(--mint)}
+.body{padding:1rem 1.25rem 1.55rem;border-top:1px solid var(--edge)}
+.body details{border-top:1px solid var(--edge)}
+ul{padding-left:1.25rem}li{margin:.45rem 0}
+.claims{padding:0;list-style:none}.claims li{padding:1rem;border-radius:8px;background:#0b1620}
+.claims strong{font-size:.84rem;margin-left:.4rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:1rem 0}
+footer{padding-top:1.5rem;border-top:1px solid var(--edge);margin-top:1.7rem;font-size:.92rem}
+@media(max-width:880px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+#filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+label:first-child,label:nth-child(2){grid-column:span 2}button{width:100%}
+article>details>summary{grid-template-columns:minmax(0,1fr) 1rem;gap:.55rem;padding:1rem}
+article>details>summary:after{grid-column:2;grid-row:1}
+.state,.score{justify-self:start;grid-column:1/-1}.body{padding:1rem}.metrics div{padding:.7rem}}
+@media print{#filters,#status,button{display:none}body{width:auto}article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a href="#results" class="skip">Skip to runs</a>
+<header><strong>Argus Crypto</strong><span>$producer · OFFLINE ARCHIVE</span></header>
+<main>
+<h1>Evidence ledger</h1>
+<p>One historical snapshot covering $notes notes. Data is frozen at the recorded revision. Current status and independent comparisons are unavailable.</p>
+<section aria-label="Snapshot totals" class="metrics">
+<div><b>$profiles</b>Signed runs</div>
+<div><b>$reported / $planned</b>Checks reported</div>
+<div><b>$passed</b>Passed · $failed failed · $missing absent</div>
+<div><b>$checked / $headlines</b>Headline claims checked</div>
+</section>
+<details><summary>Snapshot identity and interpretation</summary>
+<p class="identity">Archive · $snapshot<br>Source commit · $commit<br>Signer · $signer</p>
+<p>$limitations</p>
+<p>Counts cover profile checks. An absent check produced no record. A skipped check has a <code>NOT_RUN</code> record.
+Ignored subtests and the five shared audit stages per profile are separate. A matching seal alone cannot certify security, authorship or the interpretation of a statement.</p>
+<p>These records contain a single revision of each profile. No second revision or independent witness was included for comparison.</p>
+</details>
+<section id="filters" aria-label="Filter runs" tabindex="-1" hidden>
+<label>Search the archive<input id="q" type="search" placeholder="Note, claim, run or digest"></label>
+<label>Verdict<select id="verdict"><option value="">All verdicts</option></select></label>
+<label>Claim support<select id="support"><option value="">All types</option>
+<option value="check">Direct check</option><option value="record">Stored record</option>
+<option value="unformalized">Unformalized</option></select></label>
+<label>Reproduction<select id="repeat"><option value="">All statuses</option>
+<option value="UNAVAILABLE">Unavailable</option><option value="AGREE">Agreement</option>
+<option value="DIFFERENT">Disagreement</option></select></label>
+<button type="button" id="reset">Clear filters</button>
+</section>
+<noscript><p>All runs are listed below. Use browser search or expand a row directly.</p></noscript>
+<h2 id="results" tabindex="-1">Recorded runs</h2>
+<p id="status" role="status">$profiles runs · Expand a row to inspect the evidence.</p>
+$rows
+</main>
+<footer><p>Rows, claims and check records are stored in this file. References marked ↗ open online.
+Verification of a downloaded bundle also requires its original bytes and an authenticated key.</p>
+<p>$original · <a href="#results">Back to runs</a></p></footer>
+<script type="application/json" id="projection">$data</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const view = JSON.parse(byId("projection").textContent);
+const records = Array.from(document.querySelectorAll("article"));
+const fields = ["q", "verdict", "support", "repeat"];
+const identities = [view.snapshot, view.commit, view.signer, view.producer].join(" ");
+const index = view.entries.map(row => (identities + " " + JSON.stringify(row)).toLowerCase());
+for (const verdict of Object.keys(view.summary.verdicts)) {
+  const label = verdict.toLowerCase().replaceAll("_", " ");
+  byId("verdict").add(new Option(label[0].toUpperCase() + label.slice(1), verdict));
+}
+function apply(save) {
+  const terms = byId("q").value.trim().toLowerCase().split(/\s+/);
+  const [verdict, support, repeat] = fields.slice(1).map(k => byId(k).value);
+  let count = 0;
+  records.forEach((node, i) => {
+    node.hidden = !(terms.every(t => index[i].includes(t)) ||
+                    terms.every(t => node.textContent.toLowerCase().includes(t))) ||
+      !!(verdict && verdict !== node.dataset.verdict) ||
+      !!(support && !node.dataset.support.split(" ").includes(support)) ||
+      !!(repeat && repeat !== node.dataset.repeat);
+    if (!node.hidden) count++;
+  });
+  byId("status").textContent = count ? count + " of " + records.length + " runs · Expand a row to inspect the evidence."
+      : "No runs match these filters. Clear filters to show the archive.";
+  if (save) {
+    const params = new URLSearchParams();
+    for (const k of fields) if (byId(k).value) params.set(k, byId(k).value);
+    history.replaceState(null, "", "#" + params.toString());
+  }
+}
+function restore() {
+  const hash = location.hash.slice(1);
+  if (hash === "filters" || hash === "results") return;
+  const params = new URLSearchParams(hash);
+  for (const k of fields) byId(k).value = params.get(k) || "";
+  apply(false);
+  if (!hash || fields.some(k => params.has(k))) return;
+  const target = byId(hash);
+  if (!target || !target.closest("article")) {
+    byId("status").textContent = "This run or revision is unavailable in snapshot " + view.snapshot.slice(0, 12) + ".";
+    return;
+  }
+  target.closest("article").querySelector("details").open = true;
+  target.scrollIntoView();
+  (target.tagName === "DETAILS" ? target.querySelector("summary") : target).focus({preventScroll:true});
+}
+byId("filters").hidden = false;
+for (const k of fields) byId(k).addEventListener("input", () => apply(true));
+byId("reset").addEventListener("click", () => {
+  for (const k of fields) byId(k).value = "";
+  apply(true);
+  byId("q").focus();
+});
+for (const link of document.querySelectorAll('a[href="#filters"]')) {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    byId("q").focus();
+  });
+}
+window.addEventListener("hashchange", restore);
+restore();
+</script>
+</body>
+</html>

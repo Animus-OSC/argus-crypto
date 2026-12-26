@@ -106,6 +106,11 @@ func Execute(ctx context.Context, p catalog.Profile, raw []byte, c Config) (out 
 	if w.err != nil {
 		return out, w.err
 	}
+	// Keep an explicit unfinished reservation. No source mismatch or research
+	// verdict can be inferred when the worker cannot isolate even the probe.
+	if err := sandbox.Works(ctx, c.Root); err != nil {
+		return out, fmt.Errorf("attempt %s at %s blocked before source verification: %w", c.RunID, c.Output, err)
+	}
 	scratch, err := os.MkdirTemp(c.Scratch, "argus-verify-")
 	if err != nil {
 		return out, err
@@ -137,7 +142,7 @@ func Execute(ctx context.Context, p catalog.Profile, raw []byte, c Config) (out 
 	refusal := ""
 	switch {
 	case !verified:
-		refusal = "the source does not match its pin"
+		refusal = "source verification blocked: " + clip(src.Problem)
 	case !mapped:
 		refusal = "a quoted claim is not in the pinned source"
 	case !sound:

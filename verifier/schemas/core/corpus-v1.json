@@ -1,0 +1,28 @@
+{
+  "bundles": 22,
+  "documents": {
+    "crypto-receipt-v1": 21,
+    "receipt-v1": 44,
+    "seal-v1": 22,
+    "crypto-profile-v1": 22,
+    "crypto-assessment-v1": 22,
+    "audit-plan-v1": 22,
+    "audit-results-v1": 22,
+    "crypto-ledger-v1": 1,
+    "poc-request-v1": 4
+  },
+  "rejected_by_type": {
+    "crypto-receipt-v1": 48,
+    "receipt-v1": 48,
+    "seal-v1": 47,
+    "crypto-profile-v1": 109,
+    "crypto-assessment-v1": 77,
+    "audit-plan-v1": 21,
+    "audit-results-v1": 31,
+    "crypto-ledger-v1": 106,
+    "poc-request-v1": 20
+  },
+  "spoiled_documents_refused": 507,
+  "mutations_sha256": "f8662ca6d8c0445b1f700404d8df6f3f6c52aab46b800aa4d84b6487897a6fe7",
+  "corpus_sha256": "c20dc35bd91577e9642c64218e0a1ee6e7e09b93256465a712ffdfc2f691500a"
+}

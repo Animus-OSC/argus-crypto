@@ -41,6 +41,8 @@ const (
 	maxSealBytes     = 256 << 10
 	maxArtifactBytes = 16 << 20
 	maxArtifacts     = 256
+	maxBundleBytes   = 64 << 20
+	maxPathBytes     = 512
 )
 
 type Subject struct {
@@ -100,6 +102,7 @@ func Inventory(dir string) ([]Artifact, error) {
 		return nil, errors.New("bundle is not a plain directory")
 	}
 	list := []Artifact{}
+	total, entries := 0, 0
 	err := filepath.WalkDir(dir, func(name string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -109,19 +112,21 @@ func Inventory(dir string) ([]Artifact, error) {
 			return err
 		}
 		rel = filepath.ToSlash(rel)
-		if !pathPattern.MatchString(rel) || (!entry.IsDir() && !entry.Type().IsRegular()) {
+		entries++
+		if entries > 2*maxArtifacts || len(rel) > maxPathBytes || !pathPattern.MatchString(rel) || (!entry.IsDir() && !entry.Type().IsRegular()) {
 			return fmt.Errorf("unexpected entry %q in the bundle", rel)
 		}
 		if entry.IsDir() {
 			return nil
 		}
-		raw, err := localio.Read(name, maxArtifactBytes)
+		raw, err := localio.Read(name, int64(min(maxArtifactBytes, maxBundleBytes-total)))
 		if err != nil {
 			return fmt.Errorf("%s: %w", rel, err)
 		}
 		if len(list) == maxArtifacts {
 			return errors.New("too many files in the bundle")
 		}
+		total += len(raw)
 		list = append(list, Artifact{Path: rel, SHA256: Digest(raw), Bytes: int64(len(raw))})
 		return nil
 	})
@@ -289,9 +294,14 @@ func check(s Statement) error {
 	if len(s.Artifacts) == 0 || len(s.Artifacts) > maxArtifacts {
 		return errors.New("a statement needs between 1 and 256 artifacts")
 	}
+	var total int64
 	for i, a := range s.Artifacts {
-		if !pathPattern.MatchString(a.Path) || path.Clean(a.Path) != a.Path || a.Path == FileName || !digestPattern.MatchString(a.SHA256) || a.Bytes < 0 || a.Bytes > maxArtifactBytes {
+		if len(a.Path) > maxPathBytes || !pathPattern.MatchString(a.Path) || path.Clean(a.Path) != a.Path || a.Path == FileName || !digestPattern.MatchString(a.SHA256) || a.Bytes < 0 || a.Bytes > maxArtifactBytes {
 			return errors.New("invalid artifact in the statement")
+		}
+		total += a.Bytes
+		if total > maxBundleBytes {
+			return errors.New("aggregate size exceeds the bundle limit")
 		}
 		if i > 0 && s.Artifacts[i-1].Path >= a.Path {
 			return errors.New("artifacts are not in order")

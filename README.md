@@ -58,21 +58,31 @@ Most entries say `INCOMPLETE`, and that is no reproach. Our machine has 4 GB of 
 
 ## Check us
 
-From the repository root, this command repeats a run on your machine and compares it with ours. It needs x86-64 Linux, Go 1.26, Python 3.12, Git and working Bubblewrap isolation.
+Use the [offline reader guide](docs/READER-KIT.md) for a development package. For a checkout, start at the repository root. The following checks read stored evidence without starting a research workload, service or payment client.
 
 ```sh
-ledger/reproduce.sh crypto-notes/000010/quick
+python3 -B verifier/scripts/verify_seal.py --trust ledger/ledger.pub ledger/bundles/*
+python3 -B verifier/scripts/check_reference.py
 ```
 
-The published result for this profile is `INCOMPLETE`. Agreement means your result matches that observation.
+For attribution, authenticate the reference key independently. See [offline checks](docs/OFFLINE-EVIDENCE.md) and the [compatibility table](docs/REFERENCE-CATALOG.md) for the recorded counts and remaining coverage gaps.
 
-To check signatures and file contents offline without executing a note, use Python 3 from the repository root.
+On Linux x86-64 with Go 1.26.12 and the pinned dependency available, build the native reader and re-derive the recorded results.
 
 ```sh
-python3 verifier/scripts/verify_seal.py --trust ledger/ledger.pub ledger/bundles/*
+(cd verifier && go build -trimpath -o argus-verify ./cmd/argus-verify)
+verifier/argus-verify --json list
+verifier/argus-verify --json verify-seal --bundle ledger/bundles/000007-quick --trust ledger/ledger.pub
+verifier/argus-verify ledger --bundles ledger/bundles --trust ledger/ledger.pub --output ledger --check
 ```
 
-This checks against the key in this checkout. For publisher identity, confirm the key fingerprint through a trusted channel. [REPRODUCE.md](ledger/REPRODUCE.md) also shows how to re-derive the verdicts with Go.
+The third command should return 0 for authentic evidence and display the original `FAILED` verdict. No additional run has occurred.
+
+- [CLI and readiness](verifier/cmd/argus-verify/README.md) covers JSON, resource diagnostics and exit codes.
+- [Read-only HTTP and MCP](verifier/deploy/READ-ONLY.md) serves a verified, pinned archive without a worker, private key or payment provider.
+- [Reproduction](ledger/REPRODUCE.md) covers explicit acquisition, supported execution hosts and offline comparison.
+- [Acceptance index](docs/ACCEPTANCE.md) checks the task graph and binds reviewer evidence to exact candidate bytes.
+- [Build, test and release checks](docs/BUILD-AND-TEST.md) distinguish portable results, required worker evidence and unsigned development packages.
 
 ## What we need
 

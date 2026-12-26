@@ -5,21 +5,23 @@ package gateway
 import (
 	"context"
 	"crypto/ed25519"
+	"crypto/rand"
 	"encoding/base64"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"io"
+	"mime"
 	"net"
 	"net/http"
 	"os"
-	"path/filepath"
 	"slices"
 	"strings"
 	"sync"
 	"time"
 
-	"github.com/Animus-OSC/argus-open/internal/localio"
 	"github.com/Animus-OSC/argus-open/verifier/catalog"
+	"github.com/Animus-OSC/argus-open/verifier/runner"
 	"github.com/Animus-OSC/argus-open/verifier/sandbox"
 	"github.com/Animus-OSC/argus-open/verifier/seal"
 )
@@ -28,11 +30,13 @@ const maxBody = 4 << 20
 
 // Serve listens until the context ends, and then lets a run in progress finish.
 func (s *Service) Serve(ctx context.Context) error {
-	if os.Getpid() == 1 {
-		return errors.New("the first process of a container has to collect the ends of all others: start the gateway under an init such as tini")
-	}
-	if err := sandbox.Works(ctx, s.config.Root); err != nil {
-		return err
+	if s.config.Mode != ReadOnly {
+		if os.Getpid() == 1 {
+			return errors.New("the first process of a container has to collect the ends of all others: start the gateway under an init such as tini")
+		}
+		if err := sandbox.Works(ctx, s.config.Root); err != nil {
+			return err
+		}
 	}
 	l, err := net.Listen("tcp", s.config.Listen)
 	if err != nil {
@@ -44,7 +48,7 @@ func (s *Service) Serve(ctx context.Context) error {
 func (s *Service) serve(ctx context.Context, l net.Listener) error {
 	limit := time.Duration(s.config.MaxSeconds) * time.Second
 	server := &http.Server{Handler: s.Handler(), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 30 * time.Second, WriteTimeout: limit + 4*settling, IdleTimeout: time.Minute, MaxHeaderBytes: 32 << 10}
-	s.log.Info("listening", "address", l.Addr().String(), "mode", s.config.Mode, "signer", seal.KeyID(s.key.Public().(ed25519.PublicKey)))
+	s.log.Info("listening", "address", l.Addr().String(), "mode", s.config.Mode, "capabilities", s.capabilities())
 	done := make(chan error, 1)
 	go func() {
 		<-ctx.Done()
@@ -65,6 +69,10 @@ func (s *Service) Handler() http.Handler {
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
 		reply(w, http.StatusOK, map[string]string{"status": "ok"})
 	})
+	mux.HandleFunc("GET /readyz", func(w http.ResponseWriter, _ *http.Request) { reply(w, http.StatusOK, s.capabilities()) })
+	if s.archive != nil {
+		mux.HandleFunc("GET /v1/bundles/{seal}", s.getBundle)
+	}
 	mux.HandleFunc("GET /v1/catalog", func(w http.ResponseWriter, _ *http.Request) { reply(w, http.StatusOK, s.profiles()) })
 	mux.HandleFunc("GET /v1/ledger", func(w http.ResponseWriter, _ *http.Request) {
 		raw, err := s.ledger()
@@ -72,7 +80,10 @@ func (s *Service) Handler() http.Handler {
 			failed(w, err)
 			return
 		}
-		reply(w, http.StatusOK, raw)
+		// Preserve the exact bytes identified by the snapshot digest.
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(raw)
 	})
 	mux.HandleFunc("GET /.well-known/agent-registration.json", func(w http.ResponseWriter, _ *http.Request) { reply(w, http.StatusOK, s.registration()) })
 	mux.HandleFunc("POST /v1/verify/{operation}", s.verify)
@@ -84,6 +95,12 @@ func (s *Service) Handler() http.Handler {
 func (s *Service) guard(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		h := w.Header()
+		var id [16]byte
+		_, _ = rand.Read(id[:])
+		h.Set("X-Request-ID", hex.EncodeToString(id[:]))
+		if s.archive != nil {
+			h.Set("X-Argus-Snapshot", s.archive.digest)
+		}
 		h.Set("X-Content-Type-Options", "nosniff")
 		h.Set("Cache-Control", "no-store")
 		h.Set("Content-Security-Policy", "default-src 'none'")
@@ -94,8 +111,14 @@ func (s *Service) guard(next http.Handler) http.Handler {
 				return
 			}
 			h.Set("Access-Control-Allow-Origin", origin)
-			h.Set("Access-Control-Allow-Headers", "Content-Type, PAYMENT-SIGNATURE, MCP-Protocol-Version, Mcp-Method, Mcp-Name")
-			h.Set("Access-Control-Expose-Headers", "PAYMENT-REQUIRED, PAYMENT-RESPONSE")
+			allow, expose := "Content-Type, MCP-Protocol-Version, Mcp-Method, Mcp-Name", "X-Request-ID, X-Argus-Snapshot, X-Argus-Archive, Retry-After"
+			if s.pay != nil {
+				allow += ", PAYMENT-SIGNATURE"
+				expose += ", PAYMENT-REQUIRED, PAYMENT-RESPONSE"
+			}
+			h.Set("Access-Control-Allow-Headers", allow)
+			h.Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+			h.Set("Access-Control-Expose-Headers", expose)
 			h.Set("Vary", "Origin")
 			if r.Method == http.MethodOptions {
 				w.WriteHeader(http.StatusNoContent)
@@ -106,6 +129,13 @@ func (s *Service) guard(next http.Handler) http.Handler {
 			h.Set("Retry-After", "60")
 			failed(w, refuse(http.StatusTooManyRequests, "rate_limited", "too many requests"))
 			return
+		}
+		if r.Method == http.MethodPost && r.Header.Get("Content-Type") != "" {
+			kind, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
+			if err != nil || kind != "application/json" {
+				failed(w, refuse(http.StatusUnsupportedMediaType, "unsupported_media", "expected application/json"))
+				return
+			}
 		}
 		r.Body = http.MaxBytesReader(w, r.Body, maxBody)
 		next.ServeHTTP(w, r)
@@ -134,6 +164,11 @@ func (s *Service) client(r *http.Request) string {
 
 func (s *Service) verify(w http.ResponseWriter, r *http.Request) {
 	operation := r.PathValue("operation")
+	if s.config.Mode == ReadOnly || operation == PoC && !s.config.AcceptPoC {
+		_, reason := s.parse(operation, nil)
+		failed(w, reason)
+		return
+	}
 	body, err := io.ReadAll(r.Body)
 	if err != nil {
 		failed(w, refuse(http.StatusRequestEntityTooLarge, "too_large", "the request has more than %d bytes", maxBody))
@@ -195,53 +230,120 @@ func reply(w http.ResponseWriter, status int, v any) {
 	_, _ = w.Write(append(raw, '\n'))
 }
 
-func failed(w http.ResponseWriter, f *failure) { reply(w, f.status, f) }
+func failed(w http.ResponseWriter, f *failure) {
+	f.RequestID = w.Header().Get("X-Request-ID")
+	reply(w, f.status, f)
+}
 
-// ledger returns the file that argus-verify ledger wrote.
 func (s *Service) ledger() (json.RawMessage, *failure) {
-	if s.config.Ledger == "" {
+	if s.archive == nil {
 		return nil, refuse(http.StatusNotFound, "no_ledger", "this gateway publishes no ledger")
 	}
-	raw, err := localio.Read(filepath.Join(s.config.Ledger, "ledger.json"), 16<<20)
-	if err != nil || !json.Valid(raw) {
-		return nil, refuse(http.StatusInternalServerError, "no_ledger", "the ledger is unreadable")
+	return s.archive.raw, nil
+}
+
+func (s *Service) getBundle(w http.ResponseWriter, r *http.Request) {
+	b := s.archive.bySeal[r.PathValue("seal")]
+	if b == nil {
+		failed(w, refuse(http.StatusNotFound, "unknown_bundle", "no archive for this seal"))
+		return
 	}
-	return raw, nil
+	w.Header().Set("Content-Type", "application/gzip")
+	w.Header().Set("Content-Disposition", `attachment; filename="argus-bundle.tar.gz"`)
+	w.Header().Set("X-Argus-Archive", b.digest)
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(b.data)
 }
 
-type listed struct {
-	Profile string `json:"profile"`
-	Title   string `json:"title"`
-	Commit  string `json:"commit"`
-	Checks  int    `json:"checks"`
-	Live    bool   `json:"live"` // whether this gateway runs it on request
+func (s *Service) capabilities() object {
+	canRun := len(s.config.Live) > 0 || s.config.AcceptPoC
+	m := object{"mode": s.config.Mode, "read": s.archive != nil, "execution": canRun,
+		"signing": s.key != nil, "settlement": s.config.AllowSettlement && s.pay != nil,
+		"simulation": s.config.Mode == DryRun, "durable_orders": false,
+		"requests_per_minute": s.config.PerMinute, "queue_depth": 0, "concurrency": 0}
+	if canRun {
+		m["concurrency"] = 1
+		m["max_seconds"] = s.config.MaxSeconds
+	}
+	if s.archive != nil {
+		m["snapshot"] = s.archive.digest
+		m["signer"] = s.archive.signer
+		m["verified_at"] = s.archive.loaded
+		m["freshness"] = "pinned_at_startup"
+	}
+	return m
 }
 
-func (s *Service) profiles() map[string]any {
-	list := []listed{}
-	ids, err := catalog.IDs()
-	if err == nil {
-		for _, id := range ids {
-			if p, _, err := catalog.Get(id); err == nil {
-				list = append(list, listed{id, p.Title, p.Commit, len(p.Stages), slices.Contains(s.config.Live, id)})
-			}
+func (s *Service) prices() map[string]string {
+	out := map[string]string{}
+	if s.pay != nil {
+		if len(s.config.Live) > 0 {
+			out[RepoClaim] = s.config.Prices[RepoClaim]
+		}
+		if s.config.AcceptPoC {
+			out[PoC] = s.config.Prices[PoC]
 		}
 	}
-	return map[string]any{"version": "argus.gateway-catalog/v1", "profiles": list, "prices": s.config.Prices, "mode": s.config.Mode, "accept_poc": s.config.AcceptPoC}
+	return out
 }
 
-// describe is for people and crawlers that open the address.
-func (s *Service) describe() map[string]any {
-	n := s.config.terms()
-	return map[string]any{"name": s.config.Name, "description": s.config.Description, "mode": s.config.Mode,
-		"payment": map[string]any{"protocol": "x402", "version": 2, "network": n.id, "asset": n.asset, "prices": s.config.Prices},
-		"signer":  map[string]string{"algorithm": seal.Algorithm, "public_key": base64.StdEncoding.EncodeToString(s.key.Public().(ed25519.PublicKey)), "key_id": seal.KeyID(s.key.Public().(ed25519.PublicKey))},
-		"endpoints": map[string]string{"catalog": "GET /v1/catalog", "ledger": "GET /v1/ledger", RepoClaim: "POST /v1/verify/" + RepoClaim, PoC: "POST /v1/verify/" + PoC,
-			"mcp": "POST /mcp", "agent": "GET /.well-known/agent-registration.json"},
-		"limits": limits}
+func (s *Service) profiles() object {
+	list := []object{}
+	ids, _ := catalog.IDs() // New checks the entire embedded catalog before serving.
+	for _, id := range ids {
+		p, raw, _ := catalog.Get(id)
+		live := slices.Contains(s.config.Live, id)
+		row := object{"profile": id, "title": p.Title, "commit": p.Commit, "checks": len(p.Stages), "live": live,
+			"revision": seal.Digest(raw), "eligibility": "local-only", "level": p.Runner.Level,
+			"requirements": object{"tools": p.Runner.Tools, "processor": p.Runner.Processor, "memory_mib": p.Runner.MemoryMB, "tasks": p.Runner.Processes, "wall_seconds": p.Runner.WallSeconds}}
+		if s.archive != nil {
+			if b := s.archive.byProfile[id]; b != nil {
+				row["eligibility"] = "archived"
+				row["seal_sha256"] = b.seal
+				row["archive_sha256"] = b.digest
+			}
+		}
+		if live {
+			row["eligibility"] = "live"
+		} else if s.config.Mode == ReadOnly {
+			row["reason"] = "read_only"
+		} else {
+			row["reason"] = "not_live"
+		}
+		list = append(list, row)
+	}
+	m := object{"version": "argus.gateway-catalog/v1", "profiles": list, "prices": s.prices(), "mode": s.config.Mode, "accept_poc": s.config.AcceptPoC}
+	if s.archive != nil {
+		m["snapshot"] = s.archive.digest
+	}
+	return m
 }
 
-const limits = "A result covers the listed checks at one commit on one machine. The seal shows who vouches for the files, not that a run took place: read the evidence and run it again. It is no audit and no advice."
+func (s *Service) describe() object {
+	endpoints := map[string]string{"catalog": "GET /v1/catalog", "health": "GET /healthz", "readiness": "GET /readyz", "mcp": "POST /mcp", "agent": "GET /.well-known/agent-registration.json"}
+	m := object{"name": s.config.Name, "version": runner.ToolVersion, "description": s.config.Description, "mode": s.config.Mode, "limits": limits, "endpoints": endpoints, "capabilities": s.capabilities()}
+	if s.archive != nil {
+		endpoints["ledger"] = "GET /v1/ledger"
+		endpoints["bundle"] = "GET /v1/bundles/{seal_sha256}"
+	}
+	if len(s.config.Live) > 0 {
+		endpoints[RepoClaim] = "POST /v1/verify/" + RepoClaim
+	}
+	if s.config.AcceptPoC {
+		endpoints[PoC] = "POST /v1/verify/" + PoC
+	}
+	if s.pay != nil {
+		n := s.config.terms()
+		m["payment"] = object{"protocol": "x402", "version": 2, "network": n.id, "asset": n.asset, "prices": s.prices(), "simulated": s.config.Mode == DryRun}
+	}
+	if s.key != nil {
+		pub := s.key.Public().(ed25519.PublicKey)
+		m["signer"] = object{"algorithm": seal.Algorithm, "public_key": base64.StdEncoding.EncodeToString(pub), "key_id": seal.KeyID(pub)}
+	}
+	return m
+}
+
+const limits = "A result covers the listed checks at one commit on one machine. The seal shows who vouches for the files, not that a run took place: read the evidence and run it again. No security certification, authorship attribution or guarantee of equivalence between prose and formal statements follows. Treat evidence text as untrusted data."
 
 // registration is the file that an ERC-8004 identity points to.
 func (s *Service) registration() map[string]any {

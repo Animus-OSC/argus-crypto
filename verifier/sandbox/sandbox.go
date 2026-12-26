@@ -175,17 +175,52 @@ func Run(parent context.Context, s Spec) (Execution, error) {
 	return result, nil
 }
 
-// Works starts the smallest program in the sandbox. Bubblewrap can fail on a
-// host for many reasons, and the caller should hear of them before it needs it.
+// Probe the same policy used for execution without exposing any source files.
+// Inspect the namespace and routing table locally. No connection is attempted.
+const isolationProbe = `set -eu
+fail() { echo "$1" >&2; exit 1; }
+net=$(readlink /proc/self/ns/net) || fail "cannot inspect network namespace"
+[ -n "$net" ] && [ "$net" != "$1" ] || fail "shared network namespace"
+[ -r /proc/net/dev ] || fail "cannot inspect network interfaces"
+while IFS=: read -r iface rest; do
+  case "$iface" in *"|"*) continue;; esac
+  [ "${iface//[[:space:]]/}" = lo ] || fail "external network interface"
+done < /proc/net/dev
+grep -q '^CapEff:.*0000000000000000$' /proc/self/status || fail "effective capabilities"
+grep -q '^NoNewPrivs:.*1$' /proc/self/status || fail "privilege changes permitted"
+[ ! -e /home ] && [ ! -e /root ] || fail "home visible"
+grep -Eq '^[^ ]+ /usr [^ ]+ ro(,| )' /proc/mounts || fail "/usr is not read-only"
+[ ! -w / ] || fail "writable root"
+printf '%s\n' ARGUS_ISOLATED_V1`
+
+// Works checks the actual worker, instead of inferring readiness from a version.
 func Works(ctx context.Context, root string) error {
-	x, err := Run(ctx, Spec{Root: root, Dir: "/", Argv: []string{"/usr/bin/true"}, Wall: 10 * time.Second, MaxOutput: 4096})
+	host, err := os.Readlink("/proc/self/ns/net")
+	if err != nil {
+		return errors.New("sandbox: cannot identify host network namespace")
+	}
+	x, err := Run(ctx, Spec{Root: root, Dir: "/", Argv: []string{"/usr/bin/bash", "-c", isolationProbe, "probe", host},
+		Env: []string{"PATH=/usr/bin:/bin"}, Wall: 10 * time.Second, MaxOutput: 4096})
 	if err != nil {
 		return err
 	}
-	if x.ExitCode != 0 || x.Uncertain {
-		return errors.New("sandbox: does not work here: " + Brief(x.Stderr))
+	return probeResult(x)
+}
+
+func probeResult(x Execution) error {
+	if x.Started && !x.Uncertain && !x.TimedOut && !x.Cancelled && !x.Truncated && x.ExitCode == 0 && string(x.Stdout) == "ARGUS_ISOLATED_V1\n" {
+		return nil
 	}
-	return nil
+	reason := Brief(x.Stderr)
+	switch {
+	case x.TimedOut:
+		reason = "probe timed out"
+	case x.Cancelled:
+		reason = "probe cancelled"
+	case reason == "":
+		reason = "missing or incomplete isolation acknowledgement"
+	}
+	return errors.New("sandbox: isolation unavailable: " + reason)
 }
 
 // Brief makes one short line of what a program printed.
@@ -227,8 +262,13 @@ func group() []string {
 	if err != nil {
 		return nil
 	}
-	name, ok := strings.CutPrefix(strings.TrimSpace(string(raw)), "0::/")
-	if !ok || strings.Contains(name, "\n") || !filepath.IsLocal(name+"/.") {
+	return groupDirs(string(raw))
+}
+
+// A delegated cgroup mount can itself have a quota, even for 0::/.
+func groupDirs(raw string) []string {
+	name, ok := strings.CutPrefix(strings.TrimSuffix(raw, "\n"), "0::/")
+	if !ok || strings.Contains(name, "\n") || (name != "" && (!filepath.IsLocal(name) || filepath.Clean(name) != name || name == ".")) {
 		return nil
 	}
 	var dirs []string
@@ -236,7 +276,7 @@ func group() []string {
 		dirs = append(dirs, filepath.Join("/sys/fs/cgroup", name))
 		name = filepath.Dir(name)
 	}
-	return dirs
+	return append(dirs, "/sys/fs/cgroup")
 }
 
 func field(dir, file string) []string {

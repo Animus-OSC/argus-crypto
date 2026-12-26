@@ -1,6 +1,6 @@
 //go:build linux
 
-// Package gateway sells runs of the verifier over HTTP and MCP, with payments
+// Package gateway serves verified snapshots and optional runs over HTTP and MCP, with payments
 // by x402. It adds no judgement: a paid result is the same sealed bundle that
 // the command line gives.
 package gateway
@@ -13,6 +13,7 @@ import (
 	"io"
 	"net"
 	"net/url"
+	"reflect"
 	"regexp"
 	"slices"
 	"strings"
@@ -25,10 +26,11 @@ const (
 	RepoClaim = "repo-claim"
 	PoC       = "poc"
 
-	Free    = "free"    // no payment at all
-	DryRun  = "dry-run" // the whole exchange on the test network's terms, but no facilitator and no money
-	Testnet = "testnet"
-	Mainnet = "mainnet"
+	ReadOnly = "read-only"
+	Free     = "free"    // no payment at all
+	DryRun   = "dry-run" // the whole exchange on the test network's terms, but no facilitator and no money
+	Testnet  = "testnet"
+	Mainnet  = "mainnet"
 )
 
 // Config is the file of a gateway. It holds paths to secrets, never a secret.
@@ -42,15 +44,18 @@ type Config struct {
 	PayTo       string `json:"pay_to"`
 	Facilitator string `json:"facilitator"` // empty for the default of the network
 	// FacilitatorKey is a file with the ID and private key of a CDP API key.
-	FacilitatorKey string            `json:"facilitator_key"`
-	Prices         map[string]string `json:"prices"` // in millionths of a USDC
+	FacilitatorKey  string            `json:"facilitator_key"`
+	AllowSettlement bool              `json:"allow_settlement"`
+	Prices          map[string]string `json:"prices"` // in millionths of a USDC
 
-	Key        string `json:"key"`
-	Repository string `json:"repository"`
-	Root       string `json:"root"`
-	Tools      string `json:"tools"`
-	Scratch    string `json:"scratch"`
-	Ledger     string `json:"ledger"` // the folder with ledger.json, or empty
+	Key            string `json:"key"`
+	Repository     string `json:"repository"`
+	Root           string `json:"root"`
+	Tools          string `json:"tools"`
+	Scratch        string `json:"scratch"`
+	Ledger         string `json:"ledger"` // verified snapshot directory, or empty
+	Trust          string `json:"trust"`
+	SnapshotSHA256 string `json:"snapshot_sha256"`
 
 	// Live are the profiles that a request may run. AcceptPoC lets strangers run
 	// their programs in the sandbox, which shares the kernel of this machine.
@@ -85,6 +90,7 @@ const (
 )
 
 var (
+	snapshotPattern = regexp.MustCompile(`^[a-f0-9]{64}$`)
 	addressPattern  = regexp.MustCompile(`^0x[0-9a-fA-F]{40}$`)
 	amountPattern   = regexp.MustCompile(`^[1-9][0-9]{0,8}$`) // below 1,000 USDC
 	registryPattern = regexp.MustCompile(`^eip155:[1-9][0-9]{0,9}:0x[0-9a-fA-F]{40}$`)
@@ -95,6 +101,19 @@ func DecodeConfig(raw []byte) (Config, error) {
 	var c Config
 	if len(raw) > 64<<10 || !wire.Unique(raw, 4) {
 		return c, errors.New("the settings are not one JSON object")
+	}
+	// encoding/json matches struct fields case-insensitively. Reject aliases
+	// so a second spelling cannot override an explicit safety setting.
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return c, errors.New("expected a settings object")
+	}
+	t := reflect.TypeOf(c)
+	for i := 0; i < t.NumField(); i++ {
+		delete(fields, t.Field(i).Tag.Get("json"))
+	}
+	if len(fields) > 0 {
+		return c, errors.New("unknown or misspelled setting")
 	}
 	d := json.NewDecoder(bytes.NewReader(raw))
 	d.DisallowUnknownFields()
@@ -123,17 +142,35 @@ func (c Config) check() error {
 	switch {
 	case err != nil:
 		return errors.New("listen has to be ADDRESS:PORT")
-	case !slices.Contains([]string{Free, DryRun, Testnet, Mainnet}, c.Mode):
-		return errors.New("mode has to be free, dry-run, testnet or mainnet")
+	case !slices.Contains([]string{ReadOnly, Free, DryRun, Testnet, Mainnet}, c.Mode):
+		return errors.New("mode has to be read-only, free, dry-run, testnet or mainnet")
 	case !wire.Text(c.Name, 32) || strings.ContainsFunc(c.Name, func(r rune) bool { return r > 126 }) || !wire.Text(c.Description, 500):
 		return errors.New("a service needs a name of up to 32 ASCII characters and a description")
-	case c.MaxSeconds < 5 || c.MaxSeconds > 900 || c.PerMinute < 1 || c.PerMinute > 6000:
+	case c.AllowSettlement != (c.Mode == Testnet || c.Mode == Mainnet):
+		return errors.New("allow_settlement must be true only for testnet and mainnet")
+	case c.Ledger != "" && (c.Trust == "" || !snapshotPattern.MatchString(c.SnapshotSHA256)):
+		return errors.New("a ledger requires trust and a lowercase hexadecimal snapshot_sha256")
+	case c.Ledger == "" && (c.Trust != "" || c.SnapshotSHA256 != ""):
+		return errors.New("snapshot settings require a ledger")
+	case c.PerMinute < 1 || c.PerMinute > 6000:
+		return errors.New("requests_per_minute goes from 1 to 6000")
+	case !secure(c.PublicURL):
+		return errors.New("public_url has to use https, except on this machine")
+	case c.Mode == ReadOnly:
+		if c.Ledger == "" || c.Key != "" || c.Root != "" || c.Scratch != "" || c.Repository != "" || c.Tools != "" || len(c.Live) != 0 || c.AcceptPoC || c.MaxSeconds != 0 ||
+			c.PayTo != "" || c.Facilitator != "" || c.FacilitatorKey != "" || len(c.Prices) != 0 || c.AgentID != 0 || c.AgentRegistry != "" {
+			return errors.New("read-only requires a ledger and forbids worker, signing, payment and registry settings")
+		}
+		return nil
+	case (c.AllowSettlement || c.AcceptPoC) && (!privateEndpoint(host, c.PublicURL) || c.BehindProxy || len(c.Origins) != 0):
+		return errors.New("settlement and external program submission require loopback-only settings without proxy or browser origins")
+	case c.MaxSeconds < 5 || c.MaxSeconds > 900:
 		return errors.New("max_seconds goes from 5 to 900, and requests_per_minute from 1 to 6000")
 	case c.Key == "" || c.Scratch == "" || c.Root == "":
 		return errors.New("key, scratch and root are needed")
-	case !secure(c.PublicURL) || !secure(c.terms().facilitator):
-		return errors.New("public_url and facilitator have to use https, except on this machine")
-	case c.Mode == Free && net.ParseIP(host) == nil && host != "localhost" || c.Mode == Free && net.ParseIP(host) != nil && !net.ParseIP(host).IsLoopback():
+	case !secure(c.terms().facilitator):
+		return errors.New("facilitator has to use https, except on this machine")
+	case c.Mode == Free && !loopback(host):
 		return errors.New("a free gateway listens on a loopback address only")
 	case (c.AgentID != 0 || c.AgentRegistry != "") && (c.AgentID < 1 || !registryPattern.MatchString(c.AgentRegistry)):
 		return errors.New("an agent needs its ID and its registry as eip155:CHAIN:ADDRESS")
@@ -165,11 +202,25 @@ func (c Config) check() error {
 		if c.Repository == "" {
 			return errors.New("live profiles need the repository")
 		}
+		if p.Runner.WallSeconds > c.MaxSeconds {
+			return fmt.Errorf("%s exceeds max_seconds, omit it from live", id)
+		}
 		if p.Runner.WallSeconds < 1 {
 			return fmt.Errorf("%s has no time limit", id)
 		}
 	}
 	return nil
+}
+
+func loopback(host string) bool {
+	return host == "localhost" || net.ParseIP(host).IsLoopback()
+}
+
+// Until durable order recovery is available, a networked settlement adapter
+// belongs on a private test host only. Check the bind address and public URL.
+func privateEndpoint(host, raw string) bool {
+	u, err := url.Parse(raw)
+	return err == nil && loopback(host) && loopback(u.Hostname())
 }
 
 // secure allows plain HTTP only to this machine.

@@ -10,15 +10,18 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Animus-OSC/argus-open/internal/isolate"
+	"github.com/Animus-OSC/argus-open/verifier/sandbox"
 )
 
 // repository makes a small one with Git itself. The tests need Bubblewrap and
 // a user other than root, as the worker does.
 func repository(t *testing.T) (Repository, string) {
 	t.Helper()
-	if os.Geteuid() == 0 || isolate.Command(t.Context(), "--version").Run() != nil {
-		t.Skip("needs Bubblewrap and a user other than root")
+	if err := sandbox.Works(t.Context(), "/"); err != nil {
+		if os.Getenv("ARGUS_REQUIRE_SANDBOX") == "1" {
+			t.Fatal(err)
+		}
+		t.Skip(err)
 	}
 	dir := filepath.Join(t.TempDir(), "repository")
 	for name, body := range map[string]string{"notes/a/README.md": "# A\n\nOne claim.\n", "notes/a/check.sh": "#!/bin/bash\n", "notes/b/x.txt": "b\n", "tools/lib.sh": "lib\n"} {

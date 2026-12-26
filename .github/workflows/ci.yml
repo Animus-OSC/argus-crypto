@@ -1,17 +1,17 @@
-# Builds the program against the pinned Argus and checks every published bundle.
-# It does not run the notes, and it leaves out the tests that need a sandbox.
 name: Check
 on:
   push:
   pull_request:
 permissions:
   contents: read
+env:
+  GOTOOLCHAIN: local
+  PYTHONDONTWRITEBYTECODE: '1'
 jobs:
   check:
+    name: Reader, compatibility and portable tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    env:
-      GOTOOLCHAIN: local
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
@@ -20,15 +20,60 @@ jobs:
         with:
           go-version: '1.26.12'
           cache: false
-      - name: Build and test
+      - name: Prepare locked dependencies
         working-directory: verifier
         run: |
           set -euo pipefail
-          test -z "$(gofmt -l .)"
+          go mod download
           go mod verify
-          go vet ./...
-          go test ./catalog ./gap ./harness ./jcs ./ledger ./receipt ./scan ./seal
-          CGO_ENABLED=0 go build -trimpath -o "$RUNNER_TEMP/argus-verify" ./cmd/argus-verify
-          "$RUNNER_TEMP/argus-verify" ledger --bundles ../ledger/bundles --trust ../ledger/ledger.pub --output ../ledger --check
-      - name: Check the seals with the second program
-        run: python3 -B verifier/scripts/verify_seal.py --trust ledger/ledger.pub ledger/bundles/*
+          git diff --exit-code -- go.mod go.sum
+          python3 -m venv "$RUNNER_TEMP/schema"
+          "$RUNNER_TEMP/schema/bin/pip" install --no-deps -r schemas/core/schema-requirements.txt
+          "$RUNNER_TEMP/schema/bin/pip" check
+      - name: Check source and schema compatibility
+        env:
+          GOPROXY: 'off'
+        run: |
+          set -euo pipefail
+          (cd verifier && test -z "$(gofmt -l .)" && go vet ./...)
+          python3 -B verifier/scripts/check_reference.py
+          "$RUNNER_TEMP/schema/bin/python" -B verifier/scripts/check_schemas.py --reference
+          "$RUNNER_TEMP/schema/bin/python" -B -m unittest discover -s verifier/scripts -p 'test_*.py'
+      - name: Reconcile module tests and race checks
+        env:
+          GOPROXY: 'off'
+        run: python3 -B verifier/scripts/test_report.py --race --output "$RUNNER_TEMP/tests"
+      - name: Retain test logs with environment omissions
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: portable-tests
+          path: ${{ runner.temp }}/tests
+          retention-days: 14
+          if-no-files-found: error
+      - name: Build twice and install the candidate
+        env:
+          GOPROXY: 'off'
+        run: |
+          set -euo pipefail
+          python3 -B verifier/scripts/build_kit.py --output "$RUNNER_TEMP/dist"
+          GOCACHE="$RUNNER_TEMP/clean-cache" python3 -B verifier/scripts/build_kit.py --output "$RUNNER_TEMP/second"
+          cmp "$RUNNER_TEMP/dist/SHA256SUMS" "$RUNNER_TEMP/second/SHA256SUMS"
+          cd "$RUNNER_TEMP/dist"
+          sha256sum -c SHA256SUMS
+          tar -xzf argus-reader-*.tar.gz
+          cd argus-reader
+          sha256sum -c --quiet CONTENTS.sha256
+          python3 -B verifier/scripts/check_reference.py
+          ./argus-verify ledger --bundles ledger/bundles --trust ledger/ledger.pub --output ledger --check
+          ./argus-verify --json verify-seal --bundle ledger/bundles/000007-quick --trust ledger/ledger.pub |
+            python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["data"]["verdict"]=="FAILED" and d["exit_code"]==0'
+      - name: Retain unsigned development kit
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: unsigned-linux-reader
+          path: |
+            ${{ runner.temp }}/dist/SHA256SUMS
+            ${{ runner.temp }}/dist/*.tar.gz
+          retention-days: 14
+          if-no-files-found: error
