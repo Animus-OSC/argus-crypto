@@ -7,7 +7,8 @@
   <a href="ledger/LEDGER.md">Ledger</a> &nbsp;·&nbsp;
   <a href="verifier/README.md">Verifier</a> &nbsp;·&nbsp;
   <a href="docs/CRYPTO-VERIFIER-SPEC.md">Implementation</a> &nbsp;·&nbsp;
-  <a href="#public-release-requirements"><strong>Public release requirements</strong></a>
+  <a href="#public-release-requirements"><strong>Public release requirements</strong></a> &nbsp;·&nbsp;
+  <a href="docs/AGENT-TASKS.md">Agent tasks</a>
 </p>
 
 # Argus Crypto
