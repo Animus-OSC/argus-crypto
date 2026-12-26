@@ -14,7 +14,7 @@ test "$(ls /sys/class/net)" = lo
 echo '+pids +memory +cpu' > /sys/fs/cgroup/cgroup.subtree_control
 mkdir /sys/fs/cgroup/job
 echo 96 > /sys/fs/cgroup/job/pids.max
-echo 402653184 > /sys/fs/cgroup/job/memory.max
+echo 671088640 > /sys/fs/cgroup/job/memory.max
 ulimit -n 32000
 echo ARGUS-VM-READY
 uname -a

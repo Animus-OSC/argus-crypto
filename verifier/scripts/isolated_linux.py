@@ -85,7 +85,7 @@ def build(root, tools, module, results, commit):
 def parse(raw, selected, commit):
     lines = raw.replace(b"\r\n", b"\n").split(b"\n")
     required = [b"ARGUS-VM-READY", b"ARGUS-COMMIT " + commit.encode(), b"0::/job",
-                b"ARGUS-VM-EXIT:0", b"ARGUS-USER 1000", b"ARGUS-BOUNDS 96 402653184"]
+                b"ARGUS-VM-EXIT:0", b"ARGUS-USER 1000", b"ARGUS-BOUNDS 96 671088640"]
     require(all(lines.count(k) == 1 for k in required), "missing guest evidence or nonzero exit")
     active, seen, buf = None, [], bytearray()
     for line in lines:
@@ -140,14 +140,14 @@ def main():
                  "go": output("go", "version"), "kernel": version, "tests_sha256": binaries,
                  "hypervisor": sp.check_output([qemu, "--version"], env=env, text=True).splitlines()[0],
                  "inputs": {k.name: digest(k) for k in (kernel, overlay, bios, qemu, image)},
-                 "network_devices": 0, "memory_max": 402653184, "pids_max": 96, "uid": 1000,
+                 "network_devices": 0, "memory_max": 671088640, "pids_max": 96, "uid": 1000,
                  "groups": PACKAGES, "outcome": "FAIL"}
         report = dest / "report.json"
         report.write_text(json.dumps(proof, indent=2) + "\n")
 
         def boot(n):
             with (dest / f"guest{n}.log").open("xb") as log:
-                sp.run([qemu, "-machine", "pc,accel=tcg", "-smp", "2", "-m", "832M", "-cpu", "max",
+                sp.run([qemu, "-machine", "pc,accel=tcg", "-smp", "2", "-m", "1024M", "-cpu", "max",
                         "-no-reboot", "-display", "none", "-net", "none", "-nodefaults", "-serial", "stdio",
                         "-monitor", "none", "-L", tools / "usr/share/qemu", "-bios", bios,
                         "-kernel", kernel, "-initrd", image, "-append",

@@ -152,16 +152,21 @@ func TestSecondRunCounts(t *testing.T) {
 		t.Skip(err)
 	}
 	c := place(t)
-	if _, err := Run(context.Background(), golang("TestTheft pass\nTestFix pass\n", nil), c); err != nil {
+	out, err := Run(context.Background(), golang("TestTheft pass\nTestFix pass\n", nil), c)
+	if err != nil {
 		t.Fatal(err)
 	}
 	first, err := os.ReadFile(filepath.Join(c.Output, "repeat.out"))
 	if err != nil {
 		t.Fatal(err)
 	}
+	lines := strings.Split(string(first), "\n")
+	if len(lines) < 3 || lines[0] == "" || lines[1] == "" {
+		t.Fatalf("second run did not produce its two fixture records: %s %q", out.Assessment.Verdict, out.Assessment.Reasons)
+	}
 	for name, text := range map[string]string{
 		"another state": strings.Replace(string(first), `"pass"`, `"skip"`, 1),
-		"a test less":   strings.Join(strings.Split(string(first), "\n")[2:], "\n"),
+		"a test less":   strings.Join(lines[2:], "\n"),
 		"nothing":       "\n",
 	} {
 		if err := os.WriteFile(filepath.Join(c.Output, "repeat.out"), []byte(text), 0600); err != nil {
