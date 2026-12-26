@@ -10,7 +10,10 @@ From the unpacked `argus-reader` directory, use Python 3.12 and the standard lib
 sha256sum -c CONTENTS.sha256
 python3 -B verifier/scripts/verify_seal.py --trust ledger/ledger.pub ledger/bundles/*
 python3 -B verifier/scripts/check_reference.py
+python3 -B verifier/scripts/trust_status.py --key ledger/ledger.pub --role ledger
 ```
+
+The [key directory](KEY-STATUS.md) identifies an archival key only. The default current decision is `POLICY_UNAVAILABLE`. A matching fingerprint does not authorize a new release.
 
 Open `index.html` locally to browse all 22 records. The archived JSON and Markdown remain under `ledger/`. The snapshot has 59 headline claims and 31 checked claims. The resource-limited 000013 record has five planned checks, zero reported checks and no workload receipt.
 
@@ -33,4 +36,8 @@ python3 -B verifier/scripts/compare_runs.py --json --verifier ./argus-verify \
   ledger/bundles/000007-quick ledger/bundles/000007-quick
 ```
 
-`build.json` links to the exact source and identifies the builder tools. `catalog.json` lists the embedded revisions and `sbom.cdx.json` describes the compiled dependency inventory. Use the [read-only operating guide](verifier/deploy/READ-ONLY.md) with the kit folder as the working directory and the executable on `PATH`. Keep generated configuration and downloaded evidence outside this directory. Remove only the unpacked kit to uninstall. Retain user data and prior trusted versions separately.
+`build.json` links to the exact source and identifies the builder tools. `catalog.json` lists the embedded revisions and `sbom.cdx.json` describes the compiled dependency inventory. Use the [read-only operating guide](../verifier/deploy/READ-ONLY.md) with the kit folder as the working directory and the executable on `PATH`. Keep generated configuration and downloaded evidence outside this directory. The [snapshot guide](SNAPSHOTS.md) describes local staging and rollback.
+
+The optional [order simulation](../verifier/deploy/SIMULATED-ORDERS.md) rehearses recovery with a private local store and archived files only. It runs no research and makes no real charges.
+
+Remove only the unpacked kit to uninstall. Retain user data and prior trusted versions separately.

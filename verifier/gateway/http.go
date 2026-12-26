@@ -30,7 +30,7 @@ const maxBody = 4 << 20
 
 // Serve listens until the context ends, and then lets a run in progress finish.
 func (s *Service) Serve(ctx context.Context) error {
-	if s.config.Mode != ReadOnly {
+	if s.config.Mode != ReadOnly && s.orders == nil {
 		if os.Getpid() == 1 {
 			return errors.New("the first process of a container has to collect the ends of all others: start the gateway under an init such as tini")
 		}
@@ -87,6 +87,9 @@ func (s *Service) Handler() http.Handler {
 	})
 	mux.HandleFunc("GET /.well-known/agent-registration.json", func(w http.ResponseWriter, _ *http.Request) { reply(w, http.StatusOK, s.registration()) })
 	mux.HandleFunc("POST /v1/verify/{operation}", s.verify)
+	if s.orders != nil {
+		mux.HandleFunc("POST /v1/simulated-orders/{action}", s.simulatedOrderHTTP)
+	}
 	mux.HandleFunc("POST /mcp", s.mcp)
 	return s.guard(mux)
 }
@@ -164,7 +167,7 @@ func (s *Service) client(r *http.Request) string {
 
 func (s *Service) verify(w http.ResponseWriter, r *http.Request) {
 	operation := r.PathValue("operation")
-	if s.config.Mode == ReadOnly || operation == PoC && !s.config.AcceptPoC {
+	if s.config.Mode == ReadOnly || s.orders != nil || operation == PoC && !s.config.AcceptPoC {
 		_, reason := s.parse(operation, nil)
 		failed(w, reason)
 		return
@@ -259,7 +262,7 @@ func (s *Service) capabilities() object {
 	canRun := len(s.config.Live) > 0 || s.config.AcceptPoC
 	m := object{"mode": s.config.Mode, "read": s.archive != nil, "execution": canRun,
 		"signing": s.key != nil, "settlement": s.config.AllowSettlement && s.pay != nil,
-		"simulation": s.config.Mode == DryRun, "durable_orders": false,
+		"simulation": s.config.Mode == DryRun, "durable_orders": false, "simulated_orders": s.orders != nil,
 		"requests_per_minute": s.config.PerMinute, "queue_depth": 0, "concurrency": 0}
 	if canRun {
 		m["concurrency"] = 1
@@ -323,6 +326,9 @@ func (s *Service) describe() object {
 	endpoints := map[string]string{"catalog": "GET /v1/catalog", "health": "GET /healthz", "readiness": "GET /readyz", "mcp": "POST /mcp", "agent": "GET /.well-known/agent-registration.json"}
 	m := object{"name": s.config.Name, "version": runner.ToolVersion, "description": s.config.Description, "mode": s.config.Mode, "limits": limits, "endpoints": endpoints, "capabilities": s.capabilities()}
 	if s.archive != nil {
+		if s.orders != nil {
+			endpoints["simulated_orders"] = "POST /v1/simulated-orders/{action}"
+		}
 		endpoints["ledger"] = "GET /v1/ledger"
 		endpoints["bundle"] = "GET /v1/bundles/{seal_sha256}"
 	}

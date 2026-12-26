@@ -20,13 +20,15 @@ ENV = {**os.environ, "GOTOOLCHAIN": "local", "CGO_ENABLED": "0", "GOPROXY": "off
        "GOOS": "linux", "GOARCH": "amd64", "GOAMD64": "v1", "GOWORK": "off", "GOFLAGS": ""}
 PREFIX = "argus-reader"
 ASSETS = ["LICENSE", "NOTICE", "docs/REFERENCE-CATALOG.md", "docs/OFFLINE-EVIDENCE.md",
-          "docs/READER-KIT.md", "verifier/ledger/reference-v1.json",
-          "verifier/deploy/READ-ONLY.md", "verifier/deploy/read-only.json",
+          "docs/SNAPSHOTS.md", "docs/READER-KIT.md", "docs/KEY-STATUS.md",
+          "verifier/ledger/reference-v1.json", "verifier/ledger/keys-v1.json",
+          "verifier/deploy/READ-ONLY.md", "verifier/deploy/SIMULATED-ORDERS.md",
+          "verifier/deploy/read-only.json",
           "verifier/cmd/argus-verify/README.md", "verifier/go.mod", "verifier/go.sum",
           "verifier/schemas", "verifier/catalog/profiles", "verifier/catalog/scripts",
           "ledger/bundles", "ledger/ledger.json", "ledger/LEDGER.md", "ledger/ledger.pub"]
 ASSETS += ["verifier/scripts/" + name + ".py" for name in
-           ("verify_seal", "check_reference", "check_schemas", "compare_runs", "gateway_client")]
+           ("snapshot", "verify_seal", "trust_status", "check_reference", "check_schemas", "compare_runs", "gateway_client")]
 
 
 def run(args, cwd=MODULE):
@@ -56,7 +58,10 @@ def materials(stage, revision):
         dest = stage / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dest)
-    shutil.copyfile(stage / "docs/READER-KIT.md", stage / "README.md")
+    guide = (stage / "docs/READER-KIT.md").read_text(encoding="utf-8")
+    guide = guide.replace("](../verifier/", "](verifier/").replace("](SNAPSHOTS.md)", "](docs/SNAPSHOTS.md)")
+    guide = guide.replace("](KEY-STATUS.md)", "](docs/KEY-STATUS.md)")
+    (stage / "README.md").write_text(guide, encoding="utf-8")
     binary = stage / "argus-verify"
     run(BUILD + ["-o", str(binary), "./cmd/argus-verify"])
     catalog = json.loads(run([str(binary), "--json", "list"], stage))
@@ -65,6 +70,11 @@ def materials(stage, revision):
            "candidate revision differs or checkout is dirty")
     write(stage / "catalog.json", catalog["data"])
     run([sys.executable, "-B", "verifier/scripts/check_reference.py"], stage)
+    trust = json.loads(run([sys.executable, "-B", "verifier/scripts/trust_status.py",
+                            "--key", "ledger/ledger.pub", "--role", "ledger"], stage))
+    ensure(trust["current"]["decision"] == "POLICY_UNAVAILABLE" and
+           trust["fingerprint"] == json.loads((stage / "verifier/ledger/reference-v1.json").read_bytes())["signer"],
+           "review publisher status before changing the distribution policy")
     run([str(binary), "ledger", "--bundles", "ledger/bundles", "--output", "ledger",
          "--trust", "ledger/ledger.pub", "--check"], stage)
     run([sys.executable, "-B", "scripts/render_ledger.py", "--output", str(stage / "index.html")])

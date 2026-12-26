@@ -1,0 +1,21 @@
+{
+  "version": "argus.key-directory/v1",
+  "revision": "ledger-0.1.0-archive-1",
+  "effective_at": null,
+  "refresh_by": null,
+  "keys": [
+    {
+      "fingerprint": "sha256:4b18ffcc51e3a10034715138f53ef184d2ba233d14031cf38fb48fad638dd771",
+      "public_key": "rVOhpuZczNOeJw0PTVRCfkF6MnHlXP6Q7sJxIBZdPoQ=",
+      "role": "ledger",
+      "owner": null,
+      "usage": "archive_only",
+      "valid_from": null,
+      "valid_until": null,
+      "retired_at": null,
+      "revoked_at": null,
+      "replaced_at": null,
+      "replaced_by": null
+    }
+  ]
+}

@@ -26,6 +26,7 @@ type snapshot struct {
 
 type publicBundle struct {
 	profile, seal, digest string
+	verdict               string
 	data                  []byte
 }
 
@@ -106,5 +107,5 @@ func readPublicBundle(dir string, e ledger.Entry, pub ed25519.PublicKey) (*publi
 	if err != nil {
 		return nil, err
 	}
-	return &publicBundle{profile: e.Profile, seal: e.SealSHA256, digest: seal.Digest(data), data: data}, nil
+	return &publicBundle{profile: e.Profile, verdict: string(e.Verdict), seal: e.SealSHA256, digest: seal.Digest(data), data: data}, nil
 }

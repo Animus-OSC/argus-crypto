@@ -45,6 +45,7 @@ type Config struct {
 	Facilitator string `json:"facilitator"` // empty for the default of the network
 	// FacilitatorKey is a file with the ID and private key of a CDP API key.
 	FacilitatorKey  string            `json:"facilitator_key"`
+	SimulationStore string            `json:"simulation_store"`
 	AllowSettlement bool              `json:"allow_settlement"`
 	Prices          map[string]string `json:"prices"` // in millionths of a USDC
 
@@ -156,10 +157,12 @@ func (c Config) check() error {
 		return errors.New("requests_per_minute goes from 1 to 6000")
 	case !secure(c.PublicURL):
 		return errors.New("public_url has to use https, except on this machine")
-	case c.Mode == ReadOnly:
+	case c.SimulationStore != "" && (c.Mode != DryRun || !privateEndpoint(host, c.PublicURL) || c.BehindProxy || len(c.Origins) > 0):
+		return errors.New("simulation_store requires private dry-run settings")
+	case c.Mode == ReadOnly || c.SimulationStore != "":
 		if c.Ledger == "" || c.Key != "" || c.Root != "" || c.Scratch != "" || c.Repository != "" || c.Tools != "" || len(c.Live) != 0 || c.AcceptPoC || c.MaxSeconds != 0 ||
 			c.PayTo != "" || c.Facilitator != "" || c.FacilitatorKey != "" || len(c.Prices) != 0 || c.AgentID != 0 || c.AgentRegistry != "" {
-			return errors.New("read-only requires a ledger and forbids worker, signing, payment and registry settings")
+			return errors.New("an archive-only service requires a ledger and forbids worker, signing, payment and registry settings")
 		}
 		return nil
 	case (c.AllowSettlement || c.AcceptPoC) && (!privateEndpoint(host, c.PublicURL) || c.BehindProxy || len(c.Origins) != 0):

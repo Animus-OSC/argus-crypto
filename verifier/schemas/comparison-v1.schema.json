@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "comparison-v1",
+  "$defs": {
+    "input": {
+      "type": "object",
+      "required": [
+        "path",
+        "seal",
+        "subject",
+        "signer",
+        "trust",
+        "verification",
+        "producer",
+        "verdict",
+        "procedure",
+        "seconds",
+        "environment"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seal": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "subject": {
+          "type": "object",
+          "required": [
+            "profile",
+            "run_id",
+            "repository",
+            "commit"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "profile": {
+              "type": "string",
+              "minLength": 1
+            },
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "repository": {
+              "type": "string",
+              "minLength": 1
+            },
+            "commit": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "signer": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "trust": {
+          "enum": [
+            "explicit-key",
+            "integrity-only"
+          ]
+        },
+        "verification": {
+          "enum": [
+            "signature-and-inventory",
+            "signature-inventory-and-derivation"
+          ]
+        },
+        "producer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verdict": {
+          "type": "string",
+          "minLength": 1
+        },
+        "procedure": {
+          "type": "object"
+        },
+        "seconds": {
+          "type": "number"
+        },
+        "environment": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "version",
+    "policy",
+    "inputs",
+    "differences",
+    "status",
+    "independence",
+    "new_executions",
+    "human_review",
+    "exit_code"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "argus.comparison/v1"
+    },
+    "policy": {
+      "const": "argus.normalized-observations/v1"
+    },
+    "inputs": {
+      "type": "object",
+      "required": [
+        "left",
+        "right"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "left": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/input"
+            },
+            {
+              "type": "object",
+              "required": [
+                "error"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "error": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "right": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/input"
+            },
+            {
+              "type": "object",
+              "required": [
+                "error"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "error": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "status": {
+      "enum": [
+        "AGREE",
+        "DIFFERENT",
+        "NOT_COMPARABLE",
+        "INVALID"
+      ]
+    },
+    "independence": {
+      "const": "not-established"
+    },
+    "new_executions": {
+      "const": 0
+    },
+    "human_review": {
+      "const": "not-assessed"
+    },
+    "exit_code": {
+      "enum": [
+        0,
+        1,
+        2
+      ]
+    },
+    "same_seal": {
+      "type": "boolean"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "status": {
+          "const": "AGREE"
+        },
+        "exit_code": {
+          "const": 0
+        }
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "DIFFERENT"
+        },
+        "exit_code": {
+          "const": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "NOT_COMPARABLE"
+        },
+        "exit_code": {
+          "const": 2
+        }
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "INVALID"
+        },
+        "exit_code": {
+          "const": 2
+        }
+      }
+    }
+  ]
+}

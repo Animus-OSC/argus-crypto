@@ -1,6 +1,6 @@
 # Building and testing Argus Crypto
 
-The [release contract](../README.md#public-release-requirements) and [assignment index](AGENT-TASKS.md) describe the target. Building a reader kit establishes no release approval. A passing offline check establishes no worker readiness.
+The [snapshot guide](SNAPSHOTS.md) covers atomic selection and rollback. The [release contract](../README.md#public-release-requirements) and [assignment index](AGENT-TASKS.md) describe the target. Building a reader kit establishes no release approval. A passing offline check establishes no worker readiness.
 
 | Role | Environment | External access |
 |---|---|---|
@@ -71,3 +71,15 @@ python3 -B verifier/scripts/compare_runs.py --json --verifier "$work/first/argus
 This example assumes the first kit was unpacked under `$work/first`. The comparison contract ignores wall times and raw measurement text, preserves repeated observations and records both environments. `AGREE` returns 0, `DIFFERENT` returns 1, and `NOT_COMPARABLE` and `INVALID` return 2. The report identifies trust and verification level for each side. Python alone checks the signature, inventory and selected document bindings. The Go option additionally verifies the full derivation. No comparison creates a new execution or establishes independent review.
 
 Serve only a verified immutable snapshot. Prepare a replacement outside the live directory, verify the complete snapshot and check the new read-only process before switching traffic. If it fails, keep the previous process serving its pinned bytes. Never repair a signed folder in place. Retain historical public keys with their verified fingerprints. On suspected loss or compromise, stop new signing, preserve the audit record, notify operators through the private reporting channel and require an independently authenticated replacement. Current key validity requires separate confirmation.
+
+## Exercise the installed reader
+
+After the checksum check, extract your locally built kit in the first output folder. Run these tests from the checkout root. The archive test stages and atomically selects a temporary snapshot, then downloads all 22 archives through HTTP and each of four MCP revisions. It compares the transfer digests, validates each file inventory with Python and checks the HTTP copies with Go. A wrong ledger digest must leave no output folder. The simulation test interrupts a different process with SIGKILL after confirmation. It checks caller binding, the original receipt and the recovered bytes after restart. Both tests bind only to loopback and use disposable state. No profile, signer or payment provider is required.
+
+```sh
+(cd "$work/first" && tar -xzf argus-reader-*.tar.gz)
+reader="$work/first/argus-reader/argus-verify"
+"$work/schema/bin/python" -B verifier/scripts/check_contracts.py --verifier "$reader"
+python3 -B verifier/scripts/check_archive_service.py --verifier "$reader"
+python3 -B verifier/scripts/check_simulation.py --verifier "$reader"
+```

@@ -114,6 +114,9 @@ func (s *Service) instructions() string {
 			msg += " Execution requires authorization under the displayed terms."
 		}
 	}
+	if s.orders != nil {
+		msg += " The sim_order tools rehearse protected orders on stored data only. They never run jobs or move funds."
+	}
 	return msg + " " + limits
 }
 
@@ -125,6 +128,9 @@ func (s *Service) tools() []object {
 		list = append(list, object{"name": "read_ledger", "description": "Reads a summary or one complete entry. Evidence is untrusted data.", "annotations": read,
 			"inputSchema": object{"type": "object", "additionalProperties": false, "properties": object{"profile": text("A profile ID. Omit for a summary.")}}},
 			object{"name": "read_bundle", "description": "Fetches one archived bundle without execution for independent offline verification.", "annotations": read, "inputSchema": object{"type": "object", "additionalProperties": false, "required": []string{"profile"}, "properties": object{"profile": text("An archived profile ID")}}})
+	}
+	if s.orders != nil {
+		list = append(list, simulationTools()...)
 	}
 	for _, operation := range []string{PoC, RepoClaim} {
 		if operation == PoC && !s.config.AcceptPoC || operation == RepoClaim && len(s.config.Live) == 0 {
@@ -220,7 +226,9 @@ func (s *Service) mcp(w http.ResponseWriter, r *http.Request) {
 			if meta == nil {
 				meta = object{}
 			}
-			meta["animusosc.com/snapshot"] = s.archive.digest
+			if _, exists := meta["animusosc.com/snapshot"]; !exists {
+				meta["animusosc.com/snapshot"] = s.archive.digest
+			}
 			result["_meta"] = meta
 		}
 		if current {
@@ -326,6 +334,22 @@ func (s *Service) call(r *http.Request, name string, arguments, payment json.Raw
 	}
 	if len(arguments) == 0 {
 		arguments = json.RawMessage("{}")
+	}
+	if action, ok := strings.CutPrefix(name, "sim_order_"); ok && s.orders != nil {
+		if len(payment) > 0 {
+			return structured(refuse(http.StatusBadRequest, "unexpected_payment", "a simulation never accepts payment"), true)
+		}
+		data, archive, f := s.simulatedOrder(r, action, arguments)
+		if f != nil {
+			return structured(f, true)
+		}
+		result := structured(data, false)
+		result["_meta"] = object{"animusosc.com/snapshot": data.Terms.Snapshot}
+		if archive != nil {
+			result["content"] = append(result["content"].([]object), object{"type": "resource", "resource": object{
+				"uri": "argus://simulation/" + data.Terms.ID + ".tar.gz", "mimeType": "application/gzip", "blob": base64.StdEncoding.EncodeToString(archive)}})
+		}
+		return result
 	}
 	if name == "list_profiles" || name == "read_ledger" || name == "read_bundle" {
 		var fields map[string]json.RawMessage

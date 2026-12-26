@@ -21,7 +21,7 @@ On 22 December 2026, Anthropic published 222 research notes on cryptography and 
 
 It has one here. This ledger records what happens when other people run those checks: every result, the sentence of the note that it supports, and what a pass leaves out. **Issues and pull requests are open.**
 
-> **Project status.** The results below describe the published 0.1.0 snapshot. The [public release requirements](#public-release-requirements) define the target behavior and evidence needed for acceptance.
+> **Project status.** The results below describe the published 0.1.0 snapshot. The [public release requirements](#public-release-requirements) define the target behavior and evidence needed for acceptance. The [development build](docs/IMPLEMENTATION.md) supports offline verification and local service tests. It is unsigned and has no release approval.
 
 ## What we found
 
@@ -65,7 +65,7 @@ python3 -B verifier/scripts/verify_seal.py --trust ledger/ledger.pub ledger/bund
 python3 -B verifier/scripts/check_reference.py
 ```
 
-For attribution, authenticate the reference key independently. See [offline checks](docs/OFFLINE-EVIDENCE.md) and the [compatibility table](docs/REFERENCE-CATALOG.md) for the recorded counts and remaining coverage gaps.
+For attribution, authenticate the reference key independently. The [offline key directory](docs/KEY-STATUS.md) distinguishes a historical identity from current authorization. See [offline checks](docs/OFFLINE-EVIDENCE.md) and the [compatibility table](docs/REFERENCE-CATALOG.md) for the recorded counts and remaining coverage gaps.
 
 On Linux x86-64 with Go 1.26.12 and the pinned dependency available, build the native reader and re-derive the recorded results.
 
@@ -80,13 +80,16 @@ The third command should return 0 for authentic evidence and display the origina
 
 - [CLI and readiness](verifier/cmd/argus-verify/README.md) covers JSON, resource diagnostics and exit codes.
 - [Read-only HTTP and MCP](verifier/deploy/READ-ONLY.md) serves a verified, pinned archive without a worker, private key or payment provider.
+- [Order simulation](verifier/deploy/SIMULATED-ORDERS.md) rehearses confirmation, cancellation and recovery from a private local store using archived data only. It makes no real charges.
 - [Reproduction](ledger/REPRODUCE.md) covers explicit acquisition, supported execution hosts and offline comparison.
+- [Snapshot selection](docs/SNAPSHOTS.md) binds an immutable, fully checked ledger to the local reader configuration.
+- [External contributions](witnesses/README.md) describes consent, verification and independent review.
 - [Acceptance index](docs/ACCEPTANCE.md) checks the task graph and binds reviewer evidence to exact candidate bytes.
 - [Build, test and release checks](docs/BUILD-AND-TEST.md) distinguish portable results, required worker evidence and unsigned development packages.
 
 ## What we need
 
-1. **Your run,** above all on a machine with 16 GB of memory or more, or with an Intel processor. Open a pull request that adds your bundle and your public key under `witnesses/`. We check it with `verify_seal.py` and `compare_runs.py` and publish the result, whether it agrees with ours or not.
+1. **Your run,** above all on a machine with 16 GB of memory or more, or with an Intel processor. Review [the safe submission format](witnesses/README.md) before sending public references. We check it with `verify_seal.py` and `compare_runs.py` and publish the result, whether it agrees with ours or not.
 2. **Your reading.** For every note we chose the headline claims and mapped them to checks. If a claim is missing, quoted unfairly or mapped to the wrong check, open an issue.
 3. **Your choice.** If you rely on a note that is not here yet, tell us which one and which of its checks matter to you.
 

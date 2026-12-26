@@ -2,9 +2,11 @@
 
 For public access, start with the [keyless archive reader](READ-ONLY.md). It exposes a pinned snapshot over HTTP and MCP without execution, signing or settlement.
 
+For private restart and delivery tests, see [simulated orders](SIMULATED-ORDERS.md). The opt-in fixture mode has its own local receipt store and never contacts a payment provider.
+
 **Migration.** Every configuration publishing a ledger now requires both `trust` and `snapshot_sha256`. The [simulation example](gateway.json) includes the reference digest. Install the approved public key under the configured path. A profile listed in `live` must fit `max_seconds`. Remove disabled profiles from this list.
 
-**Experimental execution modes.** The existing gateway has no durable order recovery. Keep live settlement disabled for the public release. Both networked settlement modes require explicit operator opt-in through `allow_settlement`, which must be false or omitted in all other modes. Networked settlement requires separate authorization. Networked settlement and third-party program submission both require a loopback listener and loopback URL, with proxy mode and browser origins disabled. Never forward either from an external network.
+**Experimental execution modes.** The existing x402 adapter has no durable order recovery. Keep live settlement disabled for the public release. Both networked settlement modes require explicit operator opt-in through `allow_settlement`, which must be false or omitted in all other modes. Networked settlement requires separate authorization. Networked settlement and third-party program submission both require a loopback listener and loopback URL, with proxy mode and browser origins disabled. Never forward either from an external network.
 
 For a separate execution host, observe the following limits.
 
@@ -39,7 +41,7 @@ python3 scripts/gateway_client.py --url http://127.0.0.1:8402 --operation repo-c
 
 ### Settlement limitations
 
-The public distribution requires no provider account. Tests of the settlement interface use an in-process stand-in. The gateway lacks durable payment reconciliation and authenticated post-restart delivery. It cannot safely sell a job to an external client. A simulation tests control flow only. Keep settlement disabled when deploying these examples.
+The public distribution requires no provider account. Tests of the settlement interface use an in-process stand-in. The x402 adapter lacks durable payment reconciliation and authenticated post-restart delivery. It cannot safely sell a job to an external client. A simulation tests control flow only. Keep settlement disabled when deploying these examples.
 
 ## A machine for it
 

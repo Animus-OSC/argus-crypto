@@ -1,0 +1,16 @@
+{
+  "version": "argus.witness-review/v1",
+  "submission_sha256": "",
+  "operator": "",
+  "reviewer": "",
+  "decision_url": "",
+  "bundle_url": "",
+  "relationship_verified": false,
+  "identity_verified": false,
+  "separate_machine": false,
+  "provenance_verified": false,
+  "privacy_reviewed": false,
+  "consent_verified": false,
+  "comparison": "",
+  "policy": ""
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "catalog-v1",
+  "type": "object",
+  "required": [
+    "version",
+    "digest",
+    "files",
+    "profiles"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "argus.catalog/v1"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "files": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^sha256:[a-f0-9]{64}$"
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "revision",
+          "title",
+          "commit",
+          "runner",
+          "level",
+          "checks",
+          "tools",
+          "cpu_features",
+          "memory_mib",
+          "tasks",
+          "wall_seconds",
+          "jobs",
+          "coverage"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "commit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "runner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "level": {
+            "type": "string"
+          },
+          "checks": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cpu_features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "memory_mib": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tasks": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "wall_seconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "jobs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "coverage": {
+            "type": "object",
+            "required": [
+              "headlines",
+              "by_check",
+              "by_record",
+              "unformalized"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "headlines": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "by_check": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "by_record": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unformalized": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "script": {
+            "type": "string",
+            "minLength": 1
+          },
+          "script_sha256": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

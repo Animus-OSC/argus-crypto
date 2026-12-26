@@ -65,9 +65,26 @@ jobs:
           cd argus-reader
           sha256sum -c --quiet CONTENTS.sha256
           python3 -B verifier/scripts/check_reference.py
+          "$RUNNER_TEMP/schema/bin/python" -B "$GITHUB_WORKSPACE/verifier/scripts/check_contracts.py" --verifier "$PWD/argus-verify"
           ./argus-verify ledger --bundles ledger/bundles --trust ledger/ledger.pub --output ledger --check
           ./argus-verify --json verify-seal --bundle ledger/bundles/000007-quick --trust ledger/ledger.pub |
             python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["data"]["verdict"]=="FAILED" and d["exit_code"]==0'
+      - name: Exercise archive readers and order recovery over loopback
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/service-checks"
+          for suite in archive_service simulation; do
+            python3 -B "verifier/scripts/check_${suite}.py" --verifier "$RUNNER_TEMP/dist/argus-reader/argus-verify" |
+              tee "$RUNNER_TEMP/service-checks/${suite}.json"
+          done
+      - name: Retain service evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: loopback-evidence
+          path: ${{ runner.temp }}/service-checks
+          retention-days: 14
+          if-no-files-found: warn
       - name: Retain unsigned development kit
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

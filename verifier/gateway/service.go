@@ -77,6 +77,7 @@ type job struct {
 type Service struct {
 	config  Config
 	archive *snapshot
+	orders  *simulationStore
 	key     ed25519.PrivateKey
 	pay     Facilitator // nil in a free gateway
 	nonces  nonces
@@ -113,6 +114,14 @@ func New(c Config, log io.Writer) (*Service, error) {
 		s.archive = archive
 	}
 	// This branch never constructs an executor, nonce store or settlement client.
+	if c.SimulationStore != "" {
+		store, err := openSimulationStore(c.SimulationStore, c.Ledger, s.now())
+		if err != nil {
+			return nil, err
+		}
+		s.orders = store
+		return s, nil
+	}
 	if c.Mode == ReadOnly {
 		return s, nil
 	}
@@ -146,7 +155,7 @@ func execute(ctx context.Context, j job, c runner.Config) (runner.Outcome, error
 // parse reads a request. Nothing in it is a command, a path or an address.
 func (s *Service) parse(operation string, body []byte) (job, *failure) {
 	j := job{operation: operation}
-	if s.config.Mode == ReadOnly && (operation == RepoClaim || operation == PoC) {
+	if (s.config.Mode == ReadOnly || s.orders != nil) && (operation == RepoClaim || operation == PoC) {
 		return j, refuse(http.StatusForbidden, "read_only", "this gateway serves archived data only")
 	}
 	switch operation {
@@ -201,7 +210,7 @@ func (s *Service) price(operation, url, reason string, extensions map[string]any
 // sell verifies the payment, runs the job and settles. It returns the result, or
 // a failure, or what has to be paid; and the settlement if there was one.
 func (s *Service) sell(ctx context.Context, j job, paid []byte, required *Required) (*Result, *Settlement, *Required, *failure) {
-	if s.config.Mode == ReadOnly {
+	if s.config.Mode == ReadOnly || s.orders != nil {
 		return nil, nil, nil, refuse(http.StatusForbidden, "read_only", "this gateway serves archived data only")
 	}
 	demand := func(reason string) (*Result, *Settlement, *Required, *failure) {
