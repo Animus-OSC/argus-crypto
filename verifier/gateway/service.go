@@ -184,7 +184,7 @@ func (s *Service) parse(operation string, body []byte) (job, *failure) {
 			err = r.Check()
 		}
 		if err != nil {
-			return j, refuse(http.StatusBadRequest, "invalid_request", "%v", err)
+			return j, refuse(http.StatusBadRequest, "invalid_request", "the submitted program request is invalid")
 		}
 		j.poc = r
 	default:
@@ -224,7 +224,7 @@ func (s *Service) sell(ctx context.Context, j job, paid []byte, required *Requir
 		}
 		var err error
 		if p, err = parsePayment(paid); err != nil {
-			return nil, nil, nil, refuse(http.StatusBadRequest, "invalid_payload", "%v", err)
+			return nil, nil, nil, refuse(http.StatusBadRequest, "invalid_payload", "expected an x402 version 2 payload")
 		}
 		if err := p.check(required.Accepts[0], s.now(), time.Duration(s.config.MaxSeconds)*time.Second+settling); err != nil {
 			return demand(err.Error())
@@ -248,10 +248,7 @@ func (s *Service) sell(ctx context.Context, j job, paid []byte, required *Requir
 			if err != nil {
 				return nil, nil, nil, refuse(http.StatusBadGateway, "facilitator", "authorization service unavailable. Nothing was charged")
 			}
-			if v.InvalidReason == "" {
-				v.InvalidReason = "unexpected_verify_error"
-			}
-			return demand(v.InvalidReason)
+			return demand("authorization_refused")
 		}
 	}
 	start := s.now()
@@ -260,7 +257,7 @@ func (s *Service) sell(ctx context.Context, j job, paid []byte, required *Requir
 		if s.pay != nil {
 			s.nonces.release(p)
 		}
-		s.log.Error("run", "operation", j.operation, "error", err.Error())
+		s.log.Error("run", "operation", logOperation(j.operation), "reason", "no_result")
 		return nil, nil, nil, refuse(http.StatusInternalServerError, "no_result", "the run left no bundle. Nothing was charged")
 	}
 	result.Payment = s.config.Mode
@@ -274,6 +271,12 @@ func (s *Service) sell(ctx context.Context, j job, paid []byte, required *Requir
 		// The caller may have gone: the payment is settled all the same, and not
 		// more than once.
 		x, err := s.pay.Settle(context.WithoutCancel(ctx), paid, terms)
+		// Keep transaction data for reconciliation. Provider diagnostics can
+		// contain credentials, caller data or arbitrary text on any outcome.
+		x.ErrorMessage = ""
+		if x.Success {
+			x.ErrorReason = ""
+		}
 		switch {
 		case err != nil:
 			x = Settlement{ErrorReason: pending, ErrorMessage: "the facilitator did not say whether it settled the payment", Network: terms.Network}
@@ -281,23 +284,30 @@ func (s *Service) sell(ctx context.Context, j job, paid []byte, required *Requir
 		case !x.Success && x.ErrorReason == pending:
 			result.Payment = "pending"
 		case !x.Success:
-			s.log.Warn("settlement refused", "operation", j.operation, "run", result.Assessment.RunID, "reason", clip(x.ErrorReason))
-			required.Error = "settlement failed: " + clip(x.ErrorReason)
+			x.ErrorReason = "settlement_refused"
+			s.log.Warn("settlement refused", "operation", logOperation(j.operation), "reason", x.ErrorReason)
+			required.Error = x.ErrorReason
 			return nil, &x, required, nil
 		case s.config.Mode != DryRun:
 			result.Payment = "settled"
 		}
 		settlement = &x
 	}
-	transaction := ""
-	if settlement != nil {
-		transaction = clip(settlement.Transaction)
+	verdict := result.Verdict
+	if !definite(verdict) && verdict != gap.Incomplete && verdict != gap.EnvironmentMissing {
+		verdict = "unknown"
 	}
-	s.log.Info("run", "operation", j.operation, "run", result.Assessment.RunID, "profile", result.Assessment.Profile, "verdict", string(result.Verdict), "payment", result.Payment, "transaction", transaction, "seconds", int(s.now().Sub(start)/time.Second), "seal", result.SealSHA256)
+	s.log.Info("run", "operation", logOperation(j.operation), "verdict", string(verdict),
+		"payment", result.Payment, "seconds", int(s.now().Sub(start)/time.Second))
 	return result, settlement, nil, nil
 }
 
-func clip(s string) string { return s[:min(len(s), 120)] }
+func logOperation(op string) string {
+	if op == PoC || op == RepoClaim {
+		return op
+	}
+	return "unknown"
+}
 
 // work runs a job in a folder of its own and removes the folder. The caller has
 // the only copy of the bundle.

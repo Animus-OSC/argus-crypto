@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/Animus-OSC/argus-open/internal/wire"
 	"github.com/Animus-OSC/argus-open/verifier/gap"
@@ -308,7 +309,10 @@ func era(h http.Header, method, name string, meta map[string]json.RawMessage) (b
 	case version == "":
 		return bad(headerMismatch, "the header MCP-Protocol-Version is missing", nil)
 	case version != modern:
-		return bad(unsupported, "unsupported protocol version", object{"supported": append([]string{modern}, legacy...), "requested": clip(version)})
+		if _, err := time.Parse(time.DateOnly, version); err != nil {
+			version = "invalid"
+		}
+		return bad(unsupported, "unsupported protocol version", object{"supported": append([]string{modern}, legacy...), "requested": version})
 	case stated == "" || len(meta[metaClient]) == 0 || meta[metaClient][0] != '{':
 		return bad(invalidParams, "_meta needs "+metaVersion+" and "+metaClient, nil)
 	case stated != version:

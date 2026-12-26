@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A small client of the gateway, with Python's standard library alone.
 
-For public evidence use --operation archive, --trust and --snapshot-sha256.
+For public evidence use --operation browse or archive, --trust and --snapshot-sha256.
 See ../deploy/READ-ONLY.md for an example. No execution or payment is involved.
 
 In execution modes it asks for the terms, pays and unpacks the sealed bundle, over HTTP or, with
@@ -24,6 +24,7 @@ import sys
 import tarfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 import verify_seal
@@ -92,17 +93,75 @@ def install(blob, output, trusted, expected_seal, profile=None, verdict=None):
         return statement
 
 
-def fetch_archive(a, trusted):
-    """Read a pinned public snapshot, without requiring a payment or any worker."""
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        raise ValueError("redirect refused for a pinned read")
+
+
+def pinned_ledger(a, trusted):
     url = a.url.rstrip("/")
+    origin = urllib.parse.urlsplit(url)
+    if (not origin.hostname or origin.username is not None or origin.query or origin.fragment or
+            origin.scheme not in {"https", "http"} or origin.path or any(c.isspace() for c in url)):
+        raise ValueError("expected a gateway origin without credentials, path, query or fragment")
+    reader = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     pin = "sha256:" + a.snapshot_sha256
-    with urllib.request.urlopen(url + "/v1/ledger", timeout=30) as r:
+    with reader.open(url + "/v1/ledger", timeout=30) as r:
         raw = bounded(r, 16 * MIB)
         if verify_seal.digest(raw) != pin or r.headers.get("X-Argus-Snapshot") != pin:
             raise ValueError("unexpected ledger snapshot")
     ledger = json.loads(raw, object_pairs_hook=verify_seal.unique)
+    if not isinstance(ledger, dict) or ledger.get("version") != "argus.crypto-ledger/v1":
+        raise ValueError("unsupported ledger")
     if ledger["signer"] != verify_seal.digest(trusted):
         raise ValueError("ledger names a different signer")
+    return reader, url, pin, ledger
+
+
+def browse(a, trusted):
+    """Display data only. Never follow links, load files or call tools named in evidence."""
+    reader, url, pin, ledger = pinned_ledger(a, trusted)
+    entries = {row["profile"]: row for row in ledger["entries"]}
+    if len(entries) != len(ledger["entries"]):
+        raise ValueError("duplicate ledger entry")
+    result = {"version": "argus.reader-view/v1", "snapshot": pin, "signer": ledger["signer"],
+              "repository": ledger["repository"], "commit": ledger["commit"], "tool": ledger["tool"],
+              "limitations": ledger["limitations"], "verification": "ledger_pin_and_signer_reference",
+              "bundle_verified": False}
+    if a.request is not None:
+        if a.request not in entries:
+            raise ValueError("entry absent from pinned ledger. Omit --request to list available entries")
+        result["entry"] = entries[a.request]
+        return result
+    with reader.open(url + "/v1/catalog", timeout=30) as response:
+        if response.headers.get("X-Argus-Snapshot") != pin:
+            raise ValueError("catalog snapshot changed")
+        catalog = json.loads(bounded(response, 4 * MIB), object_pairs_hook=verify_seal.unique)
+    if (not isinstance(catalog, dict) or catalog.get("version") != "argus.gateway-catalog/v1" or
+            catalog.get("snapshot") != pin or not isinstance(catalog.get("profiles"), list)):
+        raise ValueError("unexpected catalog")
+    seen = set()
+    profiles = []
+    for row in catalog["profiles"]:
+        profile = row["profile"]
+        if not isinstance(profile, str) or not profile or profile in seen or not re.fullmatch(
+                r"sha256:[a-f0-9]{64}", row["revision"]):
+            raise ValueError("invalid catalog identity")
+        seen.add(profile)
+        entry = entries.get(profile)
+        if (entry and row.get("seal_sha256") != entry["seal_sha256"]) or (
+                not entry and ("seal_sha256" in row or row.get("eligibility") == "archived")):
+            raise ValueError("catalog contradicts the pinned ledger")
+        profiles.append({k: row[k] for k in ("profile", "title", "revision", "eligibility")})
+    result["catalog"] = {"source": "gateway_advertisement", "profiles": profiles}
+    result["entries"] = [{k: row[k] for k in ("profile", "title", "verdict", "seal_sha256")}
+                         for row in entries.values()]
+    return result
+
+
+def fetch_archive(a, trusted):
+    """Read a pinned public snapshot, without requiring a payment or any worker."""
+    reader, url, pin, ledger = pinned_ledger(a, trusted)
     matches = [row for row in ledger["entries"] if row["profile"] == a.request]
     if len(matches) != 1:
         raise ValueError("expected exactly one matching entry")
@@ -159,7 +218,7 @@ def fetch_archive(a, trusted):
         blob = base64.b64decode(resources[0]["blob"], validate=True)
         expected = meta["archive_sha256"]
     else:
-        with urllib.request.urlopen(url + "/v1/bundles/" + seal, timeout=30) as r:
+        with reader.open(url + "/v1/bundles/" + seal, timeout=30) as r:
             if r.headers.get("X-Argus-Snapshot") != pin or r.headers.get_content_type() != "application/gzip":
                 raise ValueError("unexpected snapshot or media type")
             blob = bounded(r, 67 * MIB)
@@ -239,16 +298,25 @@ def payer(path):
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--url", required=True)
-    p.add_argument("--operation", required=True, choices=["archive", "repo-claim", "poc"])
-    p.add_argument("--request", required=True, help="a JSON file, or the name of a profile")
+    p.add_argument("--operation", required=True, choices=["browse", "archive", "repo-claim", "poc"])
+    p.add_argument("--request", help="a JSON file or profile name. Omit for the browse index")
     p.add_argument("--files", help="the folder with the files of a proof of concept")
-    p.add_argument("--output", required=True, help="a new folder for the bundle")
-    p.add_argument("--trust", help="trusted public key file, required for archive")
-    p.add_argument("--snapshot-sha256", help="pinned ledger digest in lowercase hex, required for archive")
+    p.add_argument("--output", help="a new folder for the bundle, except when browsing")
+    p.add_argument("--trust", help="trusted public key file, required for archive and browse")
+    p.add_argument("--snapshot-sha256", help="pinned ledger digest in lowercase hex for archive and browse")
     p.add_argument("--protocol", choices=PROTOCOLS, help="MCP revision for archive retrieval")
     p.add_argument("--mcp", action="store_true", help="call the tool of the MCP server")
     p.add_argument("--payer", metavar="FILE", help="the key of an account on Base Sepolia that has test USDC")
     a = p.parse_args()
+    if a.operation == "browse":
+        if (not a.trust or not re.fullmatch("[a-f0-9]{64}", a.snapshot_sha256 or "") or a.mcp or
+                any(x is not None for x in (a.files, a.payer, a.output, a.protocol))):
+            p.error("browse needs --trust and --snapshot-sha256 and accepts only an optional --request")
+        view = browse(a, verify_seal.parse_key(verify_seal.read(a.trust, 4096)))
+        print(json.dumps(view, ensure_ascii=True, allow_nan=False).replace("<", "\\u003c").replace(">", "\\u003e"))
+        return
+    if not a.request or not a.output:
+        p.error("this operation requires --request and --output")
     if os.path.lexists(a.output) or not os.path.isdir(os.path.dirname(os.path.abspath(a.output))):
         p.error("--output has to be a new folder in an existing one")
     trusted = verify_seal.parse_key(verify_seal.read(a.trust, 4096)) if a.trust else None
@@ -257,7 +325,7 @@ def main():
             p.error("archive requires --trust and --snapshot-sha256, forbids --files and --payer and accepts --protocol only with --mcp")
         return fetch_archive(a, trusted)
     if a.protocol or a.snapshot_sha256:
-        p.error("--protocol and --snapshot-sha256 are only available for archive")
+        p.error("unexpected protocol or snapshot option for this operation")
     if a.operation == "repo-claim":
         body = {"profile": a.request}
     else:

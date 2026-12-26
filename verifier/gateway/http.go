@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"log"
 	"mime"
 	"net"
 	"net/http"
@@ -48,7 +49,8 @@ func (s *Service) Serve(ctx context.Context) error {
 func (s *Service) serve(ctx context.Context, l net.Listener) error {
 	limit := time.Duration(s.config.MaxSeconds) * time.Second
 	server := &http.Server{Handler: s.Handler(), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 30 * time.Second, WriteTimeout: limit + 4*settling, IdleTimeout: time.Minute, MaxHeaderBytes: 32 << 10}
-	s.log.Info("listening", "address", l.Addr().String(), "mode", s.config.Mode, "capabilities", s.capabilities())
+	server.ErrorLog = log.New(transportLog{s}, "", 0)
+	s.log.Info("listening", "address", l.Addr().String(), "mode", s.config.Mode)
 	done := make(chan error, 1)
 	go func() {
 		<-ctx.Done()
@@ -60,6 +62,14 @@ func (s *Service) serve(ctx context.Context, l net.Listener) error {
 		return err
 	}
 	return <-done
+}
+
+// net/http can include a client address and panic data in its error output.
+type transportLog struct{ service *Service }
+
+func (l transportLog) Write(p []byte) (int, error) {
+	l.service.log.Warn("http_server_error")
+	return len(p), nil
 }
 
 // Handler is the whole service.

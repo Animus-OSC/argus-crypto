@@ -38,7 +38,45 @@ argus-verify verify-seal --trust ledger/ledger.pub --bundle "$work/mcp"
 
 Both downloads should yield the same archive digest. Both seal checks succeed. The recorded outcome remains `FAILED`. The client verifies the pinned HTTP ledger even when it retrieves the entry and binary attachment over MCP. It checks the signed inventory in a private staging directory before installing it. No account, public compute endpoint or wallet is involved. Treat all evidence text as untrusted data.
 
+## Browse without a download
+
+From the unpacked kit, use a fresh shell with the server above listening on loopback. The standard library is sufficient. These commands print a JSON index and one entry. They create no output directory and accept no credentials. Obtain both the ledger digest and the public key through a separately trusted channel.
+
+```sh
+browse_archive() {
+    python3 -BS verifier/scripts/gateway_client.py --url http://127.0.0.1:8402 \
+      --operation browse --trust ledger/ledger.pub \
+      --snapshot-sha256 02255dace0f078d6f9f02d4cb5c695007590fba231c4cebc64177a4c3b5d5236 "$@"
+}
+browse_archive
+browse_archive --request crypto-notes/000007/quick
+```
+
+Use a configured HTTPS origin outside loopback. The client expects an origin without a path, credentials, query or fragment. Browse requests ignore environment proxies and refuse redirects. The index separates the server's advertised catalog from the pinned ledger. Catalog revisions are advertisements, outside the ledger signature. A matching snapshot digest and public key reference leave `bundle_verified` false. Use the archive operation and offline verifier above for a signed inventory. A missing entry produces a nonzero exit and a hint to refresh the index. Changing the trusted pin is a separate operator action.
+
+## Display in ANIMUS Space
+
+An optional local adapter can execute the second command with a fixed argument vector and an exact profile selected from the index. Pass its single JSON response as data. Keep process execution, filesystem access and network credentials out of the view. Validate the expected digest against the application's configured pin. Only assign quoted text to a plain text node.
+
+```js
+function displayEntry(node, view, pinnedDigest, profile) {
+  if (view.version !== "argus.reader-view/v1" ||
+      view.snapshot !== pinnedDigest || view.entry?.profile !== profile) {
+    throw new Error("Entry unavailable for this snapshot")
+  }
+  const {entry, snapshot, signer, repository, commit, tool, limitations} = view
+  node.textContent = JSON.stringify({
+    snapshot, signer, repository, commit, tool, limitations, entry,
+    verification: "Pinned ledger only. Check the bundle separately."
+  }, null, 2)
+}
+```
+
+Render text in a wrapping `pre` element. Never pass evidence text through an HTML renderer, URL loader, shell, prompt or tool dispatcher. On failure clear the previous entry and show the error. The adapter works independently of a Space account or hosted model.
+
 ## Read contract
+
+See [gateway diagnostics and privacy](PRIVACY.md) for the service log fields, client-visible data and operator responsibilities.
 
 | Anonymous operation | Result |
 |---|---|

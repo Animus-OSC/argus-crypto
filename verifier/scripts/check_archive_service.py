@@ -76,8 +76,21 @@ def exercise(work, exe):
     env = {**os.environ, "no_proxy": "127.0.0.1", "NO_PROXY": "127.0.0.1"}
     archives = {}
     with service(work / "loopback.json", config, exe) as url:
+        browse = [sys.executable, "-BS", CLIENT, "--url", url, "--operation", "browse",
+                  "--trust", KEY, "--snapshot-sha256", snapshot.sha(raw)]
+        index = json.loads(subprocess.check_output(browse, env=env, timeout=15))
+        require(index["snapshot"] == "sha256:" + snapshot.sha(raw) and
+                index["bundle_verified"] is False and len(index["entries"]) == len(rows) and
+                {r["profile"] for r in rows} <= {p["profile"] for p in index["catalog"]["profiles"]},
+                "incomplete read-only index")
+        missing = subprocess.run(browse + ["--request", "missing"], capture_output=True, env=env, timeout=15)
+        require(missing.returncode != 0 and b"Omit --request" in missing.stderr, "missing entry accepted")
         for n, row in enumerate(rows):
             profile = row["profile"]
+            view = json.loads(subprocess.check_output(browse + ["--request", profile], env=env, timeout=15))
+            require(view["entry"] == row and view["limitations"] == json.loads(raw)["limitations"]
+                    and view["signer"] == index["signer"] and view["snapshot"] == index["snapshot"],
+                    "different evidence in entry view")
             cli = [sys.executable, "-B", CLIENT, "--url", url, "--operation", "archive",
                    "--request", profile, "--trust", KEY, "--snapshot-sha256", snapshot.sha(raw)]
             for version in [None, *PROTOCOLS]:
@@ -99,7 +112,9 @@ def exercise(work, exe):
                 and not rejected.exists(), "wrong snapshot accepted or partially installed")
     print(json.dumps({"status": "PASS", "manifest_sha256": pin, "ledger_sha256": snapshot.sha(raw),
                       "protocols": PROTOCOLS, "http": len(rows), "mcp": len(rows) * len(PROTOCOLS),
-                      "offline_go": len(archives), "wrong_pin_refused": True, "archive_sha256": archives}))
+                      "offline_go": len(archives), "wrong_pin_refused": True, "archive_sha256": archives,
+                      "browse": {"entries": len(rows), "catalog": len(index["catalog"]["profiles"]),
+                                 "missing_refused": True, "preserved_limitations": True}}))
 
 
 if __name__ == "__main__":

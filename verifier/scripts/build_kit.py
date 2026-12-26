@@ -22,7 +22,7 @@ PREFIX = "argus-reader"
 ASSETS = ["LICENSE", "NOTICE", "docs/REFERENCE-CATALOG.md", "docs/OFFLINE-EVIDENCE.md",
           "docs/SNAPSHOTS.md", "docs/READER-KIT.md", "docs/KEY-STATUS.md",
           "verifier/ledger/reference-v1.json", "verifier/ledger/keys-v1.json",
-          "verifier/deploy/READ-ONLY.md", "verifier/deploy/SIMULATED-ORDERS.md",
+          "verifier/deploy/READ-ONLY.md", "verifier/deploy/SIMULATED-ORDERS.md", "verifier/deploy/PRIVACY.md",
           "verifier/deploy/read-only.json", "docs/HISTORY.md", "docs/READER-OPERATIONS.md",
           "verifier/deploy/Caddyfile.reader", "verifier/deploy/argus-reader.service",
           "verifier/scripts/ledger_view.html",
