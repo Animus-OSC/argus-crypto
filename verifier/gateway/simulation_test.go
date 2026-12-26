@@ -256,6 +256,7 @@ func TestSimulationConfiguration(t *testing.T) {
 
 func TestSimulationPendingAndExpiredQuote(t *testing.T) {
 	c := simConfig(t)
+	c.SimulationOutcome = "timeout-accepted"
 	d := reader(t, c)
 	q := d.requestState(t, "quote", 1, "profile", failedFixture)
 	other := d.requestState(t, "quote", 2, "profile", failedFixture)
@@ -269,7 +270,7 @@ func TestSimulationPendingAndExpiredQuote(t *testing.T) {
 	if err != nil || rec == nil {
 		t.Fatal(err)
 	}
-	for range 2 {
+	for range 3 {
 		if err := st.advance(dir, rec, d.archive, d.now()); err != nil {
 			t.Fatal(err)
 		}

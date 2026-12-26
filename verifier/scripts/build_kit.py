@@ -23,12 +23,15 @@ ASSETS = ["LICENSE", "NOTICE", "docs/REFERENCE-CATALOG.md", "docs/OFFLINE-EVIDEN
           "docs/SNAPSHOTS.md", "docs/READER-KIT.md", "docs/KEY-STATUS.md",
           "verifier/ledger/reference-v1.json", "verifier/ledger/keys-v1.json",
           "verifier/deploy/READ-ONLY.md", "verifier/deploy/SIMULATED-ORDERS.md",
-          "verifier/deploy/read-only.json",
+          "verifier/deploy/read-only.json", "docs/HISTORY.md", "docs/READER-OPERATIONS.md",
+          "verifier/deploy/Caddyfile.reader", "verifier/deploy/argus-reader.service",
+          "verifier/scripts/ledger_view.html",
           "verifier/cmd/argus-verify/README.md", "verifier/go.mod", "verifier/go.sum",
           "verifier/schemas", "verifier/catalog/profiles", "verifier/catalog/scripts",
           "ledger/bundles", "ledger/ledger.json", "ledger/LEDGER.md", "ledger/ledger.pub"]
 ASSETS += ["verifier/scripts/" + name + ".py" for name in
-           ("snapshot", "verify_seal", "trust_status", "check_reference", "check_schemas", "compare_runs", "gateway_client")]
+           ("snapshot", "verify_seal", "trust_status", "check_reference", "check_schemas", "compare_runs", "gateway_client",
+            "ledger_history", "witness_index", "render_ledger", "reader_store", "verify_distribution")]
 
 
 def run(args, cwd=MODULE):
@@ -58,9 +61,11 @@ def materials(stage, revision):
         dest = stage / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dest)
+    shutil.copyfile(ROOT / "docs/REPRODUCE-READER.md", stage / "ledger/REPRODUCE.md")
     guide = (stage / "docs/READER-KIT.md").read_text(encoding="utf-8")
     guide = guide.replace("](../verifier/", "](verifier/").replace("](SNAPSHOTS.md)", "](docs/SNAPSHOTS.md)")
-    guide = guide.replace("](KEY-STATUS.md)", "](docs/KEY-STATUS.md)")
+    for doc in ("KEY-STATUS.md", "READER-OPERATIONS.md", "HISTORY.md"):
+        guide = guide.replace(f"]({doc})", f"](docs/{doc})")
     (stage / "README.md").write_text(guide, encoding="utf-8")
     binary = stage / "argus-verify"
     run(BUILD + ["-o", str(binary), "./cmd/argus-verify"])

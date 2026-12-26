@@ -40,4 +40,6 @@ python3 -B verifier/scripts/compare_runs.py --json --verifier ./argus-verify \
 
 The optional [order simulation](../verifier/deploy/SIMULATED-ORDERS.md) rehearses recovery with a private local store and archived files only. It runs no research and makes no real charges.
 
+See the [revision history](HISTORY.md) for supplementary corrections and the [operator guide](READER-OPERATIONS.md) for backup and restoration.
+
 Remove only the unpacked kit to uninstall. Retain user data and prior trusted versions separately.

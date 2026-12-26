@@ -310,18 +310,77 @@ func check(s Statement) error {
 	return nil
 }
 
-// GenerateKey writes a new private key and the public key beside it, both
-// readable by their owner only. Existing files are never replaced.
+// GenerateKey requires stable operator-controlled directories. Stage both
+// files before linking either one. Link the public file first so a failed
+// publication never leaves an orphaned private key at its requested path.
 func GenerateKey(private, public string) (ed25519.PublicKey, error) {
 	pub, key, err := ed25519.GenerateKey(nil)
 	if err != nil {
 		return nil, err
 	}
-	if err := localio.Publish(private, []byte(base64.StdEncoding.EncodeToString(key.Seed())+"\n")); err != nil {
-		return nil, fmt.Errorf("private key: %w", err)
+	defer clear(key)
+	return publishPair(private, public, pub, key, os.Link)
+}
+
+func publishPair(private, public string, pub ed25519.PublicKey, key ed25519.PrivateKey,
+	link func(string, string) error) (out ed25519.PublicKey, err error) {
+	var targets, stage [2]string
+	for i, name := range []string{public, private} {
+		targets[i], err = filepath.Abs(name)
+		if err != nil || name == "" || filepath.Clean(name) != name || !localio.PlainDir(filepath.Dir(targets[i])) {
+			return nil, errors.New("key output needs a plain parent directory")
+		}
+		if _, e := os.Lstat(targets[i]); !errors.Is(e, os.ErrNotExist) {
+			return nil, errors.New("key output must be a new file")
+		}
 	}
-	if err := localio.Publish(public, []byte(base64.StdEncoding.EncodeToString(pub)+"\n")); err != nil {
-		return nil, fmt.Errorf("public key: %w", err)
+	if targets[0] == targets[1] {
+		return nil, errors.New("key outputs must be distinct")
+	}
+	for i, raw := range [][]byte{pub, key[:ed25519.SeedSize]} {
+		f, e := os.CreateTemp(filepath.Dir(targets[i]), ".argus-key-*")
+		if e != nil {
+			return nil, e
+		}
+		stage[i] = f.Name()
+		defer os.Remove(stage[i])
+		body := base64.StdEncoding.AppendEncode(nil, raw)
+		if e = f.Chmod(0600); e == nil {
+			_, e = f.Write(append(body, '\n'))
+		}
+		clear(body)
+		if e == nil {
+			e = f.Sync()
+		}
+		if e = errors.Join(e, f.Close()); e != nil {
+			return nil, e
+		}
+	}
+	for i, name := range targets {
+		if e := link(stage[i], name); e != nil {
+			return nil, fmt.Errorf("publish key: %w", e)
+		}
+		defer func() {
+			if err == nil {
+				return
+			}
+			a, e1 := os.Lstat(stage[i])
+			b, e2 := os.Lstat(name)
+			if e1 == nil && e2 == nil && os.SameFile(a, b) {
+				err = errors.Join(err, os.Remove(name))
+			} else {
+				err = errors.Join(err, errors.New("key output changed during rollback"))
+			}
+		}()
+	}
+	for _, name := range targets {
+		d, e := os.Open(filepath.Dir(name))
+		if e != nil {
+			return nil, e
+		}
+		if e = errors.Join(d.Sync(), d.Close()); e != nil {
+			return nil, e
+		}
 	}
 	return pub, nil
 }
@@ -329,8 +388,8 @@ func GenerateKey(private, public string) (ed25519.PublicKey, error) {
 // LoadKey reads a private key and refuses one that others can read.
 func LoadKey(name string) (ed25519.PrivateKey, error) {
 	info, err := os.Lstat(name)
-	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm()&0077 != 0 {
-		return nil, errors.New("the signing key must be a regular file with mode 0600")
+	if err != nil || !info.Mode().IsRegular() || (info.Mode().Perm() != 0600 && info.Mode().Perm() != 0400) {
+		return nil, errors.New("the signing key must be a regular file with mode 0600 or 0400")
 	}
 	raw, err := localio.Read(name, 128)
 	if err != nil {

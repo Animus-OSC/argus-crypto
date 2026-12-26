@@ -84,6 +84,10 @@ The third command should return 0 for authentic evidence and display the origina
 - [Reproduction](ledger/REPRODUCE.md) covers explicit acquisition, supported execution hosts and offline comparison.
 - [Snapshot selection](docs/SNAPSHOTS.md) binds an immutable, fully checked ledger to the local reader configuration.
 - [External contributions](witnesses/README.md) describes consent, verification and independent review.
+- [Reviewed history](docs/HISTORY.md) links corrections, withdrawals and witness comparisons to immutable observations.
+- [Reader operations](docs/READER-OPERATIONS.md) covers backup, recovery, service isolation and the local reverse proxy.
+- [Distribution checks](docs/DISTRIBUTION.md) separate unsigned inspection from publisher authentication.
+- [Local Linux tests](docs/LOCAL-LINUX.md) run the mandatory synthetic suites inside disposable guests.
 - [Acceptance index](docs/ACCEPTANCE.md) checks the task graph and binds reviewer evidence to exact candidate bytes.
 - [Build, test and release checks](docs/BUILD-AND-TEST.md) distinguish portable results, required worker evidence and unsigned development packages.
 

@@ -4,7 +4,7 @@ package gateway
 
 // This is a rehearsal of order state transitions using a verified archived
 // bundle. No worker, wallet, facilitator, or signing key participates. The
-// simulated charge is a local atomic state change, never a network request.
+// provider decision is a local file, never a network request.
 
 import (
 	"context"
@@ -33,7 +33,10 @@ const (
 	maxSimRequest = 4096
 )
 
-type simulationStore struct{ dir string }
+type simulationStore struct {
+	dir      string
+	counters simCounters
+}
 
 type simQuote struct {
 	ID          string `json:"order_id"`
@@ -47,6 +50,7 @@ type simQuote struct {
 	Policy      string `json:"policy"`
 	ConfirmBy   int64  `json:"confirm_by"`
 	RetainUntil int64  `json:"retain_until"`
+	Scenario    string `json:"simulation_outcome,omitempty"`
 }
 
 type simTransition struct {
@@ -66,6 +70,11 @@ type simView struct {
 	SimulatedCharges int             `json:"simulated_charges"`
 	DeliveryUntil    int64           `json:"delivery_until,omitempty"`
 	Receipt          string          `json:"simulated_receipt,omitempty"`
+	Reference        string          `json:"attempt_reference,omitempty"`
+	ClaimedAt        int64           `json:"attempt_claimed_at,omitempty"`
+	Lookups          int             `json:"lookup_count,omitempty"`
+	ReviewDigest     string          `json:"review_evidence_sha256,omitempty"`
+	Support          string          `json:"support_reference,omitempty"`
 }
 
 // Only the inner order is returned to clients. The high-entropy credential
@@ -142,6 +151,9 @@ func openSimulationStore(path, archive string, now time.Time) (*simulationStore,
 		return nil, err
 	}
 	for _, e := range entries {
+		if err := st.cleanStaging(dir, e); err != nil {
+			return nil, err
+		}
 		if id, ok := strings.CutSuffix(e.Name(), ".json"); ok && snapshotPattern.MatchString(id) {
 			rec, err := st.read(id)
 			if err != nil || rec == nil {
@@ -158,9 +170,16 @@ func openSimulationStore(path, archive string, now time.Time) (*simulationStore,
 func (st *simulationStore) path(id, suffix string) string { return filepath.Join(st.dir, id+suffix) }
 
 func (st *simulationStore) read(id string) (*simRecord, error) {
+	if !snapshotPattern.MatchString(id) {
+		return nil, errors.New("invalid simulation identifier")
+	}
 	path := st.path(id, ".json")
-	if _, err := os.Lstat(path); errors.Is(err, os.ErrNotExist) {
+	fi, err := os.Lstat(path)
+	if errors.Is(err, os.ErrNotExist) {
 		return nil, nil
+	}
+	if err != nil || !fi.Mode().IsRegular() || fi.Mode().Perm() != 0600 || fi.Sys().(*syscall.Stat_t).Uid != uint32(os.Geteuid()) {
+		return nil, errors.New("invalid simulation record permissions")
 	}
 	raw, err := localio.Read(path, 64<<10)
 	if err != nil {
@@ -170,6 +189,10 @@ func (st *simulationStore) read(id string) (*simRecord, error) {
 	o := &rec.Order
 	if !wire.Unique(raw, 8) || json.Unmarshal(raw, &rec) != nil || rec.Checksum != rec.digest() || o.Version != simVersion || o.Terms.ID != id ||
 		o.QuoteHash != o.Terms.digest() || len(o.History) == 0 || o.SimulatedCharges < 0 || o.SimulatedCharges > 1 ||
+		!validScenario(o.Terms.Scenario) || o.Lookups < 0 || o.Lookups > maxSimLookups ||
+		o.Reference != "" && (o.Reference != o.reference() || o.ClaimedAt <= 0) ||
+		o.Reference == "" && (o.ClaimedAt != 0 || o.Lookups != 0) ||
+		o.SimulatedCharges == 1 && o.Receipt != o.receipt() || o.SimulatedCharges == 0 && o.Receipt != "" ||
 		(o.SimulatedCharges == 1) != (o.last().Settlement == "settled") {
 		return nil, errors.New("invalid simulated order")
 	}
@@ -189,7 +212,7 @@ func (st *simulationStore) save(dir *os.File, rec *simRecord) error {
 		return err
 	}
 	defer os.Remove(f.Name())
-	if _, err = f.Write(raw); err == nil {
+	if err = writeSimRecord(f, raw); err == nil {
 		err = f.Sync()
 	}
 	err = errors.Join(err, f.Close())
@@ -200,6 +223,14 @@ func (st *simulationStore) save(dir *os.File, rec *simRecord) error {
 		return err
 	}
 	return dir.Sync()
+}
+
+func writeSimRecord(w io.Writer, raw []byte) error {
+	n, err := w.Write(raw)
+	if err == nil && n != len(raw) {
+		return io.ErrShortWrite
+	}
+	return err
 }
 
 func (st *simulationStore) spaceFor(extra int, creating bool) bool {
@@ -226,7 +257,7 @@ func (st *simulationStore) expire(dir *os.File, rec *simRecord, now time.Time) e
 	last := o.last()
 	// A pending authorization already has durable bytes. It can be reconciled
 	// after the retention boundary and must not lose its artifact meanwhile.
-	if last.Settlement == "pending" || last.Event == "cancelled" {
+	if last.Settlement == "pending" || last.Event == "cancelled" || last.Event == "disputed" {
 		return nil
 	}
 	if last.Event == "expired" || now.Unix() >= max(o.Terms.RetainUntil, o.DeliveryUntil) || (last.Event == "quoted" && now.Unix() >= o.Terms.ConfirmBy) {
@@ -252,7 +283,7 @@ func (st *simulationStore) artifact(o *simView) ([]byte, error) {
 	return raw, nil
 }
 
-// One call performs at most one transition. Re-entering after any persisted
+// One call performs at most one submission. Re-entering after any persisted
 // boundary resumes that transition without scheduling a second archive job.
 func (st *simulationStore) advance(dir *os.File, rec *simRecord, a *snapshot, now time.Time) error {
 	o := &rec.Order
@@ -283,23 +314,15 @@ func (st *simulationStore) advance(dir *os.File, rec *simRecord, a *snapshot, no
 			o.DeliveryUntil = now.Add(24 * time.Hour).Unix()
 			o.transition(now, "delivered", "complete", "available", "not-charged")
 		}
-	case "intent":
-		if _, err := st.artifact(o); err != nil {
-			return err
-		}
-		// The local confirmation and receipt constitute the sole simulated
-		// effect. Never call the real x402 adapter, even during recovery.
-		o.Receipt = seal.Digest([]byte(simVersion + "\n" + o.QuoteHash))
-		o.SimulatedCharges = 1
-		o.DeliveryUntil = now.Add(24 * time.Hour).Unix()
-		o.transition(now, "confirmed", "complete", "available", "settled")
+	case "intent", "unresolved", "review_required":
+		return st.settle(dir, rec, now)
 	default:
 		return errors.New("order cannot advance")
 	}
 	return st.save(dir, rec)
 }
 
-func (s *Service) simulatedOrder(r *http.Request, action string, body []byte) (*simView, []byte, *failure) {
+func (s *Service) simulatedOrderRequest(r *http.Request, action string, body []byte) (*simView, []byte, *failure) {
 	st := s.orders
 	if st == nil || s.config.Mode != DryRun || s.pay != nil || s.run != nil || s.archive == nil {
 		return nil, nil, refuse(403, "disabled", "simulation disabled")
@@ -335,8 +358,10 @@ func (s *Service) simulatedOrder(r *http.Request, action string, body []byte) (*
 	}
 	if rec == nil && action == "quote" {
 		// Never silently rebind an orphaned payload to a new requester.
-		if _, err := os.Lstat(st.path(id, ".tar.gz")); !errors.Is(err, os.ErrNotExist) {
-			return storage()
+		for _, suffix := range []string{".tar.gz", ".outcome", ".review"} {
+			if _, err := os.Lstat(st.path(id, suffix)); !errors.Is(err, os.ErrNotExist) {
+				return storage()
+			}
 		}
 		b := s.archive.byProfile[fields["profile"]]
 		if b == nil {
@@ -346,7 +371,7 @@ func (s *Service) simulatedOrder(r *http.Request, action string, body []byte) (*
 		if err != nil || !st.spaceFor(4096, true) {
 			return storage()
 		}
-		terms := simQuote{ID: id, Operation: "archive-rehearsal", Profile: b.profile, Revision: seal.Digest(raw), Snapshot: s.archive.digest, Seal: b.seal, Archive: b.digest,
+		terms := simQuote{ID: id, Scenario: s.config.SimulationOutcome, Operation: "archive-rehearsal", Profile: b.profile, Revision: seal.Digest(raw), Snapshot: s.archive.digest, Seal: b.seal, Archive: b.digest,
 			Amount: 1, Policy: "One simulated unit for a definite archived verdict. No money moves.", ConfirmBy: now.Add(10 * time.Minute).Unix(), RetainUntil: now.Add(24 * time.Hour).Unix()}
 		rec = &simRecord{Owner: owner, Order: simView{Version: simVersion, Terms: terms, QuoteHash: terms.digest(), Verdict: gap.Verdict(b.verdict)}}
 		rec.Order.transition(now, "quoted", "waiting", "absent", "not-started")
@@ -364,7 +389,13 @@ func (s *Service) simulatedOrder(r *http.Request, action string, body []byte) (*
 	if err := st.expire(dir, rec, now); err != nil {
 		return storage()
 	}
+	if err := st.checkDelivery(dir, rec, now); err != nil {
+		return storage()
+	}
 	event := o.last().Event
+	if event == "disputed" && action != "status" {
+		return nil, nil, refuse(503, "delivery_disputed", "read status for your private support reference")
+	}
 	if event == "expired" && action != "status" {
 		return nil, nil, refuse(410, "expired", "the simulation has expired")
 	}
@@ -387,12 +418,15 @@ func (s *Service) simulatedOrder(r *http.Request, action string, body []byte) (*
 		if event == "cancelled" {
 			return nil, nil, refuse(409, "order_conflict", "order was cancelled")
 		}
-		for o.last().Event != "delivered" && o.last().Event != "confirmed" {
+		for o.last().Event == "quoted" || o.last().Event == "authorized" || o.last().Settlement == "pending" {
 			if r.Context().Err() != nil {
 				return storage()
 			}
-			if err := st.advance(dir, rec, s.archive, now); err != nil {
+			if err := st.advance(dir, rec, s.archive, s.now()); err != nil {
 				return storage()
+			}
+			if o.last().Event == "unresolved" || o.last().Event == "review_required" {
+				break
 			}
 		}
 		if _, err := st.artifact(o); err != nil {
@@ -471,7 +505,9 @@ func (s *Service) simulatedOrderHTTP(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Argus-Order", data.Terms.ID)
 
 		w.WriteHeader(http.StatusOK)
-		_, _ = w.Write(archive)
+		if n, err := w.Write(archive); err != nil || n != len(archive) {
+			s.orders.counters.failedWrites.Add(1)
+		}
 		return
 	}
 	reply(w, http.StatusOK, data)

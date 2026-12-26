@@ -1,6 +1,6 @@
 # argus-verify command results
 
-Use the [repository quick start](../../../README.md#check-us) to build the native verifier. Run these examples at the repository root with the resulting binary on `PATH`. Help, inventory, seal verification and ledger comparison are offline. They require neither an account nor a running gateway.
+Use the [quick start](../../../README.md) for the current checkout or extracted kit. Run these examples at its root with the verified binary on `PATH`. Help, inventory, seal verification and ledger comparison are offline. They require neither an account nor a running gateway.
 
 ```sh
 argus-verify --help
@@ -36,7 +36,7 @@ Pass each named option once, with a nonempty value where required. Use `--name=v
 
 Verify both sides of the result. For the archived `000007-quick` example, `outcome` is `ok`, `exit_code` is 0 and `data.verdict` is `FAILED`. Verification confirms file integrity, consistency of the evidence, selected trust mode and profile recognition separately. A user-supplied trusted key yields its fingerprint. `--integrity-only` reports `signer_trust` as `unchecked`. An unrecognized profile requires separate review of its mapping. A rejected bundle returns 2.
 
-The following are selected fields of three regression cases from [the command tests](report_test.go). The interrupted case uses an already-cancelled context, without starting any workload.
+The following are selected fields of three regression cases from the source checkout’s `verifier/cmd/argus-verify/report_test.go`. The interrupted case uses an already-cancelled context, without starting any workload.
 
 | Input | Outcome | Exit | Additional observation |
 |---|---|---|---|

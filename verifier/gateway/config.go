@@ -44,10 +44,11 @@ type Config struct {
 	PayTo       string `json:"pay_to"`
 	Facilitator string `json:"facilitator"` // empty for the default of the network
 	// FacilitatorKey is a file with the ID and private key of a CDP API key.
-	FacilitatorKey  string            `json:"facilitator_key"`
-	SimulationStore string            `json:"simulation_store"`
-	AllowSettlement bool              `json:"allow_settlement"`
-	Prices          map[string]string `json:"prices"` // in millionths of a USDC
+	FacilitatorKey    string            `json:"facilitator_key"`
+	SimulationOutcome string            `json:"simulation_outcome"`
+	SimulationStore   string            `json:"simulation_store"`
+	AllowSettlement   bool              `json:"allow_settlement"`
+	Prices            map[string]string `json:"prices"` // in millionths of a USDC
 
 	Key            string `json:"key"`
 	Repository     string `json:"repository"`
@@ -157,6 +158,8 @@ func (c Config) check() error {
 		return errors.New("requests_per_minute goes from 1 to 6000")
 	case !secure(c.PublicURL):
 		return errors.New("public_url has to use https, except on this machine")
+	case !validScenario(c.SimulationOutcome) || (c.SimulationOutcome != "" && c.SimulationStore == ""):
+		return errors.New("simulation_outcome requires a supported private rehearsal")
 	case c.SimulationStore != "" && (c.Mode != DryRun || !privateEndpoint(host, c.PublicURL) || c.BehindProxy || len(c.Origins) > 0):
 		return errors.New("simulation_store requires private dry-run settings")
 	case c.Mode == ReadOnly || c.SimulationStore != "":

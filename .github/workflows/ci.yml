@@ -36,6 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           (cd verifier && test -z "$(gofmt -l .)" && go vet ./...)
+          python3 -BS verifier/scripts/check_links.py
           python3 -B verifier/scripts/check_reference.py
           "$RUNNER_TEMP/schema/bin/python" -B verifier/scripts/check_schemas.py --reference
           "$RUNNER_TEMP/schema/bin/python" -B -m unittest discover -s verifier/scripts -p 'test_*.py'
@@ -59,11 +60,14 @@ jobs:
           python3 -B verifier/scripts/build_kit.py --output "$RUNNER_TEMP/dist"
           GOCACHE="$RUNNER_TEMP/clean-cache" python3 -B verifier/scripts/build_kit.py --output "$RUNNER_TEMP/second"
           cmp "$RUNNER_TEMP/dist/SHA256SUMS" "$RUNNER_TEMP/second/SHA256SUMS"
+          python3 -BS verifier/scripts/verify_distribution.py --directory "$RUNNER_TEMP/dist" --commit "$GITHUB_SHA" --inspect-unsigned
+          python3 -BS verifier/scripts/check_rotation.py --directory "$RUNNER_TEMP/dist" --commit "$GITHUB_SHA"
           cd "$RUNNER_TEMP/dist"
           sha256sum -c SHA256SUMS
           tar -xzf argus-reader-*.tar.gz
           cd argus-reader
           sha256sum -c --quiet CONTENTS.sha256
+          python3 -BS "$GITHUB_WORKSPACE/verifier/scripts/check_links.py" --kit "$PWD"
           python3 -B verifier/scripts/check_reference.py
           "$RUNNER_TEMP/schema/bin/python" -B "$GITHUB_WORKSPACE/verifier/scripts/check_contracts.py" --verifier "$PWD/argus-verify"
           ./argus-verify ledger --bundles ledger/bundles --trust ledger/ledger.pub --output ledger --check
@@ -73,7 +77,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir "$RUNNER_TEMP/service-checks"
-          for suite in archive_service simulation; do
+          for suite in archive_service simulation reader_recovery; do
             python3 -B "verifier/scripts/check_${suite}.py" --verifier "$RUNNER_TEMP/dist/argus-reader/argus-verify" |
               tee "$RUNNER_TEMP/service-checks/${suite}.json"
           done

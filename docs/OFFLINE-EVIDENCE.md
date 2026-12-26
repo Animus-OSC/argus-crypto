@@ -1,6 +1,6 @@
 # Offline evidence checks
 
-[Release contract](../README.md#reference-snapshot) · [Profile compatibility and coverage gaps](REFERENCE-CATALOG.md) · [Reference pins](../verifier/ledger/reference-v1.json)
+[Reader guide](READER-KIT.md) · [Profile compatibility and coverage gaps](REFERENCE-CATALOG.md) · [Reference pins](../verifier/ledger/reference-v1.json)
 
 All commands below start at the repository root in a stable local checkout unless noted. They read existing data. None launches a profile or runs a submitted program. Use a separate copy for testing changes to an archive.
 
@@ -10,7 +10,7 @@ All commands below start at the repository root in a stable local checkout unles
 |---|---|---|
 | [Python inventory](../verifier/scripts/verify_seal.py) | Ed25519 signature, canonical statement, artifact names, sizes and SHA-256 digests | Requires an independently authenticated public key to attribute the files to the publisher. |
 | [Reference check](../verifier/scripts/check_reference.py) | Python inventory plus matched reference digests, catalog revisions, recorded source and quote locations, coverage and compatibility report | Checks recorded locations and metadata offline. It does not fetch or independently re-evaluate the upstream text. |
-| [Go ledger](../verifier/ledger/ledger.go) | Seal, derived assessment and receipt state, profile recognition, deterministic regeneration of both historical files | A genuine historical failure remains a failure. A successful file check does not establish a new run. |
+| [Go ledger command](../verifier/cmd/argus-verify/README.md) | Seal, derived assessment and receipt state, profile recognition, deterministic regeneration of both historical files | A genuine historical failure remains a failure. A successful file check does not establish a new run. |
 | [Schema checker](../verifier/scripts/check_schemas.py) | Draft 2020-12 structure, date-time support, reference file identities and negative examples | Does not establish signature validity, execution or scientific correctness. |
 
 With Python 3.12 and its standard library, verify the reference key against an independently authenticated copy of the publisher fingerprint. The reference fingerprint is `sha256:4b18ffcc51e3a10034715138f53ef184d2ba233d14031cf38fb48fad638dd771`. A digest from the same checkout alone cannot establish who provided it.
@@ -18,6 +18,7 @@ With Python 3.12 and its standard library, verify the reference key against an i
 ```sh
 python3 -B verifier/scripts/verify_seal.py --trust ledger/ledger.pub ledger/bundles/*
 python3 -B verifier/scripts/check_reference.py
+# Source checkout only. The kit omits unit tests.
 python3 -B -m unittest discover -s verifier/scripts -p 'test_offline_evidence.py'
 ```
 
@@ -49,6 +50,8 @@ sha256sum "$out/ledger.json" "$out/LEDGER.md"
 Check mode reads JSON first, then Markdown. Missing or different generated files are distinguished from invalid or unsafe inputs. Local export stages and checks both files before replacing them individually. Perform export in a private directory with exclusive access. The two renames do not provide an atomic public switch. Keep the last verified directory available and discard an incomplete staging copy after interruption.
 
 ## Preparing schema validation
+
+Use the matching source checkout for this section. The full regression corpus includes four inert request examples outside the reader distribution.
 
 The [source manifest](../verifier/schemas/core/sources.json) binds the test requirements and all nine schema files to SHA-256 values. The three core schemas and test pins in [core](../verifier/schemas/core/) are unmodified copies from the [Argus Open Source module at 76c39dc932dd](https://github.com/Animus-OSC/argus-connection/tree/76c39dc932dd). The original paths are `schemas/` and `pkg/evidence/schema-requirements.txt`. Copyright 2026 Animus contributors. Distributed under the [Apache License 2.0](../LICENSE) with [notices](../NOTICE). The module version must match [go.mod](../verifier/go.mod).
 
@@ -83,7 +86,7 @@ The [fixed corpus](../verifier/schemas/core/corpus-v1.json) has 180 positive doc
 | [argus.crypto-assessment/v1](../verifier/schemas/crypto-assessment-v1.schema.json) | 22 | 77 | [Recorded assessment](../ledger/bundles/000001-quick/assessment.json) |
 | [argus.seal/v1](../verifier/schemas/seal-v1.schema.json) | 22 | 47 | [Signed inventory](../ledger/bundles/000001-quick/seal.json) |
 | [argus.crypto-ledger/v1](../verifier/schemas/crypto-ledger-v1.schema.json) | 1 | 106 | [Ledger ordered by profile ID](../ledger/ledger.json) |
-| [argus.poc-request/v1](../verifier/schemas/poc-request-v1.schema.json) | 4 | 20 | [Inert request examples](../verifier/examples/poc/) |
+| [argus.poc-request/v1](../verifier/schemas/poc-request-v1.schema.json) | 4 | 20 | Inert request examples in the source checkout under `verifier/examples/poc/` |
 
 The corresponding schema specifies required fields, allowed nulls, array bounds and per-field limits. Preserve array order. A seal lists up to 256 artifacts in strictly increasing path order, each at most 16 MiB. Never replace a missing receipt with null or with a control receipt. Unknown v1 fields require an explicit extension format outside closed v1 documents.
 
@@ -91,7 +94,7 @@ The schema command returns 0 for `PASS`, 1 for invalid data or a corpus mismatch
 
 ## Searchable archive
 
-Generate a new self-contained report from the repository root with Python 3.12. The renderer verifies the reference pins, signed file inventories, profile revisions and historical counters before writing. It creates each file exclusively in an existing trusted output directory. Select a new name for a second export.
+Open `index.html` directly in the unpacked kit. To regenerate the report, use the source checkout. Generate a new self-contained report from the repository root with Python 3.12. The renderer verifies the reference pins, signed file inventories, profile revisions and historical counters before writing. It creates each file exclusively in an existing trusted output directory. Select a new name for a second export.
 
 ```sh
 out=$(mktemp -d)

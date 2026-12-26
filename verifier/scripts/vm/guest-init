@@ -1,0 +1,28 @@
+#!/bin/bash
+set -eu
+export PATH=/usr/bin:/bin
+busybox mount -t devtmpfs none /dev
+exec </dev/console >/dev/console 2>&1
+trap 'busybox poweroff -f' EXIT
+busybox mount -t proc proc /proc
+busybox mount -t sysfs sys /sys
+busybox mount -t cgroup2 none /sys/fs/cgroup
+busybox mount -t tmpfs -o mode=1777,size=360m none /tmp
+busybox insmod /overlay.ko
+ip link set lo up
+test "$(ls /sys/class/net)" = lo
+echo '+pids +memory +cpu' > /sys/fs/cgroup/cgroup.subtree_control
+mkdir /sys/fs/cgroup/job
+echo 96 > /sys/fs/cgroup/job/pids.max
+echo 402653184 > /sys/fs/cgroup/job/memory.max
+ulimit -n 32000
+echo ARGUS-VM-READY
+uname -a
+echo "ARGUS-COMMIT $(cat /commit)"
+bwrap --version
+ip -o link
+case "$ARGUS_GROUP" in 0|1|2) ;; *) exit 2;; esac
+rc=0
+/bin/bash -ec 'echo $$ > /sys/fs/cgroup/job/cgroup.procs
+exec /usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs /bin/bash /suite "$ARGUS_GROUP"' || rc=$?
+echo "ARGUS-VM-EXIT:$rc"

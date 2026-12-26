@@ -70,7 +70,7 @@ article>details>summary:after{grid-column:2;grid-row:1}
 <header><strong>Argus Crypto</strong><span>$producer · OFFLINE ARCHIVE</span></header>
 <main>
 <h1>Evidence ledger</h1>
-<p>One historical snapshot covering $notes notes. Data is frozen at the recorded revision. Current status and independent comparisons are unavailable.</p>
+<p>One historical snapshot covering $notes notes. Data is frozen at the recorded revision. Live status is unavailable offline. Totals refer to the original snapshot.</p>
 <section aria-label="Snapshot totals" class="metrics">
 <div><b>$profiles</b>Signed runs</div>
 <div><b>$reported / $planned</b>Checks reported</div>
@@ -82,8 +82,9 @@ article>details>summary:after{grid-column:2;grid-row:1}
 <p>$limitations</p>
 <p>Counts cover profile checks. An absent check produced no record. A skipped check has a <code>NOT_RUN</code> record.
 Ignored subtests and the five shared audit stages per profile are separate. A matching seal alone cannot certify security, authorship or the interpretation of a statement.</p>
-<p>These records contain a single revision of each profile. No second revision or independent witness was included for comparison.</p>
+<p>The original observations remain unchanged. Supplemental reviews describe only the attached journal.</p>
 </details>
+<p>$history_note</p>
 <section id="filters" aria-label="Filter runs" tabindex="-1" hidden>
 <label>Search the archive<input id="q" type="search" placeholder="Note, claim, run or digest"></label>
 <label>Verdict<select id="verdict"><option value="">All verdicts</option></select></label>
@@ -111,6 +112,7 @@ const view = JSON.parse(byId("projection").textContent);
 const records = Array.from(document.querySelectorAll("article"));
 const fields = ["q", "verdict", "support", "repeat"];
 const identities = [view.snapshot, view.commit, view.signer, view.producer].join(" ");
+const revision = view.history?.journal || view.digests["ledger.json"];
 const index = view.entries.map(row => (identities + " " + JSON.stringify(row)).toLowerCase());
 for (const verdict of Object.keys(view.summary.verdicts)) {
   const label = verdict.toLowerCase().replaceAll("_", " ");
@@ -125,13 +127,13 @@ function apply(save) {
                     terms.every(t => node.textContent.toLowerCase().includes(t))) ||
       !!(verdict && verdict !== node.dataset.verdict) ||
       !!(support && !node.dataset.support.split(" ").includes(support)) ||
-      !!(repeat && repeat !== node.dataset.repeat);
+      !!(repeat && !node.dataset.repeat.split(" ").includes(repeat));
     if (!node.hidden) count++;
   });
   byId("status").textContent = count ? count + " of " + records.length + " runs · Expand a row to inspect the evidence."
       : "No runs match these filters. Clear filters to show the archive.";
   if (save) {
-    const params = new URLSearchParams();
+    const params = new URLSearchParams({snapshot:view.snapshot, edition:revision});
     for (const k of fields) if (byId(k).value) params.set(k, byId(k).value);
     history.replaceState(null, "", "#" + params.toString());
   }
@@ -141,8 +143,20 @@ function restore() {
   if (hash === "filters" || hash === "results") return;
   const params = new URLSearchParams(hash);
   for (const k of fields) byId(k).value = params.get(k) || "";
+  if ((params.has("snapshot") && params.get("snapshot") !== view.snapshot) ||
+      (params.has("edition") && params.get("edition") !== revision)) {
+    records.forEach(node => node.hidden = true);
+    byId("status").textContent = "Stale link. This file contains snapshot " + view.snapshot +
+      ", edition " + revision + ". Clear filters to read this local copy.";
+    return;
+  }
+  if (fields.some(k => params.has(k) && params.get(k) !== byId(k).value)) {
+    records.forEach(node => node.hidden = true);
+    byId("status").textContent = "Filter unavailable for this edition. Clear filters to reset.";
+    return;
+  }
   apply(false);
-  if (!hash || fields.some(k => params.has(k))) return;
+  if (!hash || params.has("snapshot") || fields.some(k => params.has(k))) return;
   const target = byId(hash);
   if (!target || !target.closest("article")) {
     byId("status").textContent = "This run or revision is unavailable in snapshot " + view.snapshot.slice(0, 12) + ".";
@@ -163,6 +177,12 @@ for (const link of document.querySelectorAll('a[href="#filters"]')) {
   link.addEventListener("click", event => {
     event.preventDefault();
     byId("q").focus();
+  });
+}
+for (const link of document.querySelectorAll('a[href="#results"]')) {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    byId("results").focus();
   });
 }
 window.addEventListener("hashchange", restore);

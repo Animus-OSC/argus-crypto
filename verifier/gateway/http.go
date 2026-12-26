@@ -89,6 +89,7 @@ func (s *Service) Handler() http.Handler {
 	mux.HandleFunc("POST /v1/verify/{operation}", s.verify)
 	if s.orders != nil {
 		mux.HandleFunc("POST /v1/simulated-orders/{action}", s.simulatedOrderHTTP)
+		mux.HandleFunc("GET /v1/simulation/metrics", s.simulationMetrics)
 	}
 	mux.HandleFunc("POST /mcp", s.mcp)
 	return s.guard(mux)
@@ -328,6 +329,7 @@ func (s *Service) describe() object {
 	if s.archive != nil {
 		if s.orders != nil {
 			endpoints["simulated_orders"] = "POST /v1/simulated-orders/{action}"
+			endpoints["simulation_metrics"] = "GET /v1/simulation/metrics"
 		}
 		endpoints["ledger"] = "GET /v1/ledger"
 		endpoints["bundle"] = "GET /v1/bundles/{seal_sha256}"

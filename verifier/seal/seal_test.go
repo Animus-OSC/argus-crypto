@@ -213,3 +213,118 @@ func TestStatementLimits(t *testing.T) {
 		t.Fatal("accepted overlong path")
 	}
 }
+
+func TestKeyPairPublication(t *testing.T) {
+	dir := t.TempDir()
+	priv, pub := filepath.Join(dir, "secret"), filepath.Join(dir, "identity")
+	if _, err := GenerateKey(priv, priv); err == nil {
+		t.Fatal("same path")
+	}
+	before := []byte("keep")
+	if err := os.WriteFile(pub, before, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := GenerateKey(priv, pub); err == nil {
+		t.Fatal("overwrote public key")
+	}
+	if _, err := os.Stat(priv); !os.IsNotExist(err) {
+		t.Fatal("orphan private key")
+	}
+	if b, err := os.ReadFile(pub); err != nil || string(b) != string(before) {
+		t.Fatal("replaced existing file")
+	}
+	if err := os.Remove(pub); err != nil {
+		t.Fatal(err)
+	}
+	identity, secret, err := ed25519.GenerateKey(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	deferred := func(from, to string) error {
+		if to == priv {
+			return os.ErrPermission
+		}
+		return os.Link(from, to)
+	}
+	if _, err := publishPair(priv, pub, identity, secret, deferred); err == nil {
+		t.Fatal("expected second link to fail")
+	}
+	if rest, e := os.ReadDir(dir); e != nil || len(rest) != 0 {
+		t.Fatal("staged or linked output remained", rest, e)
+	}
+	if _, err := GenerateKey(priv, pub); err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range []string{priv, pub} {
+		if info, e := os.Stat(p); e != nil || info.Mode().Perm() != 0600 {
+			t.Fatal("bad mode", p, e)
+		}
+	}
+	if err := os.Chmod(priv, 0700); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := LoadKey(priv); err == nil {
+		t.Fatal("accepted executable key")
+	}
+	if err := os.Chmod(priv, 0400); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := LoadKey(priv); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestKeyRotationAndLoss(t *testing.T) {
+	dir := t.TempDir()
+	first, second := filepath.Join(dir, "first"), filepath.Join(dir, "next")
+	old, err := GenerateKey(first, first+".pub")
+	if err != nil {
+		t.Fatal(err)
+	}
+	active, err := GenerateKey(second, second+".pub")
+	if err != nil {
+		t.Fatal(err)
+	}
+	original, _, _ := bundle(t)
+	signer, err := LoadKey(first)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = Directory(original, signer, statement()); err != nil {
+		t.Fatal(err)
+	}
+	clear(signer)
+	body, err := os.ReadFile(filepath.Join(original, FileName))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.Remove(first); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = LoadKey(first); err == nil {
+		t.Fatal("implicit fallback signer")
+	}
+	if _, err = VerifyDirectory(original, old); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = VerifyDirectory(original, active); err == nil {
+		t.Fatal("unauthorized attribution")
+	}
+	if stored, e := os.ReadFile(filepath.Join(original, FileName)); e != nil || Digest(stored) != Digest(body) {
+		t.Fatal("changed historical seal")
+	}
+	next, _, _ := bundle(t)
+	signer, err = LoadKey(second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = Directory(next, signer, statement()); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = VerifyDirectory(next, active); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = VerifyDirectory(next, old); err == nil {
+		t.Fatal("incorrect attribution")
+	}
+}
