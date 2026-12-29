@@ -1,0 +1,46 @@
+[Unit]
+Description=Argus pinned archive reader
+After=network.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=exec
+User=argus-reader
+Group=argus-reader
+WorkingDirectory=/opt/argus-reader
+ExecStartPre=/usr/bin/python3 -IB /opt/argus-reader/verifier/scripts/reader_store.py --source /var/lib/argus-reader --policy /etc/argus-reader/approval.json --verifier /opt/argus-reader/argus-verify --trust /etc/argus-reader/ledger.pub --check
+ExecStart=/opt/argus-reader/argus-verify serve --config /var/lib/argus-reader/current.json
+TimeoutStartSec=180s
+TimeoutStopSec=135s
+Restart=on-failure
+RestartSec=10s
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+LimitCORE=0
+TasksMax=96
+MemoryMax=768M
+MemorySwapMax=0
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

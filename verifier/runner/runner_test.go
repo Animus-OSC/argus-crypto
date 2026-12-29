@@ -14,7 +14,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Animus-OSC/argus-open/internal/isolate"
 	"github.com/Animus-OSC/argus-open/pkg/audit"
 	"github.com/Animus-OSC/argus-open/pkg/evidence"
 	"github.com/Animus-OSC/argus-open/verifier/catalog"
@@ -41,9 +40,7 @@ type bench struct {
 // prepare makes a repository with one note and a profile that fits it.
 func prepare(t *testing.T, script string, more map[string]string) bench {
 	t.Helper()
-	if os.Geteuid() == 0 || isolate.Command(t.Context(), "--version").Run() != nil {
-		t.Skip("needs Bubblewrap and a user other than root")
-	}
+
 	base := t.TempDir()
 	repository := filepath.Join(base, "repository")
 	files := map[string]string{"notes/x/check.sh": script, "notes/x/README.md": "# X\n\nWe prove that one is one.\nThe timing was not measured.\n", "notes/x/lean/A.lean": "theorem one : 1 = 1 := rfl\n", "tools/lib.sh": "\n"}
@@ -93,6 +90,12 @@ func prepare(t *testing.T, script string, more map[string]string) bench {
 
 func (b bench) run(t *testing.T) Outcome {
 	t.Helper()
+	if err := sandbox.Works(t.Context(), "/"); err != nil {
+		if os.Getenv("ARGUS_REQUIRE_SANDBOX") == "1" {
+			t.Fatal(err)
+		}
+		t.Skip(err)
+	}
 	raw, err := json.Marshal(b.profile)
 	if err != nil {
 		t.Fatal(err)
@@ -289,7 +292,7 @@ func TestFailureAtALimitOfTheMachine(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
-				if a.Verdict != x.want || a.Checks[0].State != x.state || (derived[receiptFile] == nil) != (x.state == audit.Uncertain) || len(a.Missing) != 1 || a.Missing[0].What != missing {
+				if a.Verdict != x.want || len(a.Checks) == 0 || a.Checks[0].State != x.state || (derived[receiptFile] == nil) != (x.state == audit.Uncertain) || len(a.Missing) != 1 || a.Missing[0].What != missing {
 					t.Errorf("%s: %s %+v %q %v", counter, a.Verdict, a.Checks, a.Reasons, a.Missing)
 				}
 			}
@@ -315,6 +318,9 @@ func TestLimitOnProcesses(t *testing.T) {
 		}
 	}
 	if limit < 1 || limit > 1000 {
+		if os.Getenv("ARGUS_REQUIRE_SANDBOX") == "1" {
+			t.Fatal("needs a control group with a limit of up to 1,000 processes")
+		}
 		t.Skip("needs a control group with a limit of up to 1,000 processes")
 	}
 	forks := fmt.Sprintf("python3 -c 'import os, time\nfor _ in range(%d):\n    os.fork() or time.sleep(9)'", limit)
@@ -422,6 +428,12 @@ func swap(t *testing.T, dir string) {
 }
 
 func TestCopyWithoutOverlays(t *testing.T) {
+	if err := sandbox.Works(t.Context(), "/"); err != nil {
+		if os.Getenv("ARGUS_REQUIRE_SANDBOX") == "1" {
+			t.Fatal(err)
+		}
+		t.Skip(err)
+	}
 	b := prepare(t, strings.Replace(good, "echo PASS\n", "echo changed > README.md && echo PASS\n", 1), nil)
 	planRaw, err := Plan(b.profile, "run-1")
 	if err != nil || len(planRaw) == 0 {
@@ -482,4 +494,25 @@ func TestPlanHoldsEveryCheck(t *testing.T) {
 		t.Fatal(ids)
 	}
 	_ = time.Second
+}
+
+func TestBlockedAttemptPreservesCause(t *testing.T) {
+	b := prepare(t, good, nil)
+	b.config.Root = t.TempDir() // no /usr, even on a fully capable worker
+	raw, _ := json.Marshal(b.profile)
+	_, err := Execute(t.Context(), b.profile, raw, b.config)
+	if err == nil || !strings.Contains(err.Error(), "blocked before source verification") || !strings.Contains(err.Error(), b.config.Output) {
+		t.Fatalf("cause/path lost: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(b.config.Output, attemptFile)); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{sourceFile, assessmentFile, receiptFile, seal.FileName} {
+		if _, err := os.Stat(filepath.Join(b.config.Output, name)); !os.IsNotExist(err) {
+			t.Fatalf("unexpected %s: %v", name, err)
+		}
+	}
+	if _, err := Execute(t.Context(), b.profile, raw, b.config); err == nil || !strings.Contains(err.Error(), "must be new") {
+		t.Fatalf("reservation reused: %v", err)
+	}
 }

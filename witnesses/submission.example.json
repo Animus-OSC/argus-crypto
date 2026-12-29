@@ -1,0 +1,11 @@
+{
+  "version": "argus.witness-submission/v1",
+  "reference_snapshot": "735a9f869e0b773137da7f6d38fdeea232d5dc0e",
+  "reference_run": "",
+  "seal": "",
+  "signer": "",
+  "environment_sha256": "",
+  "relationship": "",
+  "method": "",
+  "publication_consent": false
+}

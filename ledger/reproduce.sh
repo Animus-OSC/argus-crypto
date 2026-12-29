@@ -16,6 +16,28 @@ here=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
 work=${ARGUS_WORK:-$HOME/.cache/argus-verify}
 [ "$(id -u)" != 0 ] || { echo "Run it as a user without privileges." >&2; exit 2; }
 for program in go git python3 bwrap; do command -v $program > /dev/null || { echo "$program is missing" >&2; exit 2; }; done
+# Refuse an unknown profile or a missing resource controller before downloads.
+if ! budget=$(python3 - "$here" "$id" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+root, name = Path(sys.argv[1]), sys.argv[2]
+profiles = [json.loads(p.read_text()) for p in (root / "verifier/catalog/profiles").rglob("*.json")]
+memory = [p["runner"]["memory_mb"] for p in profiles if p["id"] == name]
+entries = json.loads((root / "ledger/ledger.json").read_text())["entries"]
+published = [e["bundle"] for e in entries if e["profile"] == name]
+if len(memory) != 1 or type(memory[0]) != int or memory[0] < 1 or len(published) != 1:
+    sys.exit("BLOCKED: expected one reviewed profile and one reference record")
+print(memory[0], published[0])
+PY
+); then exit 2; fi
+read -r memory published <<<"$budget"
+limit=(systemd-run --user --scope --quiet -p "MemoryMax=$((memory + 900))M" -p MemorySwapMax=0 -p TasksMax=16384 -p OOMPolicy=continue)
+if ! "${limit[@]}" true; then
+    echo "BLOCKED: systemd user scope unavailable. No unbounded fallback." >&2
+    exit 2
+fi
 mkdir -p "$work/scratch" "$work/runs"
 work=$(cd -- "$work" && pwd -P)
 
@@ -30,20 +52,14 @@ python3 -B "$tools/fetch_source.py" --profile "$id" --repository "$work/crypto-n
 python3 -B "$tools/toolchains.py" --tools "$work/tools" --profile "$id" --repository "$work/crypto-notes"
 
 echo "== Your run"
-read -r memory published < <(python3 -c '
-import json, pathlib, sys
-here, program, name = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), sys.argv[3]
-memory = [p["runner"]["memory_mb"] for p in map(json.loads, (f.read_text() for f in (program / "verifier/catalog/profiles").rglob("*.json"))) if p["id"] == name]
-print(memory[0], *[e["bundle"] for e in json.loads((here / "ledger/ledger.json").read_text())["entries"] if e["profile"] == name])' "$here" "$program" "$id") || true
-out=$work/runs/$(echo "${id#crypto-notes/}" | tr / -)-$(date -u +%Y%m%dT%H%M%SZ)
-limit=(systemd-run --user --scope --quiet -p "MemoryMax=$((memory + 900))M" -p MemorySwapMax=0 -p TasksMax=16384 -p OOMPolicy=continue)
-"${limit[@]}" true 2> /dev/null || { limit=(); echo "There is no memory limit, since systemd-run --user does not work here."; }
+attempt=$(mktemp -d "$work/runs/attempt.XXXXXXXXXX")
+out=$attempt/bundle
 code=0
 "${limit[@]}" "$work/argus-verify" run --profile "$id" --repository "$work/crypto-notes" --root "${ARGUS_ROOT:-/}" --tools "$work/tools" --scratch "$work/scratch" --output "$out" || code=$?
-[ -f "$out/seal.json" ] || exit $code
-echo "== Compared with the published run"
-if [ -n "${published:-}" ]; then
-	python3 -B "$tools/compare_runs.py" "$here/ledger/$published" "$out"
-else
-	echo "The ledger has no run of this profile."
+if [ ! -f "$out/seal.json" ]; then
+    echo "BLOCKED: no sealed result (worker exit $code)." >&2
+    exit 2
 fi
+echo "== Compared with the published run (worker exit $code)"
+python3 -B "$tools/compare_runs.py" --left-trust "$here/ledger/ledger.pub" \
+    --verifier "$work/argus-verify" "$here/ledger/$published" "$out"

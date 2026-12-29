@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cli-v1",
+  "type": "object",
+  "required": [
+    "version",
+    "operation",
+    "build",
+    "outcome",
+    "reason_codes",
+    "retry",
+    "artifacts",
+    "warnings",
+    "exit_code",
+    "data"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "argus.cli/v1"
+    },
+    "operation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "build": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "target",
+        "go",
+        "revision",
+        "modified",
+        "schemas"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "go": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modified": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "schemas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "outcome": {
+      "enum": [
+        "ok",
+        "assessed",
+        "review",
+        "different",
+        "ready",
+        "blocked",
+        "unsupported",
+        "refused",
+        "interrupted"
+      ]
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "retry": {
+      "enum": [
+        "none",
+        "correct_inputs",
+        "correct_environment",
+        "review_findings",
+        "inspect_attempt",
+        "inspect_evidence"
+      ]
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exit_code": {
+      "enum": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    "data": {},
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

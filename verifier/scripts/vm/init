@@ -1,0 +1,8 @@
+#!/bin/busybox sh
+set -e
+export PATH=/usr/bin:/bin
+mkdir /os
+busybox mount -t tmpfs -o size=448m,mode=0755 none /os
+busybox cp -a /bin /lib /lib64 /sbin /usr /etc /tests /repo /suite /group? /commit /guest-init /overlay.ko /os/
+busybox mkdir -p /os/sys /os/dev /os/proc /os/tmp /os/run /os/home /os/var /os/opt
+exec busybox switch_root /os /guest-init

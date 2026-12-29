@@ -41,6 +41,8 @@ const (
 	maxSealBytes     = 256 << 10
 	maxArtifactBytes = 16 << 20
 	maxArtifacts     = 256
+	maxBundleBytes   = 64 << 20
+	maxPathBytes     = 512
 )
 
 type Subject struct {
@@ -100,6 +102,7 @@ func Inventory(dir string) ([]Artifact, error) {
 		return nil, errors.New("bundle is not a plain directory")
 	}
 	list := []Artifact{}
+	total, entries := 0, 0
 	err := filepath.WalkDir(dir, func(name string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -109,19 +112,21 @@ func Inventory(dir string) ([]Artifact, error) {
 			return err
 		}
 		rel = filepath.ToSlash(rel)
-		if !pathPattern.MatchString(rel) || (!entry.IsDir() && !entry.Type().IsRegular()) {
+		entries++
+		if entries > 2*maxArtifacts || len(rel) > maxPathBytes || !pathPattern.MatchString(rel) || (!entry.IsDir() && !entry.Type().IsRegular()) {
 			return fmt.Errorf("unexpected entry %q in the bundle", rel)
 		}
 		if entry.IsDir() {
 			return nil
 		}
-		raw, err := localio.Read(name, maxArtifactBytes)
+		raw, err := localio.Read(name, int64(min(maxArtifactBytes, maxBundleBytes-total)))
 		if err != nil {
 			return fmt.Errorf("%s: %w", rel, err)
 		}
 		if len(list) == maxArtifacts {
 			return errors.New("too many files in the bundle")
 		}
+		total += len(raw)
 		list = append(list, Artifact{Path: rel, SHA256: Digest(raw), Bytes: int64(len(raw))})
 		return nil
 	})
@@ -289,9 +294,14 @@ func check(s Statement) error {
 	if len(s.Artifacts) == 0 || len(s.Artifacts) > maxArtifacts {
 		return errors.New("a statement needs between 1 and 256 artifacts")
 	}
+	var total int64
 	for i, a := range s.Artifacts {
-		if !pathPattern.MatchString(a.Path) || path.Clean(a.Path) != a.Path || a.Path == FileName || !digestPattern.MatchString(a.SHA256) || a.Bytes < 0 || a.Bytes > maxArtifactBytes {
+		if len(a.Path) > maxPathBytes || !pathPattern.MatchString(a.Path) || path.Clean(a.Path) != a.Path || a.Path == FileName || !digestPattern.MatchString(a.SHA256) || a.Bytes < 0 || a.Bytes > maxArtifactBytes {
 			return errors.New("invalid artifact in the statement")
+		}
+		total += a.Bytes
+		if total > maxBundleBytes {
+			return errors.New("aggregate size exceeds the bundle limit")
 		}
 		if i > 0 && s.Artifacts[i-1].Path >= a.Path {
 			return errors.New("artifacts are not in order")
@@ -300,18 +310,77 @@ func check(s Statement) error {
 	return nil
 }
 
-// GenerateKey writes a new private key and the public key beside it, both
-// readable by their owner only. Existing files are never replaced.
+// GenerateKey requires stable operator-controlled directories. Stage both
+// files before linking either one. Link the public file first so a failed
+// publication never leaves an orphaned private key at its requested path.
 func GenerateKey(private, public string) (ed25519.PublicKey, error) {
 	pub, key, err := ed25519.GenerateKey(nil)
 	if err != nil {
 		return nil, err
 	}
-	if err := localio.Publish(private, []byte(base64.StdEncoding.EncodeToString(key.Seed())+"\n")); err != nil {
-		return nil, fmt.Errorf("private key: %w", err)
+	defer clear(key)
+	return publishPair(private, public, pub, key, os.Link)
+}
+
+func publishPair(private, public string, pub ed25519.PublicKey, key ed25519.PrivateKey,
+	link func(string, string) error) (out ed25519.PublicKey, err error) {
+	var targets, stage [2]string
+	for i, name := range []string{public, private} {
+		targets[i], err = filepath.Abs(name)
+		if err != nil || name == "" || filepath.Clean(name) != name || !localio.PlainDir(filepath.Dir(targets[i])) {
+			return nil, errors.New("key output needs a plain parent directory")
+		}
+		if _, e := os.Lstat(targets[i]); !errors.Is(e, os.ErrNotExist) {
+			return nil, errors.New("key output must be a new file")
+		}
 	}
-	if err := localio.Publish(public, []byte(base64.StdEncoding.EncodeToString(pub)+"\n")); err != nil {
-		return nil, fmt.Errorf("public key: %w", err)
+	if targets[0] == targets[1] {
+		return nil, errors.New("key outputs must be distinct")
+	}
+	for i, raw := range [][]byte{pub, key[:ed25519.SeedSize]} {
+		f, e := os.CreateTemp(filepath.Dir(targets[i]), ".argus-key-*")
+		if e != nil {
+			return nil, e
+		}
+		stage[i] = f.Name()
+		defer os.Remove(stage[i])
+		body := base64.StdEncoding.AppendEncode(nil, raw)
+		if e = f.Chmod(0600); e == nil {
+			_, e = f.Write(append(body, '\n'))
+		}
+		clear(body)
+		if e == nil {
+			e = f.Sync()
+		}
+		if e = errors.Join(e, f.Close()); e != nil {
+			return nil, e
+		}
+	}
+	for i, name := range targets {
+		if e := link(stage[i], name); e != nil {
+			return nil, fmt.Errorf("publish key: %w", e)
+		}
+		defer func() {
+			if err == nil {
+				return
+			}
+			a, e1 := os.Lstat(stage[i])
+			b, e2 := os.Lstat(name)
+			if e1 == nil && e2 == nil && os.SameFile(a, b) {
+				err = errors.Join(err, os.Remove(name))
+			} else {
+				err = errors.Join(err, errors.New("key output changed during rollback"))
+			}
+		}()
+	}
+	for _, name := range targets {
+		d, e := os.Open(filepath.Dir(name))
+		if e != nil {
+			return nil, e
+		}
+		if e = errors.Join(d.Sync(), d.Close()); e != nil {
+			return nil, e
+		}
 	}
 	return pub, nil
 }
@@ -319,8 +388,8 @@ func GenerateKey(private, public string) (ed25519.PublicKey, error) {
 // LoadKey reads a private key and refuses one that others can read.
 func LoadKey(name string) (ed25519.PrivateKey, error) {
 	info, err := os.Lstat(name)
-	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm()&0077 != 0 {
-		return nil, errors.New("the signing key must be a regular file with mode 0600")
+	if err != nil || !info.Mode().IsRegular() || (info.Mode().Perm() != 0600 && info.Mode().Perm() != 0400) {
+		return nil, errors.New("the signing key must be a regular file with mode 0600 or 0400")
 	}
 	raw, err := localio.Read(name, 128)
 	if err != nil {

@@ -20,12 +20,14 @@ import os
 import re
 import stat
 import sys
+import unicodedata
 
 P = 2**255 - 19
 L = 2**252 + 27742317777372353535851937790883648493
 D = -121665 * pow(121666, P - 2, P) % P
 ROOT = pow(2, (P - 1) // 4, P)
 MAX_FILE, MAX_FILES = 16 << 20, 256
+MAX_TOTAL, MAX_PATH = 64 << 20, 512
 
 
 def add(p, q):
@@ -105,10 +107,26 @@ def digest(raw):
 
 
 def read(path, limit):
-    if not stat.S_ISREG(os.lstat(path).st_mode) or os.lstat(path).st_size > limit:
-        raise Refused(path + " is not a regular file within its limit")
+    info = os.lstat(path)
+    if not stat.S_ISREG(info.st_mode) or info.st_size > limit:
+        raise Refused(str(path) + " is not a regular file within its limit")
     with open(path, "rb") as f:
-        return f.read()
+        if not os.path.samestat(info, os.fstat(f.fileno())):
+            raise Refused("file changed before verification")
+        data = f.read(limit + 1)
+        if len(data) != info.st_size:
+            raise Refused("file size changed during verification")
+        return data
+
+
+def valid_text(text):
+    return (bool(text.strip()) and len(text.encode("utf-8", "replace")) <= 256
+            and all(unicodedata.category(c) not in ("Cc", "Cf", "Cs", "Zl", "Zp") for c in text))
+
+
+def valid_path(name):
+    return len(name) <= MAX_PATH and re.fullmatch(
+        r"[A-Za-z0-9][A-Za-z0-9._-]*(/[A-Za-z0-9][A-Za-z0-9._-]*)*", name)
 
 
 def parse_key(raw):
@@ -123,17 +141,29 @@ def parse_key(raw):
 
 def inventory(bundle):
     found = {}
-    for folder, folders, files in os.walk(bundle):
+    total = 0
+    entries = 0
+
+    def inaccessible(error):
+        raise Refused("cannot enumerate bundle") from error
+
+    for folder, folders, files in os.walk(bundle, onerror=inaccessible):
         for name in folders + files:
             path = os.path.join(folder, name)
             rel = os.path.relpath(path, bundle).replace(os.sep, "/")
             if rel == "seal.json":
                 continue
+            entries += 1
+            if entries > 2 * MAX_FILES:
+                raise Refused("too many filesystem entries")
             mode = os.lstat(path).st_mode
-            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*(/[A-Za-z0-9][A-Za-z0-9._-]*)*", rel) or not (stat.S_ISDIR(mode) or stat.S_ISREG(mode)):
+            if not valid_path(rel) or not (stat.S_ISDIR(mode) or stat.S_ISREG(mode)):
                 raise Refused("unexpected entry %r in the bundle" % rel)
             if stat.S_ISREG(mode):
-                raw = read(path, MAX_FILE)
+                if len(found) >= MAX_FILES:
+                    raise Refused("too many artifacts")
+                raw = read(path, min(MAX_FILE, MAX_TOTAL - total))
+                total += len(raw)
                 found[rel] = {"path": rel, "sha256": digest(raw), "bytes": len(raw)}
     return found
 
@@ -158,10 +188,15 @@ def verify(bundle, trusted):
         datetime.datetime.strptime(s["sealed_at"], "%Y-%m-%dT%H:%M:%SZ")
     except ValueError as error:
         raise Refused("invalid time") from error
-    if not all(subject.values()) or not s["verdict"] or not s["tool"] or not 0 < len(s["artifacts"]) <= MAX_FILES:
+    if not all(map(valid_text, [*subject.values(), s["verdict"], s["tool"]])) or not 0 < len(s["artifacts"]) <= MAX_FILES:
         raise Refused("incomplete statement")
     for a in s["artifacts"]:
         fields(a, {"path": str, "sha256": str, "bytes": int}, "an artifact")
+        if (not valid_path(a["path"]) or not 0 <= a["bytes"] <= MAX_FILE
+                or not re.fullmatch(r"sha256:[0-9a-f]{64}", a["sha256"])):
+            raise Refused("invalid artifact in the statement")
+    if sum(a["bytes"] for a in s["artifacts"]) > MAX_TOTAL:
+        raise Refused("aggregate size exceeds the bundle limit")
     paths = [a["path"] for a in s["artifacts"]]
     if paths != sorted(set(paths)) or "seal.json" in paths:
         raise Refused("artifacts are not in order")

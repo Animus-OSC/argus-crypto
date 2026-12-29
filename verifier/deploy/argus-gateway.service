@@ -12,7 +12,7 @@ ExecStart=/usr/local/bin/argus-verify serve --config /etc/argus-verify/gateway.j
 Restart=on-failure
 RestartSec=5
 # A run in progress is finished and settled before the program ends.
-TimeoutStopSec=300
+TimeoutStopSec=1080
 KillMode=mixed
 
 # One run at a time. The kernel ends the largest process of a run that needs

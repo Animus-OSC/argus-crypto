@@ -455,7 +455,7 @@ func (e evidenceFiles) observations(dir string, report harness.Report, problem s
 	if e.source.Problem == "" && files > 0 && len(e.source.Folders) == len(e.profile.Trees) {
 		add("source-pin", audit.Pass, files, "Every file of the pinned folders has the object name that the commit records", sourceFile)
 	} else {
-		add("source-pin", audit.Blocked, 0, "The source does not match its pin: "+e.source.Problem, sourceFile)
+		add("source-pin", audit.Blocked, 0, "Source verification blocked: "+e.source.Problem, sourceFile)
 	}
 
 	passed := 0

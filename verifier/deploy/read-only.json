@@ -1,0 +1,12 @@
+{
+  "listen": "127.0.0.1:8402",
+  "public_url": "http://127.0.0.1:8402",
+  "name": "Argus Archive",
+  "description": "Read the public catalog, ledger and archived evidence. No execution or payments.",
+  "mode": "read-only",
+  "ledger": "/var/lib/argus-verify/ledger",
+  "trust": "/etc/argus-verify/ledger.pub",
+  "snapshot_sha256": "02255dace0f078d6f9f02d4cb5c695007590fba231c4cebc64177a4c3b5d5236",
+  "requests_per_minute": 60,
+  "origins": []
+}

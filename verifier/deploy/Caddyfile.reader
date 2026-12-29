@@ -1,0 +1,47 @@
+{
+	admin off
+	auto_https off
+	log {
+		output discard
+	}
+}
+
+(reader) {
+	reverse_proxy 127.0.0.1:8402 {
+		header_up X-Forwarded-For {remote_host}
+		header_up -Authorization
+		header_up -Cookie
+		header_up -Payment-Signature
+		header_up -X-Payment
+		header_up -Forwarded
+		header_up -X-Real-IP
+		transport http {
+			dial_timeout 2s
+			response_header_timeout 25s
+		}
+	}
+}
+
+http://127.0.0.1:8403 {
+	bind 127.0.0.1
+	@public {
+		method GET HEAD
+		path / /healthz /readyz /v1/catalog /v1/ledger /v1/bundles/* /.well-known/agent-registration.json
+	}
+	@rpc {
+		method POST
+		path /mcp
+	}
+	route {
+		request_body {
+			max_size 4194304
+		}
+		handle @public {
+			import reader
+		}
+		handle @rpc {
+			import reader
+		}
+		respond 404
+	}
+}

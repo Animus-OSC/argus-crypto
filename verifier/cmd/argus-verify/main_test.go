@@ -6,10 +6,11 @@ import (
 	"bytes"
 	"context"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/Animus-OSC/argus-open/verifier/sandbox"
 )
 
 const published = "../../../ledger"
@@ -85,11 +86,11 @@ func TestCommands(t *testing.T) {
 // The exit code has to tell a script what the verdict says. The toolchain is a
 // stand-in that prints what a file of the project says.
 func TestExitCodeOfAProofOfConcept(t *testing.T) {
-	if exec.Command("/usr/bin/bwrap", "--unshare-all", "--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin", "--symlink", "usr/lib64", "/lib64", "--symlink", "usr/lib", "/lib", "/usr/bin/true").Run() != nil {
+	if err := sandbox.Works(t.Context(), "/"); err != nil {
 		if os.Getenv("ARGUS_REQUIRE_SANDBOX") == "1" {
-			t.Fatal("no working sandbox")
+			t.Fatal(err)
 		}
-		t.Skip("needs a working sandbox")
+		t.Skip(err)
 	}
 	dir := t.TempDir()
 	write(t, dir+"/tools/go-1.26.12/bin/go", `#!/usr/bin/bash

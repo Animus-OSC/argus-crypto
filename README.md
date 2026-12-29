@@ -21,7 +21,7 @@ On 22 December 2026, Anthropic published 222 research notes on cryptography and 
 
 It has one here. This ledger records what happens when other people run those checks: every result, the sentence of the note that it supports, and what a pass leaves out. **Issues and pull requests are open.**
 
-> **Project status.** The results below describe the published 0.1.0 snapshot. The [public release requirements](#public-release-requirements) define the target behavior and evidence needed for acceptance.
+> **Project status.** The results below describe the published 0.1.0 snapshot. The [public release requirements](#public-release-requirements) define the target behavior and evidence needed for acceptance. The [development build](docs/IMPLEMENTATION.md) supports offline verification and local service tests. It is unsigned and has no release approval.
 
 ## What we found
 
@@ -58,25 +58,42 @@ Most entries say `INCOMPLETE`, and that is no reproach. Our machine has 4 GB of 
 
 ## Check us
 
-From the repository root, this command repeats a run on your machine and compares it with ours. It needs x86-64 Linux, Go 1.26, Python 3.12, Git and working Bubblewrap isolation.
+Use the [offline reader guide](docs/READER-KIT.md) for a development package. For a checkout, start at the repository root. The following checks read stored evidence without starting a research workload, service or payment client.
 
 ```sh
-ledger/reproduce.sh crypto-notes/000010/quick
+python3 -B verifier/scripts/verify_seal.py --trust ledger/ledger.pub ledger/bundles/*
+python3 -B verifier/scripts/check_reference.py
 ```
 
-The published result for this profile is `INCOMPLETE`. Agreement means your result matches that observation.
+For attribution, authenticate the reference key independently. The [offline key directory](docs/KEY-STATUS.md) distinguishes a historical identity from current authorization. See [offline checks](docs/OFFLINE-EVIDENCE.md) and the [compatibility table](docs/REFERENCE-CATALOG.md) for the recorded counts and remaining coverage gaps.
 
-To check signatures and file contents offline without executing a note, use Python 3 from the repository root.
+On Linux x86-64 with Go 1.26.12 and the pinned dependency available, build the native reader and re-derive the recorded results.
 
 ```sh
-python3 verifier/scripts/verify_seal.py --trust ledger/ledger.pub ledger/bundles/*
+(cd verifier && go build -trimpath -o argus-verify ./cmd/argus-verify)
+verifier/argus-verify --json list
+verifier/argus-verify --json verify-seal --bundle ledger/bundles/000007-quick --trust ledger/ledger.pub
+verifier/argus-verify ledger --bundles ledger/bundles --trust ledger/ledger.pub --output ledger --check
 ```
 
-This checks against the key in this checkout. For publisher identity, confirm the key fingerprint through a trusted channel. [REPRODUCE.md](ledger/REPRODUCE.md) also shows how to re-derive the verdicts with Go.
+The third command should return 0 for authentic evidence and display the original `FAILED` verdict. No additional run has occurred.
+
+- [CLI and readiness](verifier/cmd/argus-verify/README.md) covers JSON, resource diagnostics and exit codes.
+- [Read-only HTTP and MCP](verifier/deploy/READ-ONLY.md) serves a verified, pinned archive without a worker, private key or payment provider.
+- [Order simulation](verifier/deploy/SIMULATED-ORDERS.md) rehearses confirmation, cancellation and recovery from a private local store using archived data only. It makes no real charges.
+- [Reproduction](ledger/REPRODUCE.md) covers explicit acquisition, supported execution hosts and offline comparison.
+- [Snapshot selection](docs/SNAPSHOTS.md) binds an immutable, fully checked ledger to the local reader configuration.
+- [External contributions](witnesses/README.md) describes consent, verification and independent review.
+- [Reviewed history](docs/HISTORY.md) links corrections, withdrawals and witness comparisons to immutable observations.
+- [Reader operations](docs/READER-OPERATIONS.md) covers backup, recovery, service isolation and the local reverse proxy.
+- [Distribution checks](docs/DISTRIBUTION.md) separate unsigned inspection from publisher authentication.
+- [Local Linux tests](docs/LOCAL-LINUX.md) run the mandatory synthetic suites inside disposable guests.
+- [Acceptance index](docs/ACCEPTANCE.md) checks the task graph and binds reviewer evidence to exact candidate bytes.
+- [Build, test and release checks](docs/BUILD-AND-TEST.md) distinguish portable results, required worker evidence and unsigned development packages.
 
 ## What we need
 
-1. **Your run,** above all on a machine with 16 GB of memory or more, or with an Intel processor. Open a pull request that adds your bundle and your public key under `witnesses/`. We check it with `verify_seal.py` and `compare_runs.py` and publish the result, whether it agrees with ours or not.
+1. **Your run,** above all on a machine with 16 GB of memory or more, or with an Intel processor. Review [the safe submission format](witnesses/README.md) before sending public references. We check it with `verify_seal.py` and `compare_runs.py` and publish the result, whether it agrees with ours or not.
 2. **Your reading.** For every note we chose the headline claims and mapped them to checks. If a claim is missing, quoted unfairly or mapped to the wrong check, open an issue.
 3. **Your choice.** If you rely on a note that is not here yet, tell us which one and which of its checks matter to you.
 
